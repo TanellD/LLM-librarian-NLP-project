@@ -21,3 +21,4 @@ jobs:
       - run: python scripts/score_outside.py --check
       - run: python scripts/score_interventions.py --check
       - run: python scripts/diver_paired.py --check
+      - run: python scripts/score_bright12.py --check

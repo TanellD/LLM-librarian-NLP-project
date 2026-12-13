@@ -1,0 +1,483 @@
+{
+  "macro": {
+    "n": 1384,
+    "base": 32.57844912328675,
+    "ordinary": 32.57874359670307,
+    "automatic": {
+      "score": 32.117199358020436,
+      "gain": -0.46124976526631434,
+      "recurring": -0.8947669942579974,
+      "unfamiliar": -0.027732536274631205,
+      "changed_pct": 9.88821929190708,
+      "better": 20,
+      "worse": 137,
+      "accepted": 579,
+      "listed": 74,
+      "ci": [
+        -0.6504958925813964,
+        -0.2657943010337051
+      ]
+    },
+    "checks": {
+      "score": 33.05789519485891,
+      "gain": 0.47944607157215297,
+      "recurring": 0.9586196542455186,
+      "unfamiliar": 0.0002724888987874343,
+      "changed_pct": 1.6088566408733265,
+      "better": 45,
+      "worse": 0,
+      "accepted": 131,
+      "listed": 131,
+      "ci": [
+        0.30893587654478577,
+        0.665303666714567
+      ]
+    }
+  },
+  "tasks": {
+    "biology": {
+      "n": 103,
+      "ordinary": 53.57854048870756,
+      "base": 53.57769831513448,
+      "label_differences": 7,
+      "match_recurring": 0.9921568627450981,
+      "automatic": {
+        "score": 52.454890717528535,
+        "gain": -1.1228075976059442,
+        "ci": [
+          -1.8290455545015514,
+          -0.47745042121707304
+        ],
+        "recurring": -2.1358100575848176,
+        "unfamiliar": -0.10980513762707107,
+        "changed_pct": 13.686463046757169,
+        "better": 1,
+        "worse": 19,
+        "accepted": 39,
+        "listed": 5
+      },
+      "checks": {
+        "score": 53.675315501049774,
+        "gain": 0.0976171859152974,
+        "ci": [
+          0.0,
+          0.29285155774589217
+        ],
+        "recurring": 0.1952343718305948,
+        "unfamiliar": 0.0,
+        "changed_pct": 0.9117647058823534,
+        "better": 1,
+        "worse": 0,
+        "accepted": 7,
+        "listed": 7
+      }
+    },
+    "economics": {
+      "n": 103,
+      "ordinary": 29.368553281005823,
+      "base": 29.37027284814285,
+      "label_differences": 0,
+      "match_recurring": 1.0,
+      "automatic": {
+        "score": 28.359003445572036,
+        "gain": -1.0112694025708133,
+        "ci": [
+          -1.7433248237047627,
+          -0.36409592975584754
+        ],
+        "recurring": -2.0082226981233373,
+        "unfamiliar": -0.014316107018289346,
+        "changed_pct": 20.213612368024144,
+        "better": 1,
+        "worse": 19,
+        "accepted": 57,
+        "listed": 2
+      },
+      "checks": {
+        "score": 29.720314599226775,
+        "gain": 0.3500417510839245,
+        "ci": [
+          0.024197533845335416,
+          0.7814356664530209
+        ],
+        "recurring": 0.700083502167849,
+        "unfamiliar": 0.0,
+        "changed_pct": 2.342760180995476,
+        "better": 4,
+        "worse": 0,
+        "accepted": 8,
+        "listed": 8
+      }
+    },
+    "psychology": {
+      "n": 101,
+      "ordinary": 41.0764662304925,
+      "base": 41.07943541723261,
+      "label_differences": 0,
+      "match_recurring": 0.9864,
+      "automatic": {
+        "score": 40.903963321845225,
+        "gain": -0.17547209538738412,
+        "ci": [
+          -0.5894603561353988,
+          0.31724585980780756
+        ],
+        "recurring": -0.35094419077476824,
+        "unfamiliar": 0.0,
+        "changed_pct": 7.140000000000003,
+        "better": 1,
+        "worse": 7,
+        "accepted": 19,
+        "listed": 1
+      },
+      "checks": {
+        "score": 41.43293298302449,
+        "gain": 0.3534975657918852,
+        "ci": [
+          0.0050155282985234,
+          0.8205707624645192
+        ],
+        "recurring": 0.7069951315837704,
+        "unfamiliar": 0.0,
+        "changed_pct": 2.0000000000000013,
+        "better": 4,
+        "worse": 0,
+        "accepted": 6,
+        "listed": 6
+      }
+    },
+    "earth_science": {
+      "n": 116,
+      "ordinary": 56.65853366431199,
+      "base": 56.65853366431194,
+      "label_differences": 3,
+      "match_recurring": 0.9224137931034483,
+      "automatic": {
+        "score": 55.21861033996032,
+        "gain": -1.4399233243516194,
+        "ci": [
+          -2.293750972497459,
+          -0.7002703781183601
+        ],
+        "recurring": -2.755196731920055,
+        "unfamiliar": -0.12464991678318452,
+        "changed_pct": 9.31034482758621,
+        "better": 1,
+        "worse": 19,
+        "accepted": 34,
+        "listed": 3
+      },
+      "checks": {
+        "score": 56.78216717838853,
+        "gain": 0.12363351407658842,
+        "ci": [
+          0.0,
+          0.29615782867807783
+        ],
+        "recurring": 0.24726702815317683,
+        "unfamiliar": 0.0,
+        "changed_pct": 1.5862068965517249,
+        "better": 3,
+        "worse": 0,
+        "accepted": 10,
+        "listed": 10
+      }
+    },
+    "robotics": {
+      "n": 101,
+      "ordinary": 21.536704038399527,
+      "base": 21.535113196360495,
+      "label_differences": 1,
+      "match_recurring": 0.9812,
+      "automatic": {
+        "score": 21.065211875507728,
+        "gain": -0.4699013208527683,
+        "ci": [
+          -1.1572032440955942,
+          0.16658058678055648
+        ],
+        "recurring": -0.935113729317213,
+        "unfamiliar": -0.0046889123883234385,
+        "changed_pct": 17.816274509803932,
+        "better": 1,
+        "worse": 12,
+        "accepted": 63,
+        "listed": 2
+      },
+      "checks": {
+        "score": 21.993516050276117,
+        "gain": 0.4584028539156224,
+        "ci": [
+          0.0,
+          1.028467065227249
+        ],
+        "recurring": 0.9168057078312448,
+        "unfamiliar": 0.0,
+        "changed_pct": 1.4200000000000006,
+        "better": 3,
+        "worse": 0,
+        "accepted": 5,
+        "listed": 5
+      }
+    },
+    "stackoverflow": {
+      "n": 117,
+      "ordinary": 28.32761649488582,
+      "base": 28.321718715295326,
+      "label_differences": 13,
+      "match_recurring": 0.988448275862069,
+      "automatic": {
+        "score": 28.096683765994758,
+        "gain": -0.22503494930056867,
+        "ci": [
+          -1.3332238066353688,
+          1.056159675294541
+        ],
+        "recurring": -0.45006989860113733,
+        "unfamiliar": 0.0,
+        "changed_pct": 14.172413793103456,
+        "better": 4,
+        "worse": 12,
+        "accepted": 53,
+        "listed": 10
+      },
+      "checks": {
+        "score": 30.804558085853397,
+        "gain": 2.4828393705580702,
+        "ci": [
+          1.0545410074193757,
+          4.218906727589055
+        ],
+        "recurring": 4.9656787411161405,
+        "unfamiliar": 0.0,
+        "changed_pct": 5.655172413793107,
+        "better": 13,
+        "worse": 0,
+        "accepted": 22,
+        "listed": 22
+      }
+    },
+    "sustainable_living": {
+      "n": 108,
+      "ordinary": 25.973234447566647,
+      "base": 25.97323444756664,
+      "label_differences": 0,
+      "match_recurring": 0.9831481481481481,
+      "automatic": {
+        "score": 25.12875273733231,
+        "gain": -0.8444817102343305,
+        "ci": [
+          -1.5503931250745966,
+          -0.2466826176482274
+        ],
+        "recurring": -1.688963420468661,
+        "unfamiliar": 0.0,
+        "changed_pct": 11.555555555555546,
+        "better": 1,
+        "worse": 12,
+        "accepted": 35,
+        "listed": 3
+      },
+      "checks": {
+        "score": 26.554601211734038,
+        "gain": 0.5813667641673985,
+        "ci": [
+          0.03015236149618347,
+          1.4573729433053852
+        ],
+        "recurring": 1.162733528334797,
+        "unfamiliar": 0.0,
+        "changed_pct": 2.0277777777777755,
+        "better": 4,
+        "worse": 0,
+        "accepted": 7,
+        "listed": 7
+      }
+    },
+    "leetcode": {
+      "n": 142,
+      "ordinary": 33.50223686822652,
+      "base": 33.50223686822654,
+      "label_differences": 0,
+      "match_recurring": 0.5857746478873239,
+      "automatic": {
+        "score": 33.808111449179876,
+        "gain": 0.3058745809533328,
+        "ci": [
+          -0.49770715319896836,
+          1.253124813157302
+        ],
+        "recurring": 0.5872514416932616,
+        "unfamiliar": 0.0244977202134039,
+        "changed_pct": 7.338028169014081,
+        "better": 8,
+        "worse": 15,
+        "accepted": 112,
+        "listed": 34
+      },
+      "checks": {
+        "score": 34.47002999486247,
+        "gain": 0.9677931266359318,
+        "ci": [
+          0.2415182830006707,
+          1.8646325590381605
+        ],
+        "recurring": 1.9323163864864141,
+        "unfamiliar": 0.0032698667854492115,
+        "changed_pct": 2.2323943661971817,
+        "better": 9,
+        "worse": 0,
+        "accepted": 37,
+        "listed": 37
+      }
+    },
+    "pony": {
+      "n": 112,
+      "ordinary": 12.113088920864458,
+      "base": 12.11308892086446,
+      "label_differences": 0,
+      "match_recurring": 0.4253571428571429,
+      "automatic": {
+        "score": 12.106409952415818,
+        "gain": -0.006678968448640423,
+        "ci": [
+          -0.018586381731197595,
+          0.0
+        ],
+        "recurring": -0.013357936897280846,
+        "unfamiliar": 0.0,
+        "changed_pct": 1.0357142857142867,
+        "better": 0,
+        "worse": 2,
+        "accepted": 42,
+        "listed": 9
+      },
+      "checks": {
+        "score": 12.125891061334372,
+        "gain": 0.012802140469911929,
+        "ci": [
+          0.0,
+          0.03840642140973578
+        ],
+        "recurring": 0.025604280939823858,
+        "unfamiliar": 0.0,
+        "changed_pct": 0.06249999999999999,
+        "better": 1,
+        "worse": 0,
+        "accepted": 16,
+        "listed": 16
+      }
+    },
+    "aops": {
+      "n": 111,
+      "ordinary": 9.546765289299135,
+      "base": 9.546873649628953,
+      "label_differences": 0,
+      "match_recurring": 0.8776363636363637,
+      "automatic": {
+        "score": 9.397481538088213,
+        "gain": -0.1493921115407406,
+        "ci": [
+          -0.4839288981822557,
+          0.1794325767540611
+        ],
+        "recurring": -0.29768703472515107,
+        "unfamiliar": -0.001097188356330126,
+        "changed_pct": 12.253084415584418,
+        "better": 2,
+        "worse": 11,
+        "accepted": 87,
+        "listed": 4
+      },
+      "checks": {
+        "score": 9.872232235880158,
+        "gain": 0.3253585862512057,
+        "ci": [
+          0.0,
+          0.8283813249247526
+        ],
+        "recurring": 0.6507171725024113,
+        "unfamiliar": 0.0,
+        "changed_pct": 1.0545454545454547,
+        "better": 3,
+        "worse": 0,
+        "accepted": 5,
+        "listed": 5
+      }
+    },
+    "theoremqa_questions": {
+      "n": 194,
+      "ordinary": 39.35246361380165,
+      "base": 39.35246361380159,
+      "label_differences": 0,
+      "match_recurring": 0.8603092783505155,
+      "automatic": {
+        "score": 38.9740096920365,
+        "gain": -0.37845392176508474,
+        "ci": [
+          -0.7131232980021218,
+          -0.11346681197854679
+        ],
+        "recurring": -0.6541769501943896,
+        "unfamiliar": -0.10273089333577984,
+        "changed_pct": 3.3608247422680426,
+        "better": 0,
+        "worse": 8,
+        "accepted": 37,
+        "listed": 1
+      },
+      "checks": {
+        "score": 39.35246361380159,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recurring": 0.0,
+        "unfamiliar": 0.0,
+        "changed_pct": 0.0,
+        "better": 0,
+        "worse": 0,
+        "accepted": 7,
+        "listed": 7
+      }
+    },
+    "theoremqa_theorems": {
+      "n": 76,
+      "ordinary": 39.91071982287517,
+      "base": 39.910719822875144,
+      "label_differences": 0,
+      "match_recurring": 0.8863157894736842,
+      "automatic": {
+        "score": 39.893263460783935,
+        "gain": -0.01745636209120991,
+        "ci": [
+          -0.05236908627362973,
+          0.0
+        ],
+        "recurring": -0.03491272418241982,
+        "unfamiliar": 0.0,
+        "changed_pct": 0.7763157894736846,
+        "better": 0,
+        "worse": 1,
+        "accepted": 1,
+        "listed": 0
+      },
+      "checks": {
+        "score": 39.910719822875144,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recurring": 0.0,
+        "unfamiliar": 0.0,
+        "changed_pct": 0.013157894736842105,
+        "better": 0,
+        "worse": 0,
+        "accepted": 1,
+        "listed": 1
+      }
+    }
+  }
+}
