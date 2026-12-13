@@ -1,0 +1,374 @@
+{
+  "static": {
+    "biology": {
+      "total": 103,
+      "reserved": 77,
+      "all_mean": 3.5357364817325374,
+      "reserved_mean": 4.08868220325554,
+      "development_mean": 1.8981664602990311
+    },
+    "economics": {
+      "total": 103,
+      "reserved": 77,
+      "all_mean": 8.26484224956276,
+      "reserved_mean": 6.5435051658829275,
+      "development_mean": 13.362648228153034
+    },
+    "psychology": {
+      "total": 101,
+      "reserved": 76,
+      "all_mean": 7.537577333663534,
+      "reserved_mean": 7.879630256000011,
+      "development_mean": 6.497736449760639
+    }
+  },
+  "inputs": {
+    "biology": {
+      "data": "f63c7936b5a654221350879e2dd42484540442fbb8d4d18353fed6930fde46d0",
+      "documents": "0eec18512a97a3afcf1bcfe77cfa789079382f940dbe5eb0b85644b37ac6a59c",
+      "predictions": "f2ae5afd84f673f7379be92fc7c7f162700cc0ef09ea1fdedbfc50afb7bbdebc"
+    },
+    "economics": {
+      "data": "e3379f7a2f01bb54c3d7fdac5aab471523cc23d088372c4e94b10d8aa7bd6789",
+      "documents": "5ca748a1280fba3edaaa764a00bcc270ccde95c859a51aafd990bb224dab2306",
+      "predictions": "efa856bb3a6069353ae781c8f8e15bc62587f760fa956199fb4704f935277f74"
+    },
+    "psychology": {
+      "data": "fb8aeb7c31cc507df924eeb4d40ec6ea82214f493b15e1ef29e0a246387c4ff4",
+      "documents": "94676a104acc6af1ade5591c19aea13cc10e2e3764a1d4be508d9a5bcabde393",
+      "predictions": "97f772e9e15dd0a328d5fbc51c14267a8248629b5ecd4383a2b9061410560c7a"
+    }
+  },
+  "full": {
+    "minilm": {
+      "raw": 6.169862428333983,
+      "gain": 0.03998033523580649,
+      "recurring": 0.07996067047161298,
+      "unfamiliar": 0.0,
+      "matched": 0.9455263157894738,
+      "score": 6.209842763569789,
+      "ci": [
+        -0.10478806917365283,
+        0.20278615908680175
+      ],
+      "domains": {
+        "biology": {
+          "raw": 4.0904859239548745,
+          "gain": 0.13696765440029174,
+          "recurring": 0.2739353088005835,
+          "unfamiliar": 0.0,
+          "matched": 0.9689473684210527,
+          "accepted": 39,
+          "correct": 6
+        },
+        "economics": {
+          "raw": 6.539471105047065,
+          "gain": -0.022429111796814363,
+          "recurring": -0.044858223593628725,
+          "unfamiliar": 0.0,
+          "matched": 0.9681578947368421,
+          "accepted": 39,
+          "correct": 2
+        },
+        "psychology": {
+          "raw": 7.87963025600001,
+          "gain": 0.005402463103942107,
+          "recurring": 0.010804926207884214,
+          "unfamiliar": 0.0,
+          "matched": 0.8994736842105263,
+          "accepted": 27,
+          "correct": 1
+        }
+      }
+    },
+    "first": {
+      "raw": 6.169862428333983,
+      "gain": 0.3693157114563796,
+      "recurring": 0.7895752849197392,
+      "unfamiliar": -0.05094386200698009,
+      "matched": 0.9455263157894738,
+      "score": 6.539178139790362,
+      "ci": [
+        -0.12444797215044416,
+        1.025032655010748
+      ],
+      "domains": {
+        "biology": {
+          "raw": 4.0904859239548745,
+          "gain": -0.0055853718555913725,
+          "recurring": 0.0433922560109841,
+          "unfamiliar": -0.05456299972216679,
+          "matched": 0.9689473684210527,
+          "accepted": 77,
+          "correct": 5
+        },
+        "economics": {
+          "raw": 6.539471105047065,
+          "gain": 1.1599841311029142,
+          "recurring": 2.3748632270555,
+          "unfamiliar": -0.05489496484967207,
+          "matched": 0.9681578947368421,
+          "accepted": 77,
+          "correct": 7
+        },
+        "psychology": {
+          "raw": 7.87963025600001,
+          "gain": -0.046451624878184106,
+          "recurring": -0.0495296283072667,
+          "unfamiliar": -0.0433736214491014,
+          "matched": 0.8994736842105263,
+          "accepted": 76,
+          "correct": 3
+        }
+      }
+    },
+    "oracle3": {
+      "raw": 6.169862428333983,
+      "gain": 1.1421612466224824,
+      "recurring": 2.2863809345488577,
+      "unfamiliar": -0.0020584413038926266,
+      "matched": 0.9455263157894738,
+      "score": 7.312023674956465,
+      "ci": [
+        0.49409015889617736,
+        1.953285005408588
+      ],
+      "domains": {
+        "biology": {
+          "raw": 4.0904859239548745,
+          "gain": 0.2817648690700815,
+          "recurring": 0.563529738140163,
+          "unfamiliar": 0.0,
+          "matched": 0.9689473684210527,
+          "accepted": 9,
+          "correct": 9
+        },
+        "economics": {
+          "raw": 6.539471105047065,
+          "gain": 1.7051312271527452,
+          "recurring": 3.416437778217169,
+          "unfamiliar": -0.00617532391167788,
+          "matched": 0.9681578947368421,
+          "accepted": 9,
+          "correct": 9
+        },
+        "psychology": {
+          "raw": 7.87963025600001,
+          "gain": 1.4395876436446202,
+          "recurring": 2.8791752872892404,
+          "unfamiliar": 0.0,
+          "matched": 0.8994736842105263,
+          "accepted": 9,
+          "correct": 9
+        }
+      }
+    },
+    "supplied": {
+      "raw": 6.169862428333983,
+      "gain": 4.431195063416792,
+      "recurring": 8.862390126833583,
+      "unfamiliar": 0.0,
+      "matched": 0.9455263157894738,
+      "score": 10.601057491750774,
+      "ci": [
+        3.1065727251359307,
+        5.846237272030827
+      ],
+      "domains": {
+        "biology": {
+          "raw": 4.0904859239548745,
+          "gain": 1.537832381328364,
+          "recurring": 3.075664762656728,
+          "unfamiliar": 0.0,
+          "matched": 0.9689473684210527,
+          "accepted": 77,
+          "correct": 77
+        },
+        "economics": {
+          "raw": 6.539471105047065,
+          "gain": 6.785902586598202,
+          "recurring": 13.571805173196404,
+          "unfamiliar": 0.0,
+          "matched": 0.9681578947368421,
+          "accepted": 77,
+          "correct": 77
+        },
+        "psychology": {
+          "raw": 7.87963025600001,
+          "gain": 4.969850222323811,
+          "recurring": 9.939700444647622,
+          "unfamiliar": 0.0,
+          "matched": 0.8994736842105263,
+          "accepted": 76,
+          "correct": 76
+        }
+      }
+    }
+  },
+  "body": {
+    "minilm": {
+      "raw": 5.55554073328884,
+      "gain": -0.12168991994384792,
+      "recurring": -0.24298807658018795,
+      "unfamiliar": -0.00039176330750790217,
+      "matched": 0.6912280701754386,
+      "score": 5.433850813344992,
+      "ci": [
+        -0.356836325370576,
+        0.04430254049025271
+      ],
+      "domains": {
+        "biology": {
+          "raw": 3.479741456420331,
+          "gain": 0.0,
+          "recurring": 0.0,
+          "unfamiliar": 0.0,
+          "matched": 0.791578947368421,
+          "accepted": 39,
+          "correct": 6
+        },
+        "economics": {
+          "raw": 6.6437816520561475,
+          "gain": -0.43152357056692286,
+          "recurring": -0.8630471411338457,
+          "unfamiliar": 0.0,
+          "matched": 0.6692105263157895,
+          "accepted": 39,
+          "correct": 2
+        },
+        "psychology": {
+          "raw": 6.543099091390043,
+          "gain": 0.06645381073537907,
+          "recurring": 0.13408291139328182,
+          "unfamiliar": -0.0011752899225237064,
+          "matched": 0.6128947368421053,
+          "accepted": 27,
+          "correct": 1
+        }
+      }
+    },
+    "first": {
+      "raw": 5.55554073328884,
+      "gain": -0.010675412800376918,
+      "recurring": 0.010780837970114273,
+      "unfamiliar": -0.03213166357086812,
+      "matched": 0.6912280701754386,
+      "score": 5.544865320488463,
+      "ci": [
+        -0.40764801324996075,
+        0.46150544798625764
+      ],
+      "domains": {
+        "biology": {
+          "raw": 3.479741456420331,
+          "gain": -0.12017367619420467,
+          "recurring": -0.18578435266624255,
+          "unfamiliar": -0.05456299972216679,
+          "matched": 0.791578947368421,
+          "accepted": 77,
+          "correct": 5
+        },
+        "economics": {
+          "raw": 6.6437816520561475,
+          "gain": 0.30701486106034076,
+          "recurring": 0.6158369235645382,
+          "unfamiliar": -0.001807201443856768,
+          "matched": 0.6692105263157895,
+          "accepted": 77,
+          "correct": 7
+        },
+        "psychology": {
+          "raw": 6.543099091390043,
+          "gain": -0.21886742326726685,
+          "recurring": -0.39771005698795286,
+          "unfamiliar": -0.040024789546580807,
+          "matched": 0.6128947368421053,
+          "accepted": 76,
+          "correct": 3
+        }
+      }
+    },
+    "oracle3": {
+      "raw": 5.55554073328884,
+      "gain": 0.6692590512202771,
+      "recurring": 1.3385181024405541,
+      "unfamiliar": 0.0,
+      "matched": 0.6912280701754386,
+      "score": 6.224799784509117,
+      "ci": [
+        0.19109345487044554,
+        1.2837596519194918
+      ],
+      "domains": {
+        "biology": {
+          "raw": 3.479741456420331,
+          "gain": 0.0,
+          "recurring": 0.0,
+          "unfamiliar": 0.0,
+          "matched": 0.791578947368421,
+          "accepted": 9,
+          "correct": 9
+        },
+        "economics": {
+          "raw": 6.6437816520561475,
+          "gain": 0.7306789336018749,
+          "recurring": 1.4613578672037497,
+          "unfamiliar": 0.0,
+          "matched": 0.6692105263157895,
+          "accepted": 9,
+          "correct": 9
+        },
+        "psychology": {
+          "raw": 6.543099091390043,
+          "gain": 1.2770982200589562,
+          "recurring": 2.5541964401179125,
+          "unfamiliar": 0.0,
+          "matched": 0.6128947368421053,
+          "accepted": 9,
+          "correct": 9
+        }
+      }
+    },
+    "supplied": {
+      "raw": 5.55554073328884,
+      "gain": 2.0566555301865934,
+      "recurring": 4.113311060373187,
+      "unfamiliar": 0.0,
+      "matched": 0.6912280701754386,
+      "score": 7.612196263475433,
+      "ci": [
+        1.1396965966651247,
+        3.086843479471238
+      ],
+      "domains": {
+        "biology": {
+          "raw": 3.479741456420331,
+          "gain": 0.5985897403352972,
+          "recurring": 1.1971794806705944,
+          "unfamiliar": 0.0,
+          "matched": 0.791578947368421,
+          "accepted": 77,
+          "correct": 77
+        },
+        "economics": {
+          "raw": 6.6437816520561475,
+          "gain": 3.8339902104201857,
+          "recurring": 7.6679804208403715,
+          "unfamiliar": 0.0,
+          "matched": 0.6692105263157895,
+          "accepted": 77,
+          "correct": 77
+        },
+        "psychology": {
+          "raw": 6.543099091390043,
+          "gain": 1.7373866398042976,
+          "recurring": 3.4747732796085953,
+          "unfamiliar": 0.0,
+          "matched": 0.6128947368421053,
+          "accepted": 76,
+          "correct": 76
+        }
+      }
+    }
+  }
+}

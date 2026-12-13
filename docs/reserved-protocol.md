@@ -1,0 +1,11 @@
+# Opening the reserved BRIGHT split
+
+Recorded on 13 December 2026 before inspecting the local evaluation question text or scoring it. The author authorized opening the split. The development replay at d1dd237 remains unchanged. Preserve its input and output hashes. No future tuning on these questions qualifies as independent confirmation.
+
+The original Reasoning-3B candidate lists, historical synthetic requests and three AI votes exist for development only. This is a separate local transfer test. It uses all reserved biology, economics and psychology questions, the existing E5-small-v2 document matrices and full original queries (query prefix, mean pooling, normalized, 512 tokens). The historical request is the first nonempty line of the post. This is a deterministic title proxy and is present verbatim in the full query. Separately replay the remaining body as the incoming query on nonempty bodies to test sensitivity. BRIGHT positives for the full question are proxies for title or body relevance.
+
+Use 100 random half-domain histories with the same seed offsets and 50% traffic weighting. Use the same fixed 0.03 E5 margin (192 tokens for matching), one promotion in the original top 100 only, no substitution for unresolved keys, official exclusions and 10,000 paired within-domain question bootstrap draws. Preserve this design if scores disappoint.
+
+The primary comparison is E5 with automatic review versus unchanged E5. Retrieve the first three earlier candidates using the title and E5. Select the highest-scoring candidate under the cached MS MARCO MiniLM cross-encoder if its logit is strictly positive. Freeze the three candidates and decisions before using the labels for scoring. Also evaluate unchecked first result, first listed positive in three checks, and a supplied hash-selected positive. The last two are optimistic reference conditions. The full-query E5 baseline also runs on development to describe the complete three domains with ordinary unweighted query means per domain. No memory or training labels enter that baseline.
+
+The comparison with published NVIDIA results is descriptive. The recurring protocol, subset and use of historical relevance labels preclude assigning a leaderboard position. The BRIGHT task evaluates retrieval, not generated answers.

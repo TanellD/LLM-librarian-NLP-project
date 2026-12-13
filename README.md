@@ -58,7 +58,13 @@ flowchart LR
 - [Methodology](docs/methodology.md) ? [Reproduction](docs/reproduction.md) ? [Experiment index](experiments/README.md)
 - [Numerical results](results/summary.json) ? [Limitations](docs/limitations.md) ? [Earlier experiments](docs/exploratory_findings.md)
 
-These are exploratory retrieval results with synthetic recurrence. The 230 reserved questions were excluded. The baseline uses the encoder alone. NVIDIA's [agentic BRIGHT submission](https://github.com/NVIDIA/NeMo-Retriever/blob/main/retrieval-bench/submissions/bright_agentic.md) is a separate system. It does not establish a BRIGHT leaderboard record or measure generated answers.
+These are exploratory retrieval results with synthetic recurrence. The development replay excludes all 230 reserved questions. A [separate transfer test](results/reserved-e5-v1/README.md) subsequently opened those questions and found a +0.04 point change with E5-small-v2 and automatic MiniLM review (95% interval -0.10 to +0.20). The baseline uses the encoder alone. NVIDIA's [agentic BRIGHT submission](https://github.com/NVIDIA/NeMo-Retriever/blob/main/retrieval-bench/submissions/bright_agentic.md) is a separate system. It does not establish a BRIGHT leaderboard record or measure generated answers.
+
+## Benchmark scope and authorship
+
+See the [BRIGHT comparison and paid-run estimate](docs/leaderboard-and-cost.md) for the published full agent results and conditions for a comparable run.
+
+I am the sole author. I developed the ideas, read and double-checked the sources, and checked the experimental results. I used GPT-6.1 Sol via Codex and DeepSeek for source discovery, GPT-6.1 Sol for programming assistance, and GPT-6.3 Astra for report finalization and reproducibility checks. The experimental judges are described separately in the [methodology](docs/methodology.md).
 
 ## Citation
 

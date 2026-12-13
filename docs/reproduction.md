@@ -22,3 +22,7 @@ The original supplied-positive experiment allowed outside-pool insertion. This r
 ## Rebuild the figures
 
 Install the optional plotting dependency with `python -m pip install matplotlib==3.9.4`. Run `python scripts/plot_results.py` to regenerate the SVGs from results/summary.json. Add `--paper` to also write vector PDFs to submission/figures. The points use the stored paired estimates and intervals. The lines and shaded bands connect the measured settings.
+
+## Separate E5 transfer experiment
+
+The [230-question study](../results/reserved-e5-v1/README.md) requires additional local inputs. It does not change the original replay snapshot.
