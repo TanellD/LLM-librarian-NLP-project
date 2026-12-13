@@ -15,6 +15,10 @@ For a new sweep, edit [study.json](../configs/study.json) and run without --chec
 
 ## Reproduction boundary
 
-The offline package begins at the stored rankings, similarities, control decisions and AI labels. It does not rerun GPU encoding, generate historical explanations, refit calibrated baselines or call judges. The original NVIDIA checkpoint revision was ca4de70043881020b683a6556ce1d73fa7702345. The E5-small-v2 revision was ffb93f3bd4047442299a41ebb6fa998a38507c52. The workload contains development keys only.
+The offline package begins at the stored rankings, similarities, control decisions and AI labels. It does not rerun GPU encoding, generate historical explanations, refit calibrated baselines or call judges. The original NVIDIA Llama NV-Embed-Reasoning-3B checkpoint revision was ca4de70043881020b683a6556ce1d73fa7702345. The E5-small-v2 revision was ffb93f3bd4047442299a41ebb6fa998a38507c52. The workload contains development keys only.
 
 The original supplied-positive experiment allowed outside-pool insertion. This replay adds a matched restricted comparison. Its calculation is separate from the 26 historical comparisons. Results are rounded to six decimal places after scoring.
+
+## Rebuild the figures
+
+Install the optional plotting dependency with `python -m pip install matplotlib==3.9.4`. Run `python scripts/plot_results.py` to regenerate the SVGs from results/summary.json. Add `--paper` to also write vector PDFs to submission/figures. The points use the stored paired estimates and intervals. The lines and shaded bands connect the measured settings.

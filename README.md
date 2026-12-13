@@ -2,7 +2,7 @@
 
 When a question returns in different words, can a retriever reuse evidence from the first encounter?
 
-We extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions and 100 simulated histories**. Librarian matches an incoming query to an earlier issue and moves one accepted passage to the front when the match is confident. The experiment varies both how often issues recur and how reliably earlier evidence is selected.
+I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions and 100 simulated histories**. Librarian matches an incoming query to an earlier issue and moves one accepted passage to the front when the match is confident. The experiment varies both how often issues recur and how reliably earlier evidence is selected.
 
 ## Run the paper replay
 
@@ -19,7 +19,7 @@ The replay runs offline on CPU after installation. It regenerates the history sa
 
 ## Results at 50% recurrence
 
-Equal-domain nDCG@10 in points on the three-domain development set. The unchanged [NVIDIA retriever](https://huggingface.co/nvidia/llama-nv-embed-reasoning-3b) scores **53.08**.
+Equal-domain nDCG@10 in points on the three-domain development set. The baseline encodes the original question with [NVIDIA Llama NV-Embed-Reasoning-3B](https://huggingface.co/nvidia/llama-nv-embed-reasoning-3b) and ranks documents by dot product. It scores **53.08**. The charts abbreviate this baseline as **Reasoning-3B**.
 
 | Earlier evidence | Candidate access | Score | Gain | Paired 95% interval |
 |---|---|---:|---:|---:|
@@ -28,15 +28,25 @@ Equal-domain nDCG@10 in points on the three-domain development set. The unchange
 | First BRIGHT positive in three checks | Top 100 only | 55.65 | +2.57 | +1.10 to +4.28 |
 | First passage with two AI Direct votes | Top 100 only | 52.13 | -0.96 | -2.46 to +0.63 |
 
+![Change in nDCG by evidence source at 50% recurrence, with paired 95% intervals](results/figures/evidence.svg)
+
 **What changes the outcome?** With three simulated checks the gain ranges from -0.07 on unfamiliar questions to +5.21 on recurring ones. At 50% recurrence and 20% hypothetical false rejection, increasing false acceptance from 5% to 20% lowers expected gain from 1.73 to 0.88. Automated feedback did not reproduce the oracle gain on the official labels.
+
+![The gain increases from -0.07 to +5.21 points as recurrence increases](results/figures/recurrence.svg)
+
+![At 20% false rejection and 50% recurrence, higher false acceptance reduces the expected gain](results/figures/feedback.svg)
+
+## Retrieval and review
+
+The historical search combines BM25 and [E5-small-v2](https://huggingface.co/intfloat/e5-small-v2) with [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114). The [method description](docs/methodology.md) identifies the exact model endpoints, review rule and cache controls.
 
 ```mermaid
 flowchart LR
   H[Earlier request] --> S[Historical search]
   S --> V[Review up to three passages]
   V --> M[Issue and optional passage]
-  Q[Later question] --> N[NVIDIA top 100]
-  Q --> G[E5 match with margin]
+  Q[Later question] --> N[Reasoning-3B top 100]
+  Q --> G[E5-small-v2 match with margin]
   M --> G
   G --> R[Promote or abstain]
   N --> R
@@ -48,7 +58,7 @@ flowchart LR
 - [Methodology](docs/methodology.md) ? [Reproduction](docs/reproduction.md) ? [Experiment index](experiments/README.md)
 - [Numerical results](results/summary.json) ? [Limitations](docs/limitations.md) ? [Earlier experiments](docs/exploratory_findings.md)
 
-These are exploratory retrieval results with synthetic recurrence. The 230 reserved questions were excluded. The NVIDIA comparison uses the encoder alone. It does not establish a BRIGHT leaderboard record or measure generated answers.
+These are exploratory retrieval results with synthetic recurrence. The 230 reserved questions were excluded. The baseline uses the encoder alone. NVIDIA's [agentic BRIGHT submission](https://github.com/NVIDIA/NeMo-Retriever/blob/main/retrieval-bench/submissions/bright_agentic.md) is a separate system. It does not establish a BRIGHT leaderboard record or measure generated answers.
 
 ## Citation
 
