@@ -74,6 +74,10 @@ The [four follow-up experiments](results/sequence-v1/README.md) tested diversifi
 
 The [outside-top-100 study](results/outside-v1/README.md) found that the six saved historical passages could cover eight of E5's 151 complete misses and one of DIVER's 25 on the 230 title histories. Automatic insertion recovered one for E5 and none for DIVER. Allowing insertion reduced the gain from promoting existing E5 candidates from +0.76 to +0.37 points. Run `python scripts/score_outside.py --check` to replay the comparisons.
 
+## Where should historical feedback enter retrieval?
+
+The [candidate, query and document experiments](results/interventions-v1/README.md) tested three alternatives to first-place insertion. On 230 E5 title histories, query expansion added 0.55 nDCG@10 points and document enrichment added 0.28. Both intervals include zero. Without a repeated title, query expansion improved recall@100 by 1.20 points, with an uncertain advantage over feedback from the current leader. Run `python scripts/score_interventions.py --check`.
+
 ## Can Librarian skip the full agent?
 
 The [offline routing experiment](results/agent-routing-v1/README.md) uses memory to decide whether to serve the local ranking. Requiring an AI-reviewed passage to match the current first result would bypass 5.07% of agent sessions. On this fixed replay the maximum possible overall loss is 0.41 nDCG points, even against perfect results on every bypassed request. A broader overlap rule could bypass 26.39%, with unknown quality relative to the agent. These are potential session reductions. Full Claude Opus 4.5 traces and net dollar savings are unavailable.
