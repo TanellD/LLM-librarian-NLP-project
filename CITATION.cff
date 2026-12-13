@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the underlying BRIGHT benchmark."
+title: "LLM Librarian: Recurring Questions and Feedback Quality on BRIGHT"
+type: software
+authors:
+  - name: "TanellD"
+repository-code: "https://github.com/TanellD/LLM-librarian-NLP-project"
+version: "0.1.0"

@@ -1,0 +1,20 @@
+# Reproducing the paper
+
+Use Python 3.11 with the pinned NumPy version. Run from the repository root. The scripts use the local src directory directly. Editable installation with `python -m pip install -e .` is optional.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/prepare_dataset.py
+python scripts/reproduce_results.py --check
+python -m unittest discover -s tests -v
+```
+
+The dataset check regenerates all histories in memory and compares their order with the committed manifest. The second command after installation recomputes the 27 comparisons in [summary.json](../results/summary.json), including percentile intervals. The expected snapshot is read only after scoring. To save a separate report use `python scripts/reproduce_results.py --output runs.json`.
+
+For a new sweep, edit [study.json](../configs/study.json) and run without --check. The margin changes the Librarian matcher. Existing baseline decisions stay frozen. The traffic list controls recurrence sensitivity. Each pair in errors specifies false acceptance then false rejection.
+
+## Reproduction boundary
+
+The offline package begins at the stored rankings, similarities, control decisions and AI labels. It does not rerun GPU encoding, generate historical explanations, refit calibrated baselines or call judges. The original NVIDIA checkpoint revision was ca4de70043881020b683a6556ce1d73fa7702345. The E5-small-v2 revision was ffb93f3bd4047442299a41ebb6fa998a38507c52. The workload contains development keys only.
+
+The original supplied-positive experiment allowed outside-pool insertion. This replay adds a matched restricted comparison. Its calculation is separate from the 26 historical comparisons. Results are rounded to six decimal places after scoring.

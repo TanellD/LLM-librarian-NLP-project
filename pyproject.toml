@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recurring-librarian"
+version = "0.1.0"
+description = "Offline evaluation of retrieval memory on recurring BRIGHT questions"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

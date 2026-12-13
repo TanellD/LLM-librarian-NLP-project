@@ -17,7 +17,17 @@ __pycache__/
 /artifacts/
 /runs/
 /models/
+/.cache/
 
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local archive, research tools, build and editor state
+/.research-archive/
+/.openai/
+/.vscode/
+*.egg-info/
+build/
+dist/
+.coverage

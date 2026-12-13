@@ -1,0 +1,338 @@
+{
+  "baselines": {
+    "exact": {
+      "nvidia": 53.083967,
+      "score": 53.083967,
+      "gain": 0,
+      "ci": [
+        0,
+        0
+      ],
+      "listed": 77.0,
+      "unlisted": 0,
+      "expected_checks": 0
+    },
+    "tfidf": {
+      "nvidia": 53.083967,
+      "score": 58.491935,
+      "gain": 5.407968,
+      "ci": [
+        2.644607,
+        8.62503
+      ],
+      "listed": 77.0,
+      "unlisted": 0,
+      "expected_checks": 0
+    },
+    "bm25": {
+      "nvidia": 53.083967,
+      "score": 57.05994,
+      "gain": 3.975973,
+      "ci": [
+        1.517352,
+        6.879798
+      ],
+      "listed": 77.0,
+      "unlisted": 0,
+      "expected_checks": 0
+    },
+    "cosine": {
+      "nvidia": 53.083967,
+      "score": 61.320709,
+      "gain": 8.236742,
+      "ci": [
+        5.148123,
+        11.63542
+      ],
+      "listed": 77.0,
+      "unlisted": 0,
+      "expected_checks": 0
+    },
+    "margin": {
+      "nvidia": 53.083967,
+      "score": 62.331887,
+      "gain": 9.24792,
+      "ci": [
+        6.229245,
+        12.547491
+      ],
+      "listed": 77.0,
+      "unlisted": 0,
+      "expected_checks": 0
+    }
+  },
+  "memory": {
+    "resolved": {
+      "nvidia": 53.083967,
+      "score": 62.132739,
+      "gain": 9.048772,
+      "ci": [
+        6.146594,
+        12.205313
+      ],
+      "listed": 77.0,
+      "unlisted": 0,
+      "expected_checks": 0
+    },
+    "resolved_top100": {
+      "nvidia": 53.083967,
+      "score": 60.058694,
+      "gain": 6.974727,
+      "ci": [
+        4.29779,
+        9.900985
+      ],
+      "listed": 77.0,
+      "unlisted": 0,
+      "expected_checks": 0
+    },
+    "three_checks": {
+      "nvidia": 53.083967,
+      "score": 55.653287,
+      "gain": 2.569321,
+      "ci": [
+        1.0995,
+        4.281556
+      ],
+      "listed": 33.0,
+      "unlisted": 0,
+      "expected_checks": 177.0
+    }
+  },
+  "feedback": {
+    "0/0": {
+      "nvidia": 53.083967,
+      "score": 55.653287,
+      "gain": 2.569321,
+      "ci": [
+        1.0995,
+        4.281556
+      ],
+      "listed": 33.0,
+      "unlisted": 0,
+      "expected_checks": 177.0
+    },
+    "0.01/0": {
+      "nvidia": 53.083967,
+      "score": 55.589651,
+      "gain": 2.505684,
+      "ci": [
+        1.03464,
+        4.219752
+      ],
+      "listed": 32.8803,
+      "unlisted": 1.426544,
+      "expected_checks": 175.5347
+    },
+    "0.05/0": {
+      "nvidia": 53.083967,
+      "score": 55.344397,
+      "gain": 2.26043,
+      "ci": [
+        0.801163,
+        3.995304
+      ],
+      "listed": 32.4075,
+      "unlisted": 6.868,
+      "expected_checks": 169.7675
+    },
+    "0.05/0.2": {
+      "nvidia": 53.083967,
+      "score": 54.816025,
+      "gain": 1.732059,
+      "ci": [
+        0.553894,
+        3.130275
+      ],
+      "listed": 27.982,
+      "unlisted": 7.197,
+      "expected_checks": 178.9175
+    },
+    "0.1/0.2": {
+      "nvidia": 53.083967,
+      "score": 54.509558,
+      "gain": 1.425592,
+      "ci": [
+        0.228188,
+        2.833079
+      ],
+      "listed": 27.496,
+      "unlisted": 13.734,
+      "expected_checks": 171.71
+    },
+    "0.2/0.2": {
+      "nvidia": 53.083967,
+      "score": 53.964436,
+      "gain": 0.88047,
+      "ci": [
+        -0.382112,
+        2.329752
+      ],
+      "listed": 26.56,
+      "unlisted": 24.96,
+      "expected_checks": 158.0
+    },
+    "0.5/0.2": {
+      "nvidia": 53.083967,
+      "score": 52.797447,
+      "gain": -0.28652,
+      "ci": [
+        -1.766626,
+        1.315463
+      ],
+      "listed": 24.04,
+      "unlisted": 46.23,
+      "expected_checks": 122.51
+    },
+    "1/0": {
+      "nvidia": 53.083967,
+      "score": 52.59813,
+      "gain": -0.485836,
+      "ci": [
+        -2.318094,
+        1.528116
+      ],
+      "listed": 24.0,
+      "unlisted": 53.0,
+      "expected_checks": 77.0
+    }
+  },
+  "recurrence": {
+    "0": {
+      "nvidia": 52.545259,
+      "score": 52.471717,
+      "gain": -0.073541,
+      "ci": [
+        -0.235574,
+        0.014949
+      ],
+      "listed": 33.0,
+      "unlisted": 0,
+      "expected_checks": 177.0
+    },
+    "0.1": {
+      "nvidia": 52.653,
+      "score": 53.108031,
+      "gain": 0.455031,
+      "ci": [
+        0.125256,
+        0.819425
+      ],
+      "listed": 33.0,
+      "unlisted": 0,
+      "expected_checks": 177.0
+    },
+    "0.25": {
+      "nvidia": 52.814613,
+      "score": 54.062502,
+      "gain": 1.24789,
+      "ci": [
+        0.501926,
+        2.11398
+      ],
+      "listed": 33.0,
+      "unlisted": 0,
+      "expected_checks": 177.0
+    },
+    "0.5": {
+      "nvidia": 53.083967,
+      "score": 55.653287,
+      "gain": 2.569321,
+      "ci": [
+        1.0995,
+        4.281556
+      ],
+      "listed": 33.0,
+      "unlisted": 0,
+      "expected_checks": 177.0
+    },
+    "0.75": {
+      "nvidia": 53.353321,
+      "score": 57.244073,
+      "gain": 3.890752,
+      "ci": [
+        1.688583,
+        6.462276
+      ],
+      "listed": 33.0,
+      "unlisted": 0,
+      "expected_checks": 177.0
+    },
+    "1": {
+      "nvidia": 53.622675,
+      "score": 58.834858,
+      "gain": 5.212183,
+      "ci": [
+        2.288195,
+        8.641624
+      ],
+      "listed": 33.0,
+      "unlisted": 0,
+      "expected_checks": 177.0
+    }
+  },
+  "automated": {
+    "official": {
+      "nvidia": 53.083967,
+      "score": 52.127758,
+      "gain": -0.956209,
+      "ci": [
+        -2.464285,
+        0.628094
+      ],
+      "listed": 18.0,
+      "unlisted": 26.0,
+      "expected_checks": 0
+    },
+    "pooled": {
+      "nvidia": 57.350878,
+      "score": 58.064075,
+      "gain": 0.713196,
+      "ci": [
+        -0.611696,
+        2.22793
+      ],
+      "listed": 18.0,
+      "unlisted": 26.0,
+      "expected_checks": 0
+    }
+  },
+  "ablations": {
+    "original_three": {
+      "nvidia": 53.083967,
+      "score": 53.642339,
+      "gain": 0.558373,
+      "ci": [
+        0.000562,
+        1.303813
+      ],
+      "listed": 9.0,
+      "unlisted": 0,
+      "expected_checks": 219.0
+    },
+    "unchecked": {
+      "nvidia": 53.083967,
+      "score": 52.59813,
+      "gain": -0.485836,
+      "ci": [
+        -2.318094,
+        1.528116
+      ],
+      "listed": 24.0,
+      "unlisted": 53.0,
+      "expected_checks": 0
+    },
+    "generated_ten": {
+      "nvidia": 53.083967,
+      "score": 55.706201,
+      "gain": 2.622235,
+      "ci": [
+        1.148763,
+        4.348449
+      ],
+      "listed": 41.0,
+      "unlisted": 0,
+      "expected_checks": 463.0
+    }
+  }
+}
