@@ -22,7 +22,9 @@ mpl.rcParams.update({
 def render(fig, name, paper):
     target = ROOT / "results/figures"
     target.mkdir(parents=True, exist_ok=True)
-    fig.savefig(target / (name + ".svg"), metadata={"Date": None})
+    svg = target / (name + ".svg")
+    fig.savefig(svg, metadata={"Date": None})
+    svg.write_bytes(b"".join(line.rstrip()+b"\n" for line in svg.read_bytes().splitlines()))
     if paper:
         dest = ROOT / "submission/figures"
         dest.mkdir(parents=True, exist_ok=True)
@@ -76,10 +78,40 @@ def trend(rows, name, label, color, ticks, paper):
     render(fig, name, paper)
 
 
+def transfer_chart(paper=False):
+    nvidia = json.loads((ROOT / "results/summary.json").read_bytes())
+    other = json.loads((ROOT / "results/diver-v1/summary.json").read_bytes())
+    series = [
+        ("Reasoning-3B", INK, "o", dict(majority=nvidia["automated"]["official"],
+            three_checks=nvidia["memory"]["three_checks"], resolved=nvidia["memory"]["resolved_top100"])),
+        ("DIVER 4B", TEAL, "s", other["recurring"]),
+        ("DIVER 4B + GroupRank 7B", AMBER, "^", other["grouprank"]),
+    ]
+    fig, ax = plt.subplots(figsize=(7.35, 3.65))
+    fig.subplots_adjust(left=.25, right=.875, bottom=.19, top=.83)
+    ax.set_yticks([0,1,2],["Supplied positive","Up to three checks","AI majority"])
+    ax.set_ylim(-.5,2.5)
+    ax.set_xlim(-4,14)
+    ax.grid(axis="x", color="#DEE6EC")
+    ax.axvline(0, color=INK, linewidth=1.1)
+    for i,(name,color,marker,rows) in enumerate(series):
+        for j,k in enumerate(("resolved","three_checks","majority")):
+            y = j + .24*(1-i)
+            g = rows[k]["gain"]
+            lo,hi = rows[k]["ci"]
+            ax.errorbar(g,y,xerr=[[g-lo],[hi-g]],color=color,fmt=marker,
+                        capsize=3,lw=1.6,markersize=5,label=name if not j else None)
+            ax.text(14.6,y,f"{g:+.2f}",va="center",weight="bold",color=color,fontsize=9)
+    ax.set_xlabel("Change in nDCG@10 from adding Librarian (points)",labelpad=6)
+    fig.legend(loc="upper center",ncol=3,frameon=False,fontsize=9)
+    render(fig,"diver",paper)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", action="store_true", help="Also write PDFs under submission/")
     paper = parser.parse_args().paper
+    transfer_chart(paper)
     data = json.loads((ROOT / "results/summary.json").read_text())
     interval_chart([
         ("Supplied, insertion allowed", data["memory"]["resolved"]),

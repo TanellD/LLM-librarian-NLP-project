@@ -12,6 +12,8 @@ From a checkout with Python 3.11, run the following in a virtual environment.
 python -m pip install -r requirements.txt
 python scripts/prepare_dataset.py
 python scripts/reproduce_results.py --check
+python scripts/diver_group_results.py --check
+python scripts/score_diver.py --check
 python -m unittest discover -s tests
 ```
 
@@ -51,6 +53,12 @@ flowchart LR
   G --> R[Promote or abstain]
   N --> R
 ```
+
+## Does the gain transfer to DIVER?
+
+At 50% recurrence, three simulated label-guided checks improved [Diver-Retriever-4B-1020](https://huggingface.co/AQ-MedAI/Diver-Retriever-4B-1020) by **3.04 points** and its [GroupRank-7B](https://huggingface.co/AQ-MedAI/Diver-GroupRank-7B) reranking by **2.32 points**. Automatic feedback gave +0.47 and −0.07 points respectively. Both automatic intervals include zero. The [component experiment](results/diver-v1/README.md) uses original queries and the same 77 development issues. The full DIVER-v3 leaderboard result covers a different pipeline and workload.
+
+![Paired gains from Librarian across three rankings and three feedback sources](results/figures/diver.svg)
 
 ## Can Librarian skip the full agent?
 

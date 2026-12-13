@@ -1,0 +1,158 @@
+{
+  "model": "AQ-MedAI/Diver-GroupRank-7B",
+  "revision": "42a9504b32616f155970d5b7f349b63dc24b3e27",
+  "source": "c9fcbc3d68fce972d00e93131d2748fe0d5207941a662e2b12007acb27ea1dfb",
+  "inputs": "a2167050560980ba39451dfe12c2c6cdc0b9e31b0ea4717e692ab2419bfc3cd0",
+  "pilot": [
+    "biology:14",
+    "biology:30",
+    "economics:59",
+    "economics:52",
+    "psychology:77",
+    "psychology:31"
+  ],
+  "batches": [
+    {
+      "seconds": 81.10083017498255,
+      "n": 6,
+      "generated": 139075,
+      "invalid": 0
+    },
+    {
+      "seconds": 156.77819168008864,
+      "n": 12,
+      "generated": 279775,
+      "invalid": 0
+    },
+    {
+      "seconds": 143.55289463791996,
+      "n": 12,
+      "generated": 268842,
+      "invalid": 0
+    },
+    {
+      "seconds": 134.803574712947,
+      "n": 12,
+      "generated": 272120,
+      "invalid": 0
+    },
+    {
+      "seconds": 188.62743455497548,
+      "n": 12,
+      "generated": 287085,
+      "invalid": 0
+    },
+    {
+      "seconds": 113.724926691968,
+      "n": 12,
+      "generated": 268652,
+      "invalid": 0
+    },
+    {
+      "seconds": 127.24982243031263,
+      "n": 11,
+      "generated": 231272,
+      "invalid": 0
+    }
+  ],
+  "stop": {
+    "stop": [
+      "</answer>"
+    ],
+    "include_stop_str_in_output": true
+  },
+  "prompt": 4568739,
+  "generated": 1746821,
+  "invalid": 0,
+  "queries": 77,
+  "pilot_comparison": {
+    "initial": {
+      "seconds": 481.003823261708,
+      "n": 6,
+      "generated": 960000,
+      "invalid": 0
+    },
+    "equal_groups": 84,
+    "equal_scores": 1064,
+    "equal_orders": 1
+  },
+  "tokens": {
+    "biology:14": 63245,
+    "biology:30": 57689,
+    "economics:59": 86563,
+    "economics:52": 91595,
+    "psychology:77": 64740,
+    "psychology:31": 89162,
+    "psychology:46": 88019,
+    "psychology:1": 97382,
+    "psychology:57": 112572,
+    "psychology:72": 94957,
+    "economics:102": 116035,
+    "psychology:70": 104536,
+    "psychology:23": 78676,
+    "biology:43": 61787,
+    "economics:29": 109722,
+    "biology:26": 56989,
+    "economics:43": 117409,
+    "biology:17": 59709,
+    "biology:50": 53170,
+    "economics:78": 80734,
+    "psychology:27": 111272,
+    "psychology:62": 108354,
+    "economics:15": 95797,
+    "economics:22": 70102,
+    "psychology:8": 73354,
+    "economics:42": 98530,
+    "biology:63": 63984,
+    "economics:36": 75828,
+    "economics:79": 125129,
+    "biology:32": 54454,
+    "economics:74": 136395,
+    "economics:38": 77950,
+    "economics:33": 95809,
+    "psychology:87": 81808,
+    "economics:61": 66788,
+    "psychology:5": 77900,
+    "biology:36": 57577,
+    "biology:75": 52247,
+    "economics:35": 105751,
+    "psychology:61": 107046,
+    "biology:65": 60426,
+    "psychology:94": 88566,
+    "economics:32": 102553,
+    "psychology:14": 78197,
+    "biology:52": 65291,
+    "economics:97": 76556,
+    "biology:68": 63531,
+    "economics:53": 103495,
+    "psychology:98": 107872,
+    "biology:82": 48549,
+    "psychology:74": 107273,
+    "biology:41": 62339,
+    "economics:98": 134163,
+    "economics:94": 120310,
+    "biology:48": 63822,
+    "psychology:75": 81770,
+    "biology:78": 62253,
+    "biology:18": 53472,
+    "economics:100": 85339,
+    "biology:39": 63585,
+    "psychology:12": 75446,
+    "biology:44": 64656,
+    "biology:24": 60005,
+    "economics:93": 103616,
+    "biology:21": 68687,
+    "psychology:51": 86004,
+    "biology:77": 59030,
+    "biology:93": 53478,
+    "economics:89": 97864,
+    "psychology:60": 79492,
+    "biology:94": 54882,
+    "psychology:22": 84786,
+    "economics:73": 96498,
+    "economics:65": 69020,
+    "biology:20": 56126,
+    "psychology:41": 83721,
+    "psychology:2": 72121
+  }
+}
