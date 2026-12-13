@@ -64,6 +64,12 @@ At 50% recurrence, three simulated label-guided checks improved [Diver-Retriever
 
 The [automatic feedback study](results/reliability-v1/README.md) compared rechecking one accepted passage with keeping three historical candidates until the next question arrives. In an exploratory follow-up on 230 previously opened questions, selecting among three with MiniLM raised E5-small-v2 from 6.17 to 6.82 (+0.65, paired 95% interval +0.13 to +1.38). DIVER 4B lost 0.33 points under the same policy. Reproduce the comparisons with `python scripts/score_reliability.py --check`.
 
+## Does a larger historical candidate set help?
+
+The [four follow-up experiments](results/sequence-v1/README.md) tested diversified search, delayed selection, GroupRank verification and an uncertainty rule. Mixing E5 and BM25 title results raised E5-small-v2 from 6.17 to 6.93 but lowered DIVER 4B by 0.67 points on the same 230 questions. The extra gain for E5 over keeping three passages was uncertain. The GroupRank comparison reuses frozen scores for 77 questions. Run `python scripts/score_sequence.py --check` for the offline replay.
+
+![Paired changes in nDCG with six mixed historical candidates](results/figures/sequence.svg)
+
 ## Can Librarian skip the full agent?
 
 The [offline routing experiment](results/agent-routing-v1/README.md) uses memory to decide whether to serve the local ranking. Requiring an AI-reviewed passage to match the current first result would bypass 5.07% of agent sessions. On this fixed replay the maximum possible overall loss is 0.41 nDCG points, even against perfect results on every bypassed request. A broader overlap rule could bypass 26.39%, with unknown quality relative to the agent. These are potential session reductions. Full Claude Opus 4.5 traces and net dollar savings are unavailable.

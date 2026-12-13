@@ -107,11 +107,39 @@ def transfer_chart(paper=False):
     render(fig,"diver",paper)
 
 
+def sequence_chart(paper=False):
+    data = json.loads((ROOT/"results/sequence-v1/summary.json").read_bytes())
+    rows = [("Reasoning-3B", "development","nvidia"),("DIVER 4B","development","diver"),
+            ("DIVER + GroupRank","development","group"),("E5-small-v2","evaluation","e5"),
+            ("DIVER 4B","evaluation","diver")]
+    fig, ax = plt.subplots(figsize=(7.25,3.65))
+    fig.subplots_adjust(left=.32,right=.88,bottom=.19,top=.91)
+    ax.set_xlim(-2.2,2.2)
+    ax.set_ylim(-.6,5.5)
+    ax.set_xticks([-2,-1,0,1,2])
+    ax.set_yticks([])
+    ax.grid(axis="x",color="#DEE6EC")
+    ax.axvline(0,color=INK,lw=1)
+    for y,(title,split,name) in zip([4.4,3.5,2.6,.95,.05],rows):
+        r=data[split][name]["mixed"]
+        g=r["gain"]
+        lo,hi=r["ci"]
+        color=TEAL if g>0 else AMBER
+        ax.text(-2.35,y,title,ha="right",va="center",fontsize=9)
+        ax.errorbar(g,y,xerr=[[g-lo],[hi-g]],fmt="o",color=color,capsize=4,lw=2)
+        ax.text(2.35,y,f"{g:+.2f}",va="center",color=color,weight="bold")
+    ax.text(-4.45,5.14,"77 abbreviated requests",weight="bold",fontsize=9)
+    ax.text(-4.45,1.71,"230 title histories",weight="bold",fontsize=9)
+    ax.set_xlabel("Change in nDCG@10 with six mixed candidates (points)",labelpad=6)
+    render(fig,"sequence",paper)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", action="store_true", help="Also write PDFs under submission/")
     paper = parser.parse_args().paper
     transfer_chart(paper)
+    sequence_chart(paper)
     data = json.loads((ROOT / "results/summary.json").read_text())
     interval_chart([
         ("Supplied, insertion allowed", data["memory"]["resolved"]),
