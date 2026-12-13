@@ -56,6 +56,8 @@ flowchart LR
 
 ## Does the gain transfer to DIVER?
 
+The [paired automatic comparison](results/diver-paired-v1/README.md) tests DIVER with and without Librarian on identical rankings. On 307 original questions, the corpus-only variant changed Diver-Retriever-4B-1020 from 41.29 to 41.23. The recurring method changed the encoder by +0.47 and the 7B reranked version by −0.07. None demonstrates a leaderboard win. Run `python scripts/diver_paired.py --check`.
+
 At 50% recurrence, three simulated label-guided checks improved [Diver-Retriever-4B-1020](https://huggingface.co/AQ-MedAI/Diver-Retriever-4B-1020) by **3.04 points** and its [GroupRank-7B](https://huggingface.co/AQ-MedAI/Diver-GroupRank-7B) reranking by **2.32 points**. Automatic feedback gave +0.47 and −0.07 points respectively. Both automatic intervals include zero. The [component experiment](results/diver-v1/README.md) uses original queries and the same 77 development issues. The full DIVER-v3 leaderboard result covers a different pipeline and workload.
 
 ![Paired gains from Librarian across three rankings and three feedback sources](results/figures/diver.svg)

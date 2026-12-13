@@ -1,0 +1,7 @@
+# DIVER with and without Librarian
+
+Original-query test, 14 December 2026. Before scoring the new policy, fix all 307 original queries with cached Diver-Retriever-4B-1020 results. No past test questions, annotations or recurrence in this test. The full DIVER-v3 leaderboard pipeline and other nine datasets are unavailable. Results are exploratory on previously studied domains.
+
+For the corpus-only adaptation, assign each passage a synthetic question based on its eight highest term-frequency times inverse-document-frequency terms in original order. Ignore tokens shorter than three letters and terms found in fewer than two passages. Use the fixed template "What explains ...?" with the original term spellings lowercased. Use E5-small-v2 question embeddings for the cards and the incoming question. Compute cards lazily only for passages in the frozen top 100, using domain-wide document frequencies. Primary policy applies the existing 0.03 cosine margin to the two best cards and promotes the winner to first, otherwise preserving DIVER. Secondary analysis uses the earlier card fusion setting (reciprocal rank constant 60 and 0.25 weight). Compare with the same margin applied to regular E5 passage vectors. Report 12-dataset paper scores only as context. Use equal domain weighting and paired question bootstrap intervals.
+
+Separately recompute the original automatic feedback method on 77 recurring issues with the same 100 histories and 50% recurrence. Keep the 7B component result separate from the encoder-only result.

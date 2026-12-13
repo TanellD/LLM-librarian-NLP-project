@@ -20,3 +20,4 @@ jobs:
       - run: python scripts/score_sequence.py --check
       - run: python scripts/score_outside.py --check
       - run: python scripts/score_interventions.py --check
+      - run: python scripts/diver_paired.py --check
