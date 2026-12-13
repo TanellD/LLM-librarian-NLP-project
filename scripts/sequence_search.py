@@ -7,7 +7,7 @@ from reserved_inference import ROOT, DOMAINS, read
 from score_diver import save
 
 
-def lexical(titles,docs,excluded):
+def lexical(titles,docs,excluded,depth=6):
     def words(text):
         return re.findall(r"\w+",text.lower())
     vocab = {w for title in titles for w in words(title)}
@@ -30,13 +30,13 @@ def lexical(titles,docs,excluded):
             if word in weights:
                 idx,vals = weights[word]
                 row[idx] += vals
-    return top(matrix,excluded)
+    return top(matrix,excluded,depth)
 
 
-def top(matrix,excluded):
+def top(matrix,excluded,depth=6):
     for v,indices in zip(matrix,excluded):
         v[indices] = -np.inf
-    return np.argsort(-matrix,axis=1,kind="stable")[:,:6].tolist()
+    return np.argsort(-matrix,axis=1,kind="stable")[:,:depth].tolist()
 
 
 if __name__=="__main__":

@@ -134,12 +134,35 @@ def sequence_chart(paper=False):
     render(fig,"sequence",paper)
 
 
+def outside_chart(paper=False):
+    data = json.loads((ROOT/"results/outside-v1/summary.json").read_bytes())["evaluation"]
+    fig, axes = plt.subplots(1,2,figsize=(7.25,2.65),sharey=True)
+    fig.subplots_adjust(left=.095,right=.96,top=.77,bottom=.27,wspace=.15)
+    for ax,(name,title) in zip(axes,[("e5","E5-small-v2"),("diver","DIVER 4B")]):
+        block = data[name]["coverage"]
+        total = block["complete_miss"]
+        counts = [block["each"+str(n)]["rescues"] for n in (3,10,25,50,100)]
+        heights = [100*x/total for x in counts]
+        ax.bar(range(5),heights,color=TEAL if name=="e5" else INK,width=.63)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y",color="#DEE6EC")
+        ax.set_xticks(range(5),["3","10","25","50","100"])
+        ax.set_yticks([0,10,20,30],["0%","10%","20%","30%"])
+        ax.set_ylim(0,37)
+        ax.set_title(f"{title} ({total} complete misses)",weight="bold",fontsize=10)
+        for i,(n,h) in enumerate(zip(counts,heights)):
+            ax.text(i,h+1,str(n),ha="center",weight="bold",fontsize=9)
+    fig.text(.5,.045,"Passages retained per historical search engine",ha="center")
+    render(fig,"outside",paper)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", action="store_true", help="Also write PDFs under submission/")
     paper = parser.parse_args().paper
     transfer_chart(paper)
     sequence_chart(paper)
+    outside_chart(paper)
     data = json.loads((ROOT / "results/summary.json").read_text())
     interval_chart([
         ("Supplied, insertion allowed", data["memory"]["resolved"]),

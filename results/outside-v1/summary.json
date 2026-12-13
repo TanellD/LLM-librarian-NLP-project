@@ -1,0 +1,1109 @@
+{
+  "development": {
+    "nvidia": {
+      "base": 53.08396669177312,
+      "recall100": 82.2532160277206,
+      "inside": {
+        "gain": -0.5585649701153833,
+        "ci": [
+          -1.7968883724855969,
+          0.7859021648146443
+        ],
+        "score": 52.52540172165774,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 0.0,
+        "changed_pct": 10.210470085470092,
+        "listed_pct": null,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 2,
+        "worse": 10,
+        "candidates": 1.1784935897435898,
+        "domains": {
+          "biology": -1.0220182116548906,
+          "economics": 0.16135342883843848,
+          "psychology": -0.815030127529698
+        }
+      },
+      "outside": {
+        "gain": -0.6412140452000491,
+        "ci": [
+          -1.3014402781548502,
+          -0.14109365774115298
+        ],
+        "score": 52.44275264657307,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 4.935897435897439,
+        "changed_pct": 4.935897435897439,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 7,
+        "candidates": 1.0063568376068377,
+        "domains": {
+          "biology": -1.4524271907583697,
+          "economics": -0.4712149448417774,
+          "psychology": 0.0
+        }
+      },
+      "combined": {
+        "gain": -0.7920454712664854,
+        "ci": [
+          -2.1058110973031576,
+          0.613169123105667
+        ],
+        "score": 52.29192122050664,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 3.1410256410256436,
+        "changed_pct": 11.659188034188043,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 2,
+        "worse": 12,
+        "candidates": 2.1848504273504266,
+        "domains": {
+          "biology": -1.589818590775725,
+          "economics": 0.028712304505966665,
+          "psychology": -0.815030127529698
+        }
+      },
+      "current": {
+        "gain": -0.7032366745561586,
+        "ci": [
+          -1.3737821573028186,
+          -0.18017206737895677
+        ],
+        "score": 52.38073001721696,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 5.866452991452995,
+        "changed_pct": 5.866452991452995,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 8,
+        "candidates": 1.0063568376068377,
+        "domains": {
+          "biology": -1.4524271907583697,
+          "economics": -0.4680080976452661,
+          "psychology": -0.18927473526484004
+        }
+      },
+      "oracle": {
+        "gain": 0.028216893115138485,
+        "ci": [
+          0.0,
+          0.08465067934541547
+        ],
+        "score": 53.11218358488826,
+        "recall100_change": {
+          "gain": 0.0027870680044593103,
+          "ci": [
+            0.0,
+            0.008361204013377933
+          ]
+        },
+        "inserted_pct": 0.1282051282051282,
+        "changed_pct": 0.1282051282051282,
+        "listed_pct": 99.99999999999999,
+        "recovered_issues": 0,
+        "relevant_issues": 1,
+        "better": 1,
+        "worse": 0,
+        "candidates": 1.0063568376068377,
+        "domains": {
+          "biology": 0.0,
+          "economics": 0.08465067934541545,
+          "psychology": 0.0
+        }
+      },
+      "outside_vs_current": {
+        "gain": 0.06202262935610956,
+        "ci": [
+          -0.012481766053170418,
+          0.19444666922592146
+        ]
+      },
+      "combined_vs_inside": {
+        "gain": -0.23348050115110205,
+        "ci": [
+          -0.6437460292893117,
+          -0.006240883026585209
+        ]
+      },
+      "coverage": {
+        "total": 77,
+        "complete_miss": 6,
+        "missing_positives": 167,
+        "mixed6": {
+          "issues": 1,
+          "rescues": 0,
+          "positives": 1
+        },
+        "each3": {
+          "issues": 1,
+          "rescues": 0,
+          "positives": 2
+        },
+        "each10": {
+          "issues": 1,
+          "rescues": 0,
+          "positives": 4
+        },
+        "each25": {
+          "issues": 1,
+          "rescues": 0,
+          "positives": 4
+        },
+        "each50": {
+          "issues": 2,
+          "rescues": 0,
+          "positives": 6
+        },
+        "each100": {
+          "issues": 2,
+          "rescues": 0,
+          "positives": 8
+        }
+      }
+    },
+    "diver": {
+      "base": 46.50273703013935,
+      "recall100": 82.59159237265062,
+      "inside": {
+        "gain": 0.40355240936771736,
+        "ci": [
+          -0.5089392849059499,
+          1.9461040633004003
+        ],
+        "score": 46.90628943950707,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 0.0,
+        "changed_pct": 8.55021367521368,
+        "listed_pct": null,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 2,
+        "worse": 4,
+        "candidates": 1.1867200854700852,
+        "domains": {
+          "biology": -0.23570113713775223,
+          "economics": 1.4463583652409042,
+          "psychology": 0.0
+        }
+      },
+      "outside": {
+        "gain": -0.5870860806465209,
+        "ci": [
+          -1.2453691367686457,
+          -0.08899298104057174
+        ],
+        "score": 45.91565094949283,
+        "recall100_change": {
+          "gain": -0.1292609351432881,
+          "ci": [
+            -0.38416289592760183,
+            0.0
+          ]
+        },
+        "inserted_pct": 3.205128205128206,
+        "changed_pct": 3.205128205128206,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 5,
+        "candidates": 0.9747222222222224,
+        "domains": {
+          "biology": -1.4715090993451412,
+          "economics": -0.2897491425944215,
+          "psychology": 0.0
+        }
+      },
+      "combined": {
+        "gain": 0.2012110333158991,
+        "ci": [
+          -0.8614680065229667,
+          1.8139185933262887
+        ],
+        "score": 46.70394806345525,
+        "recall100_change": {
+          "gain": -0.00361990950226245,
+          "ci": [
+            -0.010859728506787352,
+            0.0
+          ]
+        },
+        "inserted_pct": 0.8333333333333334,
+        "changed_pct": 9.383547008547016,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 2,
+        "worse": 6,
+        "candidates": 2.161442307692307,
+        "domains": {
+          "biology": -0.8035015162585863,
+          "economics": 1.4071346162062837,
+          "psychology": 0.0
+        }
+      },
+      "current": {
+        "gain": -0.5794263295321781,
+        "ci": [
+          -1.1589049913780618,
+          -0.13066864228710606
+        ],
+        "score": 45.923310700607175,
+        "recall100_change": {
+          "gain": -0.13559577677224735,
+          "ci": [
+            -0.404524886877828,
+            0.0
+          ]
+        },
+        "inserted_pct": 4.8536324786324805,
+        "changed_pct": 4.8536324786324805,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 7,
+        "candidates": 0.9747222222222224,
+        "domains": {
+          "biology": -0.8347793222425495,
+          "economics": -0.48641481811656717,
+          "psychology": -0.41708484823741776
+        }
+      },
+      "oracle": {
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "score": 46.50273703013935,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 0.0,
+        "changed_pct": 0.0,
+        "listed_pct": null,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 0,
+        "candidates": 0.9747222222222224,
+        "domains": {
+          "biology": 0.0,
+          "economics": 0.0,
+          "psychology": 0.0
+        }
+      },
+      "outside_vs_current": {
+        "gain": -0.007659751114342768,
+        "ci": [
+          -0.5713843464330891,
+          0.4727388940444423
+        ]
+      },
+      "combined_vs_inside": {
+        "gain": -0.20234137605181832,
+        "ci": [
+          -0.5939495451439146,
+          0.0
+        ]
+      },
+      "coverage": {
+        "total": 77,
+        "complete_miss": 6,
+        "missing_positives": 174,
+        "mixed6": {
+          "issues": 0,
+          "rescues": 0,
+          "positives": 0
+        },
+        "each3": {
+          "issues": 1,
+          "rescues": 0,
+          "positives": 1
+        },
+        "each10": {
+          "issues": 1,
+          "rescues": 0,
+          "positives": 3
+        },
+        "each25": {
+          "issues": 2,
+          "rescues": 0,
+          "positives": 5
+        },
+        "each50": {
+          "issues": 2,
+          "rescues": 0,
+          "positives": 7
+        },
+        "each100": {
+          "issues": 2,
+          "rescues": 0,
+          "positives": 9
+        }
+      }
+    },
+    "group": {
+      "base": 46.69500217278354,
+      "recall100": 82.59159237265062,
+      "inside": {
+        "gain": 0.1679174055377085,
+        "ci": [
+          -0.6638128367763249,
+          1.1107069153199522
+        ],
+        "score": 46.86291957832125,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 0.0,
+        "changed_pct": 10.005341880341884,
+        "listed_pct": null,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 5,
+        "worse": 6,
+        "candidates": 1.1742094017094018,
+        "domains": {
+          "biology": 0.7729758857352013,
+          "economics": -0.14404972858298726,
+          "psychology": -0.12517394053908848
+        }
+      },
+      "outside": {
+        "gain": -0.48524540052300225,
+        "ci": [
+          -0.9607074594036727,
+          -0.1337579308134305
+        ],
+        "score": 46.20975677226053,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 3.62820512820513,
+        "changed_pct": 3.62820512820513,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 9,
+        "candidates": 0.9747222222222224,
+        "domains": {
+          "biology": -0.7433592707826382,
+          "economics": -0.7123769307863687,
+          "psychology": 0.0
+        }
+      },
+      "combined": {
+        "gain": 0.08944880458393828,
+        "ci": [
+          -0.7785517126835726,
+          1.0600661196685652
+        ],
+        "score": 46.78445097736748,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 1.0769230769230773,
+        "changed_pct": 10.774572649572656,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 5,
+        "worse": 7,
+        "candidates": 2.1489316239316234,
+        "domains": {
+          "biology": 0.6999199783977132,
+          "economics": -0.30639962410680993,
+          "psychology": -0.12517394053908848
+        }
+      },
+      "current": {
+        "gain": -0.4762392274913478,
+        "ci": [
+          -0.858915701005021,
+          -0.1683144496259034
+        ],
+        "score": 46.21876294529219,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 5.571581196581199,
+        "changed_pct": 5.571581196581199,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 10,
+        "candidates": 0.9747222222222224,
+        "domains": {
+          "biology": -0.47862525038178944,
+          "economics": -0.6463887674021799,
+          "psychology": -0.3037036646900739
+        }
+      },
+      "oracle": {
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "score": 46.69500217278354,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 0.0,
+        "changed_pct": 0.0,
+        "listed_pct": null,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 0,
+        "candidates": 0.9747222222222224,
+        "domains": {
+          "biology": 0.0,
+          "economics": 0.0,
+          "psychology": 0.0
+        }
+      },
+      "outside_vs_current": {
+        "gain": -0.009006173031654538,
+        "ci": [
+          -0.48633023575105566,
+          0.42790919515520154
+        ]
+      },
+      "combined_vs_inside": {
+        "gain": -0.07846860095377022,
+        "ci": [
+          -0.18747124941168158,
+          -0.0018782507335978506
+        ]
+      },
+      "coverage": {
+        "total": 77,
+        "complete_miss": 6,
+        "missing_positives": 174,
+        "mixed6": {
+          "issues": 0,
+          "rescues": 0,
+          "positives": 0
+        },
+        "each3": {
+          "issues": 1,
+          "rescues": 0,
+          "positives": 1
+        },
+        "each10": {
+          "issues": 1,
+          "rescues": 0,
+          "positives": 3
+        },
+        "each25": {
+          "issues": 2,
+          "rescues": 0,
+          "positives": 5
+        },
+        "each50": {
+          "issues": 2,
+          "rescues": 0,
+          "positives": 7
+        },
+        "each100": {
+          "issues": 2,
+          "rescues": 0,
+          "positives": 9
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "e5": {
+      "base": 6.169862428333983,
+      "recall100": 19.25940791597775,
+      "inside": {
+        "gain": 0.7557944258859116,
+        "ci": [
+          0.17058344948437043,
+          1.5228842977549188
+        ],
+        "score": 6.925656854219894,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 0.0,
+        "changed_pct": 11.775303643724698,
+        "listed_pct": null,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 9,
+        "worse": 3,
+        "candidates": 1.1256938821412508,
+        "domains": {
+          "biology": 0.5562512519202945,
+          "economics": 0.7780435154679433,
+          "psychology": 0.9330885102694968
+        }
+      },
+      "outside": {
+        "gain": -0.04238148799654338,
+        "ci": [
+          -0.26469240413368167,
+          0.22025666486813275
+        ],
+        "score": 6.127480940337439,
+        "recall100_change": {
+          "gain": 0.08004385964912282,
+          "ci": [
+            0.0,
+            0.21820175438596498
+          ]
+        },
+        "inserted_pct": 12.3640350877193,
+        "changed_pct": 12.3640350877193,
+        "listed_pct": 3.6537779354380993,
+        "recovered_issues": 1,
+        "relevant_issues": 2,
+        "better": 2,
+        "worse": 12,
+        "candidates": 1.6813439046333787,
+        "domains": {
+          "biology": 0.36510205889068803,
+          "economics": -0.28499712664633925,
+          "psychology": -0.20724939623397892
+        }
+      },
+      "combined": {
+        "gain": 0.37307255616521845,
+        "ci": [
+          -0.09144355381002332,
+          0.95917051953209
+        ],
+        "score": 6.542934984499201,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 9.508771929824562,
+        "changed_pct": 17.604251012145752,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 7,
+        "worse": 11,
+        "candidates": 2.80703778677463,
+        "domains": {
+          "biology": 0.5043173770677529,
+          "economics": -0.15400782049296322,
+          "psychology": 0.7689081119208657
+        }
+      },
+      "current": {
+        "gain": 0.2478967556751008,
+        "ci": [
+          -0.020292890808264234,
+          0.5886409228840362
+        ],
+        "score": 6.417759184009084,
+        "recall100_change": {
+          "gain": 0.1712634952766531,
+          "ci": [
+            0.007928475033738192,
+            0.38327991452991433
+          ]
+        },
+        "inserted_pct": 10.041497975708502,
+        "changed_pct": 10.041497975708502,
+        "listed_pct": 8.98878921255698,
+        "recovered_issues": 4,
+        "relevant_issues": 4,
+        "better": 4,
+        "worse": 6,
+        "candidates": 1.6813439046333787,
+        "domains": {
+          "biology": 0.41716184712580384,
+          "economics": 0.35544725728135657,
+          "psychology": -0.028918837381857965
+        }
+      },
+      "oracle": {
+        "gain": 1.0328711476031476,
+        "ci": [
+          0.44186434837086336,
+          1.7665947014788124
+        ],
+        "score": 7.20273357593713,
+        "recall100_change": {
+          "gain": 0.7451060878692459,
+          "ci": [
+            0.24242090268406058,
+            1.4117410781226571
+          ]
+        },
+        "inserted_pct": 2.346491228070176,
+        "changed_pct": 2.346491228070176,
+        "listed_pct": 100.0,
+        "recovered_issues": 9,
+        "relevant_issues": 12,
+        "better": 12,
+        "worse": 0,
+        "candidates": 1.6813439046333787,
+        "domains": {
+          "biology": 2.0424650451465385,
+          "economics": 0.6537977109476257,
+          "psychology": 0.40235068671527857
+        }
+      },
+      "shared": {
+        "gain": 0.08341749694242288,
+        "ci": [
+          -0.16941121534634151,
+          0.4136575462341244
+        ],
+        "score": 6.253279925276406,
+        "recall100_change": {
+          "gain": 0.13216936572199722,
+          "ci": [
+            0.0,
+            0.333052181736392
+          ]
+        },
+        "inserted_pct": 9.529914529914532,
+        "changed_pct": 9.529914529914532,
+        "listed_pct": 4.826528203917868,
+        "recovered_issues": 2,
+        "relevant_issues": 2,
+        "better": 2,
+        "worse": 8,
+        "candidates": 0.48623819163292853,
+        "domains": {
+          "biology": 0.20102707874022321,
+          "economics": 0.21340581043567647,
+          "psychology": -0.16418039834863105
+        }
+      },
+      "fresh_first": {
+        "gain": 0.2543410636731233,
+        "ci": [
+          -0.018414741795634054,
+          0.5976082267572983
+        ],
+        "score": 6.424203492007106,
+        "recall100_change": {
+          "gain": 0.17771592442645065,
+          "ci": [
+            0.007928475033738192,
+            0.39178475033738164
+          ]
+        },
+        "inserted_pct": 6.938034188034188,
+        "changed_pct": 6.938034188034188,
+        "listed_pct": 12.8231728072877,
+        "recovered_issues": 4,
+        "relevant_issues": 4,
+        "better": 4,
+        "worse": 6,
+        "candidates": 0.48623819163292853,
+        "domains": {
+          "biology": 0.2374142359232835,
+          "economics": 0.5545277924779444,
+          "psychology": -0.028918837381857965
+        }
+      },
+      "outside_vs_current": {
+        "gain": -0.2902782436716443,
+        "ci": [
+          -0.5942765547811593,
+          -0.03255875702218901
+        ]
+      },
+      "combined_vs_inside": {
+        "gain": -0.38272186972069294,
+        "ci": [
+          -0.9329372351867639,
+          -0.058874173980550955
+        ]
+      },
+      "shared_vs_fresh_first": {
+        "gain": -0.17092356673070044,
+        "ci": [
+          -0.3768390174575483,
+          -0.0030919637450512465
+        ]
+      },
+      "coverage": {
+        "total": 230,
+        "complete_miss": 151,
+        "missing_positives": 1240,
+        "complete_miss_sources": {
+          "history_only": 14,
+          "current_only": 19,
+          "both": 32,
+          "neither": 86
+        },
+        "mixed6": {
+          "issues": 11,
+          "rescues": 8,
+          "positives": 18
+        },
+        "each3": {
+          "issues": 10,
+          "rescues": 7,
+          "positives": 15
+        },
+        "each10": {
+          "issues": 29,
+          "rescues": 16,
+          "positives": 45
+        },
+        "each25": {
+          "issues": 38,
+          "rescues": 21,
+          "positives": 80
+        },
+        "each50": {
+          "issues": 48,
+          "rescues": 27,
+          "positives": 116
+        },
+        "each100": {
+          "issues": 76,
+          "rescues": 46,
+          "positives": 181
+        }
+      }
+    },
+    "diver": {
+      "base": 39.53500963798194,
+      "recall100": 76.39252772686832,
+      "inside": {
+        "gain": -0.6676813741413219,
+        "ci": [
+          -1.2383759764623425,
+          -0.039108694079470596
+        ],
+        "score": 38.86732826384062,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 0.0,
+        "changed_pct": 12.946356275303645,
+        "listed_pct": null,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 6,
+        "worse": 31,
+        "candidates": 1.0708018443544762,
+        "domains": {
+          "biology": -1.0817527800846707,
+          "economics": -1.5488006706140183,
+          "psychology": 0.6275093282747233
+        }
+      },
+      "outside": {
+        "gain": -0.6265626565267768,
+        "ci": [
+          -0.962886340928309,
+          -0.3300962246966307
+        ],
+        "score": 38.908446981455164,
+        "recall100_change": {
+          "gain": -0.07309941520467829,
+          "ci": [
+            -0.21929824561403485,
+            0.0
+          ]
+        },
+        "inserted_pct": 6.859649122807018,
+        "changed_pct": 6.859649122807018,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 21,
+        "candidates": 1.78735942420153,
+        "domains": {
+          "biology": -1.02949006267851,
+          "economics": -0.7410124926244765,
+          "psychology": -0.10918541427734374
+        }
+      },
+      "combined": {
+        "gain": -0.981315020024231,
+        "ci": [
+          -1.5826856240871148,
+          -0.32280958193247883
+        ],
+        "score": 38.55369461795771,
+        "recall100_change": {
+          "gain": -0.07309941520467829,
+          "ci": [
+            -0.21929824561403485,
+            0.0
+          ]
+        },
+        "inserted_pct": 4.767543859649123,
+        "changed_pct": 16.814777327935225,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 6,
+        "worse": 42,
+        "candidates": 2.8581612685560054,
+        "domains": {
+          "biology": -1.7967174929248884,
+          "economics": -1.6755787668529243,
+          "psychology": 0.5283511997051199
+        }
+      },
+      "current": {
+        "gain": -0.4521026859589283,
+        "ci": [
+          -0.7285012235960807,
+          -0.20589383690402605
+        ],
+        "score": 39.082906952023016,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 5.080859199280252,
+        "changed_pct": 5.080859199280252,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 16,
+        "candidates": 1.78735942420153,
+        "domains": {
+          "biology": -1.038452632639574,
+          "economics": -0.28102468805432357,
+          "psychology": -0.036830737182887
+        }
+      },
+      "oracle": {
+        "gain": 0.08732185328770704,
+        "ci": [
+          0.0,
+          0.26196555986312114
+        ],
+        "score": 39.62233149126965,
+        "recall100_change": {
+          "gain": 0.05592105263157896,
+          "ci": [
+            0.0,
+            0.16776315789473686
+          ]
+        },
+        "inserted_pct": 0.22368421052631587,
+        "changed_pct": 0.22368421052631587,
+        "listed_pct": 100.0,
+        "recovered_issues": 1,
+        "relevant_issues": 1,
+        "better": 1,
+        "worse": 0,
+        "candidates": 1.78735942420153,
+        "domains": {
+          "biology": 0.26196555986312114,
+          "economics": 0.0,
+          "psychology": 0.0
+        }
+      },
+      "shared": {
+        "gain": -0.3808796643055869,
+        "ci": [
+          -0.6371896866801662,
+          -0.16176870901729445
+        ],
+        "score": 39.154129973676355,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 5.0657894736842115,
+        "changed_pct": 5.0657894736842115,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 14,
+        "candidates": 0.4779599640125956,
+        "domains": {
+          "biology": -0.6993117742290984,
+          "economics": -0.37028736940136037,
+          "psychology": -0.07303984928630171
+        }
+      },
+      "fresh_first": {
+        "gain": -0.34514054569266267,
+        "ci": [
+          -0.6065225078355866,
+          -0.12112327854799709
+        ],
+        "score": 39.18986909228928,
+        "recall100_change": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "inserted_pct": 3.1253936122357184,
+        "changed_pct": 3.1253936122357184,
+        "listed_pct": 0.0,
+        "recovered_issues": 0,
+        "relevant_issues": 0,
+        "better": 0,
+        "worse": 11,
+        "candidates": 0.4779599640125956,
+        "domains": {
+          "biology": -0.7175662118407774,
+          "economics": -0.28102468805432357,
+          "psychology": -0.036830737182887
+        }
+      },
+      "outside_vs_current": {
+        "gain": -0.17445997056784865,
+        "ci": [
+          -0.42332836100217347,
+          0.03749528214150841
+        ]
+      },
+      "combined_vs_inside": {
+        "gain": -0.313633645882909,
+        "ci": [
+          -0.5317879236431413,
+          -0.12689080380827253
+        ]
+      },
+      "shared_vs_fresh_first": {
+        "gain": -0.03573911861292423,
+        "ci": [
+          -0.16548001221463468,
+          0.10232523907924546
+        ]
+      },
+      "coverage": {
+        "total": 230,
+        "complete_miss": 25,
+        "missing_positives": 528,
+        "complete_miss_sources": {
+          "history_only": 2,
+          "current_only": 2,
+          "both": 1,
+          "neither": 20
+        },
+        "mixed6": {
+          "issues": 1,
+          "rescues": 1,
+          "positives": 1
+        },
+        "each3": {
+          "issues": 1,
+          "rescues": 1,
+          "positives": 1
+        },
+        "each10": {
+          "issues": 2,
+          "rescues": 2,
+          "positives": 3
+        },
+        "each25": {
+          "issues": 8,
+          "rescues": 2,
+          "positives": 10
+        },
+        "each50": {
+          "issues": 9,
+          "rescues": 2,
+          "positives": 16
+        },
+        "each100": {
+          "issues": 17,
+          "rescues": 3,
+          "positives": 37
+        }
+      }
+    }
+  }
+}

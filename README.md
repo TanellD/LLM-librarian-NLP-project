@@ -70,6 +70,10 @@ The [four follow-up experiments](results/sequence-v1/README.md) tested diversifi
 
 ![Paired changes in nDCG with six mixed historical candidates](results/figures/sequence.svg)
 
+## Can history recover missing evidence?
+
+The [outside-top-100 study](results/outside-v1/README.md) found that the six saved historical passages could cover eight of E5's 151 complete misses and one of DIVER's 25 on the 230 title histories. Automatic insertion recovered one for E5 and none for DIVER. Allowing insertion reduced the gain from promoting existing E5 candidates from +0.76 to +0.37 points. Run `python scripts/score_outside.py --check` to replay the comparisons.
+
 ## Can Librarian skip the full agent?
 
 The [offline routing experiment](results/agent-routing-v1/README.md) uses memory to decide whether to serve the local ranking. Requiring an AI-reviewed passage to match the current first result would bypass 5.07% of agent sessions. On this fixed replay the maximum possible overall loss is 0.41 nDCG points, even against perfect results on every bypassed request. A broader overlap rule could bypass 26.39%, with unknown quality relative to the agent. These are potential session reductions. Full Claude Opus 4.5 traces and net dollar savings are unavailable.

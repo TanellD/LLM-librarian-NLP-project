@@ -18,3 +18,4 @@ jobs:
       - run: python scripts/score_diver.py --check
       - run: python scripts/score_reliability.py --check
       - run: python scripts/score_sequence.py --check
+      - run: python scripts/score_outside.py --check
