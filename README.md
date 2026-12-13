@@ -52,6 +52,12 @@ flowchart LR
   N --> R
 ```
 
+## Can Librarian skip the full agent?
+
+The [offline routing experiment](results/agent-routing-v1/README.md) uses memory to decide whether to serve the local ranking. Requiring an AI-reviewed passage to match the current first result would bypass 5.07% of agent sessions. On this fixed replay the maximum possible overall loss is 0.41 nDCG points, even against perfect results on every bypassed request. A broader overlap rule could bypass 26.39%, with unknown quality relative to the agent. These are potential session reductions. Full Claude Opus 4.5 traces and net dollar savings are unavailable.
+
+Run `python scripts/agent_routing.py --check` to verify the routing analysis.
+
 ## Explore the study
 
 - [Dataset and schema](datasets/recurring-bright/README.md) ? [Workload](datasets/recurring-bright/workload.json)
