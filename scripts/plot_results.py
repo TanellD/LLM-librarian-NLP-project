@@ -156,6 +156,35 @@ def outside_chart(paper=False):
     render(fig,"outside",paper)
 
 
+def encounter_chart(paper=False):
+    data = json.loads((ROOT/"results/encounters-v1/summary.json").read_bytes())["depths"]
+    depths = [1,2,3,5,10]
+    fig,axes = plt.subplots(1,2,figsize=(7.35,3.45),sharey=True)
+    fig.subplots_adjust(left=.11,right=.98,bottom=.29,top=.83,wspace=.13)
+    for ax,metric,title in zip(axes,["delta","recurring_delta"],
+                               ["50% recurring traffic","Recurring questions only"]):
+        ax.set_title(title,fontsize=10,weight="bold",pad=9)
+        ax.set_xticks(range(5),[str(n) for n in depths])
+        ax.set_xlim(-.5,4.5)
+        ax.grid(axis="y",color="#DEE6EC")
+        ax.axhline(0,color=INK,lw=1.2)
+        for key,color,shape,offset,label in [
+            ("automatic",AMBER,"o",-.09,"MiniLM majority"),
+            ("checks",TEAL,"s",.09,"Label-guided majority")]:
+            values = [data[str(n)][key][metric] for n in depths]
+            x = [i+offset for i in range(5)]
+            y = [v["mean"] for v in values]
+            error = [[v["mean"]-v["ci"][0] for v in values],
+                     [v["ci"][1]-v["mean"] for v in values]]
+            ax.errorbar(x,y,yerr=error,color=color,fmt=shape+"-",ms=4.5,capsize=3,
+                        lw=1.3,label=label)
+    axes[0].set_ylabel("Change vs. DIVER (points)",fontsize=9)
+    fig.text(.54,.15,"Earlier encounters per known issue",ha="center",fontsize=9)
+    fig.legend(*axes[0].get_legend_handles_labels(),loc="lower center",ncol=2,
+               frameon=False,fontsize=9)
+    render(fig,"encounters",paper)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", action="store_true", help="Also write PDFs under submission/")
@@ -163,6 +192,7 @@ if __name__ == "__main__":
     transfer_chart(paper)
     sequence_chart(paper)
     outside_chart(paper)
+    encounter_chart(paper)
     data = json.loads((ROOT / "results/summary.json").read_text())
     interval_chart([
         ("Supplied, insertion allowed", data["memory"]["resolved"]),

@@ -56,6 +56,8 @@ flowchart LR
 
 ## Does the gain transfer to DIVER?
 
+In the [repeated-encounter test](results/encounters-v1/README.md), automatic Librarian rose from 32.12 after one encounter to 32.42 after ten. DIVER alone scored 32.58. A control that randomly reduced the original intervention rate scored 32.41. Run `python scripts/score_encounters.py --check` to replay the five depths.
+
 **All 12 BRIGHT tasks, 1,384 recurring-workload probes.** [DIVER-Retriever-4B with GPT-4 reasoning queries versus the same rankings with automatic Librarian](results/bright12-v1/README.md) scored **32.58 versus 32.12** at 50% recurrence. The paired change was −0.46 points [−0.65, −0.27]. Simulated label-guided review reached 33.06. This extension uses abbreviated requests, BM25 historical search and MiniLM review. Run `python scripts/score_bright12.py --check` to reproduce the comparison.
 
 The [paired automatic comparison](results/diver-paired-v1/README.md) tests DIVER with and without Librarian on identical rankings. On 307 original questions, the corpus-only variant changed Diver-Retriever-4B-1020 from 41.29 to 41.23. The recurring method changed the encoder by +0.47 and the 7B reranked version by −0.07. None demonstrates a leaderboard win. Run `python scripts/diver_paired.py --check`.
