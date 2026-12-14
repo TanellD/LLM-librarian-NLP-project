@@ -27,3 +27,5 @@ jobs:
       - run: python scripts/score_history20.py --check
       - run: python scripts/history_controls.py --check
       - run: python scripts/score_individual.py --check
+      - run: python scripts/score_prefix.py --check
+      - run: python scripts/score_reworded.py --check

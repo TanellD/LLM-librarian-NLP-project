@@ -1,0 +1,236 @@
+{
+  "macro": {
+    "n": 77,
+    "base": 43.835813480876084,
+    "exact": {
+      "score": 43.835813480876084,
+      "gain": 0.0,
+      "recurring_gain": 0.0,
+      "unfamiliar_gain": 0.0,
+      "correct_pct": 0.0,
+      "false_pct": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "bm25": {
+      "score": 44.10618174648059,
+      "gain": 0.27036826560450633,
+      "recurring_gain": 0.5407365312090127,
+      "unfamiliar_gain": 0.0,
+      "correct_pct": 38.450854700854705,
+      "false_pct": 11.923076923076925,
+      "ci": [
+        -0.41159546484527754,
+        0.9530443343741692
+      ]
+    },
+    "tfidf": {
+      "score": 43.96649523997755,
+      "gain": 0.13068175910146407,
+      "recurring_gain": 0.26136351820292814,
+      "unfamiliar_gain": 0.0,
+      "correct_pct": 43.64529914529914,
+      "false_pct": 12.923076923076925,
+      "ci": [
+        -0.6913237914261977,
+        0.9579984899089778
+      ]
+    },
+    "semantic": {
+      "score": 43.81419188317364,
+      "gain": -0.021621597702443467,
+      "recurring_gain": -0.0184477086611247,
+      "unfamiliar_gain": -0.024795486743762196,
+      "correct_pct": 71.33760683760686,
+      "false_pct": 4.717948717948718,
+      "ci": [
+        -1.273342959781972,
+        1.1612945001605273
+      ]
+    },
+    "semantic_unexpanded": {
+      "score": 43.643745803862664,
+      "gain": -0.19206767701342065,
+      "recurring_gain": -0.3829967344858742,
+      "unfamiliar_gain": -0.0011386195409671684,
+      "correct_pct": 71.33760683760686,
+      "false_pct": 4.717948717948718,
+      "ci": [
+        -0.9134385416784958,
+        0.5289774703261447
+      ]
+    },
+    "identity": {
+      "score": 44.03865263375527,
+      "gain": 0.20283915287917678,
+      "recurring_gain": 0.40567830575835356,
+      "unfamiliar_gain": 0.0,
+      "correct_pct": 100.0,
+      "false_pct": 0.0,
+      "ci": [
+        -1.3578506707594875,
+        1.7031603438572969
+      ]
+    }
+  },
+  "tasks": {
+    "biology": {
+      "n": 26,
+      "baseline": 55.59457398328998,
+      "exact": {
+        "score": 55.59457398328998,
+        "gain": 0.0,
+        "recurring_gain": 0.0,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 0.0,
+        "false_pct": 0.0
+      },
+      "bm25": {
+        "score": 56.1306570798815,
+        "gain": 0.5360830965915179,
+        "recurring_gain": 1.0721661931830357,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 41.84615384615385,
+        "false_pct": 13.615384615384615
+      },
+      "tfidf": {
+        "score": 55.53221171812578,
+        "gain": -0.062362265164202575,
+        "recurring_gain": -0.12472453032840515,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 38.61538461538462,
+        "false_pct": 13.538461538461538
+      },
+      "semantic": {
+        "score": 56.34853783240079,
+        "gain": 0.7539638491108055,
+        "recurring_gain": 1.4971441015847726,
+        "unfamiliar_gain": 0.010783596636838599,
+        "correct_pct": 69.38461538461539,
+        "false_pct": 3.076923076923077
+      },
+      "semantic_unexpanded": {
+        "score": 55.279392884956415,
+        "gain": -0.315181098333568,
+        "recurring_gain": -0.6269463380442346,
+        "unfamiliar_gain": -0.003415858622901505,
+        "correct_pct": 69.38461538461539,
+        "false_pct": 3.076923076923077
+      },
+      "identity": {
+        "score": 56.13674517836133,
+        "gain": 0.5421711950713501,
+        "recurring_gain": 1.0843423901427003,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 100.0,
+        "false_pct": 0.0
+      }
+    },
+    "economics": {
+      "n": 26,
+      "baseline": 35.46064544732884,
+      "exact": {
+        "score": 35.46064544732884,
+        "gain": 0.0,
+        "recurring_gain": 0.0,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 0.0,
+        "false_pct": 0.0
+      },
+      "bm25": {
+        "score": 35.4684299424026,
+        "gain": 0.007784495073764459,
+        "recurring_gain": 0.015568990147528917,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 38.92307692307692,
+        "false_pct": 16.230769230769234
+      },
+      "tfidf": {
+        "score": 35.49901116847879,
+        "gain": 0.03836572114995384,
+        "recurring_gain": 0.07673144229990768,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 38.15384615384615,
+        "false_pct": 14.461538461538462
+      },
+      "semantic": {
+        "score": 34.10842833080675,
+        "gain": -1.3522171165220813,
+        "recurring_gain": -2.7044342330441626,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 72.46153846153847,
+        "false_pct": 8.153846153846153
+      },
+      "semantic_unexpanded": {
+        "score": 35.054756396493545,
+        "gain": -0.4058890508352925,
+        "recurring_gain": -0.811778101670585,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 72.46153846153847,
+        "false_pct": 8.153846153846153
+      },
+      "identity": {
+        "score": 34.27282836577328,
+        "gain": -1.1878170815555587,
+        "recurring_gain": -2.3756341631111173,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 100.0,
+        "false_pct": 0.0
+      }
+    },
+    "psychology": {
+      "n": 25,
+      "baseline": 40.45222101200944,
+      "exact": {
+        "score": 40.45222101200944,
+        "gain": 0.0,
+        "recurring_gain": 0.0,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 0.0,
+        "false_pct": 0.0
+      },
+      "bm25": {
+        "score": 40.71945821715767,
+        "gain": 0.2672372051482367,
+        "recurring_gain": 0.5344744102964734,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 34.583333333333336,
+        "false_pct": 5.923076923076923
+      },
+      "tfidf": {
+        "score": 40.86826283332808,
+        "gain": 0.4160418213186409,
+        "recurring_gain": 0.8320836426372819,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 54.166666666666664,
+        "false_pct": 10.76923076923077
+      },
+      "semantic": {
+        "score": 40.985609486313386,
+        "gain": 0.5333884743039454,
+        "recurring_gain": 1.151947005476016,
+        "unfamiliar_gain": -0.08517005686812519,
+        "correct_pct": 72.16666666666667,
+        "false_pct": 2.923076923076923
+      },
+      "semantic_unexpanded": {
+        "score": 40.59708813013804,
+        "gain": 0.14486711812859857,
+        "recurring_gain": 0.28973423625719713,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 72.16666666666667,
+        "false_pct": 2.923076923076923
+      },
+      "identity": {
+        "score": 41.70638435713118,
+        "gain": 1.2541633451217389,
+        "recurring_gain": 2.5083266902434778,
+        "unfamiliar_gain": 0.0,
+        "correct_pct": 100.0,
+        "false_pct": 0.0
+      }
+    }
+  }
+}

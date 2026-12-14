@@ -64,7 +64,9 @@ def main():
     import argparse
     cli = argparse.ArgumentParser()
     cli.add_argument("--abbreviated",action="store_true")
-    short = cli.parse_args().abbreviated
+    cli.add_argument("--pilot",action="store_true")
+    args = cli.parse_args()
+    short = args.abbreviated
     dest = OUT/"abbreviated" if short else OUT
     dest.mkdir(parents=True,exist_ok=True)
     print("start",torch.__version__,torch.cuda.get_device_name(0),flush=True)
@@ -72,8 +74,10 @@ def main():
     model = AutoModel.from_pretrained(MODEL,revision=REV,dtype=torch.bfloat16,
                                       attn_implementation="sdpa",device_map="cuda").eval()
     print("loaded",model.config.hidden_size,flush=True)
-    domains = DOMAINS + ("earth_science","robotics","stackoverflow","sustainable_living",
-                         "leetcode","pony","aops","theoremqa_questions","theoremqa_theorems") if short else DOMAINS
+    domains = DOMAINS + ("pony","sustainable_living","robotics","theoremqa_theorems",
+                         "earth_science","aops","theoremqa_questions","stackoverflow","leetcode") if short and not args.pilot else DOMAINS
+    shared = dest/"math-vectors.npy"
+    math_hash = None
     for domain in domains:
         start = time.monotonic()
         docs, dh = table("documents",domain,["id","content"])
@@ -87,10 +91,24 @@ def main():
         scores = np.empty((len(keys),len(docs)),dtype=np.float32)
         nd = 0
         chunk = 10000 if short else len(docs)
+        cache = None
+        if domain=="aops":
+            math_hash = hashlib.sha256(json.dumps(docs,ensure_ascii=False).encode()).digest()
+            cache = np.lib.format.open_memmap(shared,mode="w+",dtype=np.float32,
+                                              shape=(len(docs),keys.shape[1]))
+        if domain=="theoremqa_questions":
+            assert math_hash==hashlib.sha256(json.dumps(docs,ensure_ascii=False).encode()).digest()
+            cache = np.load(shared,mmap_mode="r")
         for start_doc in range(0,len(docs),chunk):
-            matrix, tokens = embed([x["content"] for x in docs[start_doc:start_doc+chunk]],DOC,model,tok)
+            if domain=="theoremqa_questions":
+                matrix,tokens = cache[start_doc:start_doc+chunk],0
+            else:
+                matrix, tokens = embed([x["content"] for x in docs[start_doc:start_doc+chunk]],DOC,model,tok)
+                if domain=="aops":
+                    cache[start_doc:start_doc+len(matrix)] = matrix
             scores[:,start_doc:start_doc+len(matrix)] = keys @ matrix.T
             nd += tokens
+        del cache
         for q,v in zip(qs,scores):
             for x in q["excluded_ids"]:
                 if x in index:
@@ -109,6 +127,8 @@ def main():
         (dest/(domain+".json")).write_text(json.dumps(meta))
         print("done",domain,meta,flush=True)
         del matrix, scores, docs
+        if domain=="theoremqa_questions":
+            shared.unlink()
     print("COMPLETE",flush=True)
 
 

@@ -1,0 +1,407 @@
+{
+  "macro": {
+    "n": 1384,
+    "hits": 344,
+    "unique_prefixes": 1379,
+    "base": 32.57844912328675,
+    "recurring_base": 32.527322625716856,
+    "e5": {
+      "score": 31.965797827549782,
+      "gain": -0.6126512957369691,
+      "recurring_gain": -1.182615037874197,
+      "unfamiliar_gain": -0.042687553599741045,
+      "correct_match_pct": 87.40966918386493,
+      "false_match_pct": 4.3487027446208515,
+      "ci": [
+        -0.8533528187182272,
+        -0.37271006648058846
+      ]
+    },
+    "prefix": {
+      "score": 31.947822132404593,
+      "gain": -0.6306269908821637,
+      "recurring_gain": -1.2219745584994726,
+      "unfamiliar_gain": -0.03927942326485496,
+      "correct_match_pct": 99.70072117002975,
+      "false_match_pct": 0.363165393609623,
+      "ci": [
+        -0.8772081463445137,
+        -0.386332725945843
+      ]
+    },
+    "recompute": {
+      "score": 31.3775930479158,
+      "gain": -1.200856075370951,
+      "recurring_gain": -1.2339014528657348,
+      "unfamiliar_gain": -1.167810697876168,
+      "ci": [
+        -1.690903204655415,
+        -0.7162068103299307
+      ]
+    },
+    "e5_vs_prefix": {
+      "gain": 0.017975695145194873,
+      "ci": [
+        -0.02989090815914917,
+        0.06793742889728167
+      ]
+    },
+    "e5_vs_recompute": {
+      "gain": 0.5882047796339819,
+      "ci": [
+        0.3281504271499937,
+        0.8488940479869149
+      ]
+    }
+  },
+  "tasks": {
+    "biology": {
+      "n": 103,
+      "base": 53.57769831513448,
+      "recurring_base": 53.49095443710713,
+      "unique_prefixes": 103,
+      "hits": 21,
+      "e5": {
+        "score": 52.97773661443479,
+        "gain": -0.5999617006996892,
+        "recurring_gain": -1.1678849838981191,
+        "unfamiliar_gain": -0.03203841750125942,
+        "correct_match_pct": 99.2156862745098,
+        "false_match_pct": 4.519230769230769
+      },
+      "prefix": {
+        "score": 52.99375582318542,
+        "gain": -0.5839424919490596,
+        "recurring_gain": -1.1678849838981191,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 0.0
+      },
+      "recompute": {
+        "score": 52.44752350043636,
+        "gain": -1.130174814698116,
+        "recurring_gain": -1.1678849838981191,
+        "unfamiliar_gain": -1.092464645498113
+      }
+    },
+    "economics": {
+      "n": 103,
+      "base": 29.37027284814285,
+      "recurring_base": 29.5473882632557,
+      "unique_prefixes": 103,
+      "hits": 28,
+      "e5": {
+        "score": 27.936048246123725,
+        "gain": -1.434224602019123,
+        "recurring_gain": -2.8691481592184096,
+        "unfamiliar_gain": 0.0006989551801634788,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 2.1923076923076925
+      },
+      "prefix": {
+        "score": 27.935698768533644,
+        "gain": -1.4345740796092048,
+        "recurring_gain": -2.8691481592184096,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 0.0
+      },
+      "recompute": {
+        "score": 26.567457481671852,
+        "gain": -2.802815366471,
+        "recurring_gain": -2.8691481592184096,
+        "unfamiliar_gain": -2.7364825737235927
+      }
+    },
+    "psychology": {
+      "n": 101,
+      "base": 41.07943541723261,
+      "recurring_base": 41.3793232779844,
+      "unique_prefixes": 101,
+      "hits": 18,
+      "e5": {
+        "score": 40.68297137959249,
+        "gain": -0.3964640376401203,
+        "recurring_gain": -0.7227739500395756,
+        "unfamiliar_gain": -0.07015412524066504,
+        "correct_match_pct": 98.64,
+        "false_match_pct": 2.3333333333333335
+      },
+      "prefix": {
+        "score": 40.71804844221282,
+        "gain": -0.3613869750197878,
+        "recurring_gain": -0.7227739500395756,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 0.0
+      },
+      "recompute": {
+        "score": 40.376933506158565,
+        "gain": -0.7025019110740468,
+        "recurring_gain": -0.7227739500395756,
+        "unfamiliar_gain": -0.6822298721085194
+      }
+    },
+    "earth_science": {
+      "n": 116,
+      "base": 56.65853366431194,
+      "recurring_base": 56.759194013305034,
+      "unique_prefixes": 116,
+      "hits": 31,
+      "e5": {
+        "score": 54.56919251592769,
+        "gain": -2.089341148384252,
+        "recurring_gain": -4.173076846550882,
+        "unfamiliar_gain": -0.0056054502176221275,
+        "correct_match_pct": 92.24137931034483,
+        "false_match_pct": 4.155172413793103
+      },
+      "prefix": {
+        "score": 54.58064499295828,
+        "gain": -2.0778886713536617,
+        "recurring_gain": -4.1557773427073235,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 0.0
+      },
+      "recompute": {
+        "score": 52.61780817342926,
+        "gain": -4.0407254908826795,
+        "recurring_gain": -4.1557773427073235,
+        "unfamiliar_gain": -3.9256736390580356
+      }
+    },
+    "robotics": {
+      "n": 101,
+      "base": 21.535113196360495,
+      "recurring_base": 21.374438150418882,
+      "unique_prefixes": 101,
+      "hits": 14,
+      "e5": {
+        "score": 20.978354900876393,
+        "gain": -0.5567582954841018,
+        "recurring_gain": -1.1096174104320375,
+        "unfamiliar_gain": -0.0038991805361662576,
+        "correct_match_pct": 98.11999999999999,
+        "false_match_pct": 2.450980392156863
+      },
+      "prefix": {
+        "score": 21.015231716677704,
+        "gain": -0.519881479682791,
+        "recurring_gain": -1.039762959365582,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 0.0
+      },
+      "recompute": {
+        "score": 20.551793154588964,
+        "gain": -0.9833200417715301,
+        "recurring_gain": -1.039762959365582,
+        "unfamiliar_gain": -0.9268771241774786
+      }
+    },
+    "stackoverflow": {
+      "n": 117,
+      "base": 28.321718715295326,
+      "recurring_base": 27.63167850320832,
+      "unique_prefixes": 117,
+      "hits": 35,
+      "e5": {
+        "score": 28.49744294767931,
+        "gain": 0.1757242323839842,
+        "recurring_gain": 0.3515314433653304,
+        "unfamiliar_gain": -8.29785973619013e-05,
+        "correct_match_pct": 98.84482758620689,
+        "false_match_pct": 2.3898305084745766
+      },
+      "prefix": {
+        "score": 28.49748443697799,
+        "gain": 0.1757657216826652,
+        "recurring_gain": 0.3515314433653304,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 0.0
+      },
+      "recompute": {
+        "score": 28.774175150405387,
+        "gain": 0.45245643511006106,
+        "recurring_gain": 0.3515314433653304,
+        "unfamiliar_gain": 0.5533814268547893
+      }
+    },
+    "sustainable_living": {
+      "n": 108,
+      "base": 25.97323444756664,
+      "recurring_base": 25.956237458407553,
+      "unique_prefixes": 108,
+      "hits": 26,
+      "e5": {
+        "score": 25.17377146985594,
+        "gain": -0.7994629777106989,
+        "recurring_gain": -1.5952820072658924,
+        "unfamiliar_gain": -0.0036439481555054117,
+        "correct_match_pct": 98.31481481481481,
+        "false_match_pct": 2.5
+      },
+      "prefix": {
+        "score": 25.090160516519678,
+        "gain": -0.8830739310469609,
+        "recurring_gain": -1.7661478620939217,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 0.0
+      },
+      "recompute": {
+        "score": 24.074808988271393,
+        "gain": -1.8984254592952479,
+        "recurring_gain": -1.7661478620939217,
+        "unfamiliar_gain": -2.0307030564965696
+      }
+    },
+    "leetcode": {
+      "n": 142,
+      "base": 33.50223686822654,
+      "recurring_base": 33.79539921682125,
+      "unique_prefixes": 140,
+      "hits": 54,
+      "e5": {
+        "score": 33.45057742234653,
+        "gain": -0.05165944588000974,
+        "recurring_gain": 0.2972679789436525,
+        "unfamiliar_gain": -0.400586870703672,
+        "correct_match_pct": 58.57746478873239,
+        "false_match_pct": 6.408450704225352
+      },
+      "prefix": {
+        "score": 33.238471238748005,
+        "gain": -0.26376562947853777,
+        "recurring_gain": -0.1746245790023854,
+        "unfamiliar_gain": -0.3529066799546902,
+        "correct_match_pct": 98.98591549295774,
+        "false_match_pct": 1.6197183098591548
+      },
+      "recompute": {
+        "score": 33.45725804260349,
+        "gain": -0.04497882562304547,
+        "recurring_gain": -0.1746245790023854,
+        "unfamiliar_gain": 0.08466692775628834
+      }
+    },
+    "pony": {
+      "n": 112,
+      "base": 12.11308892086446,
+      "recurring_base": 12.017269589153857,
+      "unique_prefixes": 111,
+      "hits": 88,
+      "e5": {
+        "score": 12.058264896059177,
+        "gain": -0.054824024805283436,
+        "recurring_gain": -0.11109857322529056,
+        "unfamiliar_gain": 0.001450523614723672,
+        "correct_match_pct": 42.535714285714285,
+        "false_match_pct": 1.3571428571428572
+      },
+      "prefix": {
+        "score": 12.229192428703046,
+        "gain": 0.11610350783858624,
+        "recurring_gain": 0.23220701567717247,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 99.17857142857143,
+        "false_match_pct": 0.8750000000000001
+      },
+      "recompute": {
+        "score": 12.360365333136105,
+        "gain": 0.24727641227164643,
+        "recurring_gain": 0.23220701567717247,
+        "unfamiliar_gain": 0.26234580886612
+      }
+    },
+    "aops": {
+      "n": 111,
+      "base": 9.546873649628953,
+      "recurring_base": 9.558901646238825,
+      "unique_prefixes": 111,
+      "hits": 16,
+      "e5": {
+        "score": 9.636173861909418,
+        "gain": 0.08930021228046436,
+        "recurring_gain": 0.15705695106433018,
+        "unfamiliar_gain": 0.021543473496598478,
+        "correct_match_pct": 87.76363636363637,
+        "false_match_pct": 3.375
+      },
+      "prefix": {
+        "score": 9.613362542747641,
+        "gain": 0.06648889311868775,
+        "recurring_gain": 0.1329777862373755,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 100.0,
+        "false_match_pct": 0.0
+      },
+      "recompute": {
+        "score": 9.674125599539282,
+        "gain": 0.12725194991032954,
+        "recurring_gain": 0.1329777862373755,
+        "unfamiliar_gain": 0.12152611358328307
+      }
+    },
+    "theoremqa_questions": {
+      "n": 194,
+      "base": 39.35246361380159,
+      "recurring_base": 39.009155285594304,
+      "unique_prefixes": 193,
+      "hits": 12,
+      "e5": {
+        "score": 38.486185339027706,
+        "gain": -0.8662782747738801,
+        "recurring_gain": -1.711767819313981,
+        "unfamiliar_gain": -0.02078873023377935,
+        "correct_match_pct": 86.03092783505156,
+        "false_match_pct": 10.608247422680412
+      },
+      "prefix": {
+        "score": 38.31938839767543,
+        "gain": -1.0330752161261574,
+        "recurring_gain": -1.9477040330287458,
+        "unfamiliar_gain": -0.11844639922356928,
+        "correct_match_pct": 99.4020618556701,
+        "false_match_pct": 0.49484536082474223
+      },
+      "recompute": {
+        "score": 37.256177257926076,
+        "gain": -2.0962863558755105,
+        "recurring_gain": -2.0908267654238917,
+        "unfamiliar_gain": -2.1017459463271315
+      }
+    },
+    "theoremqa_theorems": {
+      "n": 76,
+      "base": 39.910719822875144,
+      "recurring_base": 39.80793166710698,
+      "unique_prefixes": 75,
+      "hits": 1,
+      "e5": {
+        "score": 39.14285433676422,
+        "gain": -0.7678654861109179,
+        "recurring_gain": -1.5365870779194892,
+        "unfamiliar_gain": 0.0008561056976534406,
+        "correct_match_pct": 88.63157894736841,
+        "false_match_pct": 9.894736842105264
+      },
+      "prefix": {
+        "score": 39.1424262839154,
+        "gain": -0.7682935389597446,
+        "recurring_gain": -1.5365870779194892,
+        "unfamiliar_gain": 0.0,
+        "correct_match_pct": 98.8421052631579,
+        "false_match_pct": 1.368421052631579
+      },
+      "recompute": {
+        "score": 38.372690386822875,
+        "gain": -1.5380294360522715,
+        "recurring_gain": -1.5365870779194892,
+        "unfamiliar_gain": -1.5394717941850549
+      }
+    }
+  }
+}
