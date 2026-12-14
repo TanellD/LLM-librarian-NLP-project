@@ -20,7 +20,7 @@ def auto_select(candidates,logits):
     return candidates[best] if logits[best]>0 else None
 
 
-def replay_task(d,data):
+def replay_task(d,data,extra_policies=None):
     rows = data["rows"]
     n = len(rows)
     assert len({r["key"] for r in rows})==n
@@ -42,6 +42,11 @@ def replay_task(d,data):
         assert all(0<=doc<data["documents"] for doc in r["pool"]+r["candidates"])
     policies = dict(automatic=[auto_select(r["candidates"],r["logits"]) for r in rows],
                     checks=[next((x for x in r["candidates"] if x in r["gold"]),None) for r in rows])
+    for name,selected in (extra_policies or {}).items():
+        if name in policies or len(selected)!=n or any(
+                x is not None and x not in r["candidates"] for x,r in zip(selected,rows)):
+            raise ValueError("Invalid historical policy")
+        policies[name] = selected
     groups = {}
     for policy,selected in policies.items():
         delta = np.zeros_like(choices,dtype=float)
