@@ -1,0 +1,1970 @@
+{
+  "all": {
+    "macro": {
+      "n": 307,
+      "baseline": 41.34246886016998,
+      "e5_short": {
+        "hits": 58,
+        "semantic": {
+          "score": 40.2713911632842,
+          "gain": -1.071077696885779,
+          "ci": [
+            -1.6456752667430536,
+            -0.5189493319721653
+          ],
+          "helped": 21,
+          "hurt": 76,
+          "recurring_gain": -2.0833380993729294
+        },
+        "identity": {
+          "score": 40.2892230826475,
+          "gain": -1.053245777522476,
+          "ci": [
+            -1.6337995326768253,
+            -0.4983825866742342
+          ],
+          "helped": 20,
+          "hurt": 71,
+          "recurring_gain": -2.106491555044952
+        }
+      },
+      "e5_full": {
+        "hits": 60,
+        "semantic": {
+          "score": 40.13174404851642,
+          "gain": -1.210724811653561,
+          "ci": [
+            -1.795960885374521,
+            -0.6292358075177115
+          ],
+          "helped": 23,
+          "hurt": 81,
+          "recurring_gain": -2.365605839569432
+        },
+        "identity": {
+          "score": 40.15966594038527,
+          "gain": -1.182802919784716,
+          "ci": [
+            -1.7672708365129035,
+            -0.5980908191162422
+          ],
+          "helped": 23,
+          "hurt": 78,
+          "recurring_gain": -2.365605839569432
+        }
+      },
+      "bge_short": {
+        "hits": 110,
+        "semantic": {
+          "score": 39.12487828322022,
+          "gain": -2.2175905769497626,
+          "ci": [
+            -2.870564796585132,
+            -1.584961349217531
+          ],
+          "helped": 32,
+          "hurt": 126,
+          "recurring_gain": -4.302549096278591
+        },
+        "identity": {
+          "score": 39.17576097878252,
+          "gain": -2.1667078813874623,
+          "ci": [
+            -2.8222444915146867,
+            -1.5400008596620902
+          ],
+          "helped": 31,
+          "hurt": 123,
+          "recurring_gain": -4.333415762774925
+        }
+      },
+      "bge_full": {
+        "hits": 133,
+        "semantic": {
+          "score": 39.292181336527605,
+          "gain": -2.0502875236423783,
+          "ci": [
+            -2.7204798491837714,
+            -1.4102765577925498
+          ],
+          "helped": 43,
+          "hurt": 125,
+          "recurring_gain": -4.014832041975254
+        },
+        "identity": {
+          "score": 39.33505283918235,
+          "gain": -2.007416020987627,
+          "ci": [
+            -2.672901423227948,
+            -1.3667439553697693
+          ],
+          "helped": 43,
+          "hurt": 122,
+          "recurring_gain": -4.014832041975254
+        }
+      },
+      "bm25_short": {
+        "hits": 67,
+        "semantic": {
+          "score": 40.532252080050334,
+          "gain": -0.8102167801196442,
+          "ci": [
+            -1.3485282503468796,
+            -0.3058920618596905
+          ],
+          "helped": 27,
+          "hurt": 70,
+          "recurring_gain": -1.586602364385368
+        },
+        "identity": {
+          "score": 40.549167677977294,
+          "gain": -0.793301182192684,
+          "ci": [
+            -1.3293654589117778,
+            -0.2892099467892639
+          ],
+          "helped": 25,
+          "hurt": 66,
+          "recurring_gain": -1.586602364385368
+        }
+      },
+      "bm25_full": {
+        "hits": 91,
+        "semantic": {
+          "score": 40.956571791656806,
+          "gain": -0.3858970685131761,
+          "ci": [
+            -0.9619499623229462,
+            0.18272537408461945
+          ],
+          "helped": 37,
+          "hurt": 60,
+          "recurring_gain": -0.7421214640875847
+        },
+        "identity": {
+          "score": 40.971408128126185,
+          "gain": -0.37106073204379236,
+          "ci": [
+            -0.9437895350143519,
+            0.19238859937403438
+          ],
+          "helped": 36,
+          "hurt": 57,
+          "recurring_gain": -0.7421214640875847
+        }
+      },
+      "diver_full": {
+        "hits": 235,
+        "semantic": {
+          "score": 42.37421916228882,
+          "gain": 1.0317503021188343,
+          "ci": [
+            0.5794089131625461,
+            1.492774609497286
+          ],
+          "helped": 86,
+          "hurt": 35,
+          "recurring_gain": 2.0663061448138045
+        },
+        "identity": {
+          "score": 42.375621932576884,
+          "gain": 1.0331530724069022,
+          "ci": [
+            0.5837234898581553,
+            1.4874182339303181
+          ],
+          "helped": 86,
+          "hurt": 30,
+          "recurring_gain": 2.0663061448138045
+        }
+      }
+    },
+    "contrasts": {
+      "e5_short_semantic_vs_full": {
+        "gain": 0.13964711476778197,
+        "ci": [
+          -0.48502294814991076,
+          0.7461897119419166
+        ]
+      },
+      "e5_short_identity_vs_full": {
+        "gain": 0.12955714226224,
+        "ci": [
+          -0.4906767132903037,
+          0.7395466111526163
+        ]
+      },
+      "bge_short_semantic_vs_full": {
+        "gain": -0.16730305330738496,
+        "ci": [
+          -0.5775054368845648,
+          0.24414933854402698
+        ]
+      },
+      "bge_short_identity_vs_full": {
+        "gain": -0.15929186039983553,
+        "ci": [
+          -0.5702170305312618,
+          0.2516636379171107
+        ]
+      },
+      "bm25_short_semantic_vs_full": {
+        "gain": -0.4243197116064681,
+        "ci": [
+          -0.9047286073497176,
+          0.043527224110588465
+        ]
+      },
+      "bm25_short_identity_vs_full": {
+        "gain": -0.42224045014889167,
+        "ci": [
+          -0.9021913220643175,
+          0.040526423380058074
+        ]
+      }
+    },
+    "tasks": {
+      "biology": {
+        "n": 103,
+        "baseline": 53.57769831513448,
+        "e5_short": {
+          "hits": 16,
+          "semantic": {
+            "gain": -0.8036952550883601,
+            "recurring_gain": -1.4427766188464466,
+            "helped": 7,
+            "hurt": 32,
+            "unfamiliar_gain": -0.16461389133027357
+          },
+          "identity": {
+            "gain": -0.7561184929312564,
+            "recurring_gain": -1.5122369858625129,
+            "helped": 7,
+            "hurt": 28,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 10,
+          "semantic": {
+            "gain": -1.517860591796823,
+            "recurring_gain": -2.88843610190652,
+            "helped": 4,
+            "hurt": 33,
+            "unfamiliar_gain": -0.14728508168712678
+          },
+          "identity": {
+            "gain": -1.44421805095326,
+            "recurring_gain": -2.88843610190652,
+            "helped": 4,
+            "hurt": 31,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 36,
+          "semantic": {
+            "gain": -3.3961995197539823,
+            "recurring_gain": -6.422909690036181,
+            "helped": 4,
+            "hurt": 61,
+            "unfamiliar_gain": -0.36948934947178436
+          },
+          "identity": {
+            "gain": -3.2577548447625904,
+            "recurring_gain": -6.515509689525181,
+            "helped": 4,
+            "hurt": 58,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 47,
+          "semantic": {
+            "gain": -2.752994791776738,
+            "recurring_gain": -5.2416039099094105,
+            "helped": 9,
+            "hurt": 61,
+            "unfamiliar_gain": -0.26438567364406457
+          },
+          "identity": {
+            "gain": -2.6208019549547052,
+            "recurring_gain": -5.2416039099094105,
+            "helped": 9,
+            "hurt": 58,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 21,
+          "semantic": {
+            "gain": -0.5999617006996892,
+            "recurring_gain": -1.1678849838981191,
+            "helped": 8,
+            "hurt": 25,
+            "unfamiliar_gain": -0.03203841750125942
+          },
+          "identity": {
+            "gain": -0.5839424919490596,
+            "recurring_gain": -1.1678849838981191,
+            "helped": 7,
+            "hurt": 22,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 37,
+          "semantic": {
+            "gain": -0.46318142146259184,
+            "recurring_gain": -0.7999773481588566,
+            "helped": 14,
+            "hurt": 24,
+            "unfamiliar_gain": -0.12638549476632724
+          },
+          "identity": {
+            "gain": -0.3999886740794283,
+            "recurring_gain": -0.7999773481588566,
+            "helped": 14,
+            "hurt": 22,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 89,
+          "semantic": {
+            "gain": 1.3836564999386949,
+            "recurring_gain": 2.7724250304135825,
+            "helped": 29,
+            "hurt": 18,
+            "unfamiliar_gain": -0.00511203053619163
+          },
+          "identity": {
+            "gain": 1.3862125152067912,
+            "recurring_gain": 2.7724250304135825,
+            "helped": 30,
+            "hurt": 14,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      },
+      "economics": {
+        "n": 103,
+        "baseline": 29.37027284814285,
+        "e5_short": {
+          "hits": 24,
+          "semantic": {
+            "gain": -0.7647439974526892,
+            "recurring_gain": -1.530291085764551,
+            "helped": 10,
+            "hurt": 15,
+            "unfamiliar_gain": 0.0008030908591728382
+          },
+          "identity": {
+            "gain": -0.7651455428822755,
+            "recurring_gain": -1.530291085764551,
+            "helped": 9,
+            "hurt": 15,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 29,
+          "semantic": {
+            "gain": -0.8241605396664922,
+            "recurring_gain": -1.6321220972361525,
+            "helped": 13,
+            "hurt": 17,
+            "unfamiliar_gain": -0.01619898209683183
+          },
+          "identity": {
+            "gain": -0.8160610486180763,
+            "recurring_gain": -1.6321220972361525,
+            "helped": 13,
+            "hurt": 17,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 39,
+          "semantic": {
+            "gain": -0.9755390854641497,
+            "recurring_gain": -1.9512886020984002,
+            "helped": 19,
+            "hurt": 24,
+            "unfamiliar_gain": 0.00021043117010064702
+          },
+          "identity": {
+            "gain": -0.9756443010492001,
+            "recurring_gain": -1.9512886020984002,
+            "helped": 18,
+            "hurt": 24,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 43,
+          "semantic": {
+            "gain": -1.268819757857868,
+            "recurring_gain": -2.546370275604858,
+            "helped": 18,
+            "hurt": 22,
+            "unfamiliar_gain": 0.00873075988912184
+          },
+          "identity": {
+            "gain": -1.273185137802429,
+            "recurring_gain": -2.546370275604858,
+            "helped": 18,
+            "hurt": 22,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 28,
+          "semantic": {
+            "gain": -1.434224602019123,
+            "recurring_gain": -2.8691481592184096,
+            "helped": 10,
+            "hurt": 24,
+            "unfamiliar_gain": 0.0006989551801634788
+          },
+          "identity": {
+            "gain": -1.4345740796092048,
+            "recurring_gain": -2.8691481592184096,
+            "helped": 9,
+            "hurt": 24,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 35,
+          "semantic": {
+            "gain": -0.5314106913689396,
+            "recurring_gain": -1.0864816962926762,
+            "helped": 12,
+            "hurt": 23,
+            "unfamiliar_gain": 0.02366031355479699
+          },
+          "identity": {
+            "gain": -0.5432408481463381,
+            "recurring_gain": -1.0864816962926762,
+            "helped": 12,
+            "hurt": 22,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 67,
+          "semantic": {
+            "gain": 0.5260690404776922,
+            "recurring_gain": 1.0577581326314391,
+            "helped": 25,
+            "hurt": 10,
+            "unfamiliar_gain": -0.0056200516760547
+          },
+          "identity": {
+            "gain": 0.5288790663157196,
+            "recurring_gain": 1.0577581326314391,
+            "helped": 25,
+            "hurt": 10,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      },
+      "psychology": {
+        "n": 101,
+        "baseline": 41.07943541723261,
+        "e5_short": {
+          "hits": 18,
+          "semantic": {
+            "gain": -1.644793838116287,
+            "recurring_gain": -3.2769465935077915,
+            "helped": 4,
+            "hurt": 29,
+            "unfamiliar_gain": -0.012641082724782817
+          },
+          "identity": {
+            "gain": -1.6384732967538957,
+            "recurring_gain": -3.2769465935077915,
+            "helped": 4,
+            "hurt": 28,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 21,
+          "semantic": {
+            "gain": -1.2901533034973673,
+            "recurring_gain": -2.576259319565624,
+            "helped": 6,
+            "hurt": 31,
+            "unfamiliar_gain": -0.004047287429110467
+          },
+          "identity": {
+            "gain": -1.288129659782812,
+            "recurring_gain": -2.576259319565624,
+            "helped": 6,
+            "hurt": 30,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 35,
+          "semantic": {
+            "gain": -2.2810331256311565,
+            "recurring_gain": -4.533448996701193,
+            "helped": 9,
+            "hurt": 41,
+            "unfamiliar_gain": -0.028617254561120693
+          },
+          "identity": {
+            "gain": -2.2667244983505963,
+            "recurring_gain": -4.533448996701193,
+            "helped": 9,
+            "hurt": 41,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 43,
+          "semantic": {
+            "gain": -2.1290480212925287,
+            "recurring_gain": -4.256521940411492,
+            "helped": 16,
+            "hurt": 42,
+            "unfamiliar_gain": -0.0015741021735649501
+          },
+          "identity": {
+            "gain": -2.128260970205746,
+            "recurring_gain": -4.256521940411492,
+            "helped": 16,
+            "hurt": 42,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 18,
+          "semantic": {
+            "gain": -0.3964640376401203,
+            "recurring_gain": -0.7227739500395756,
+            "helped": 9,
+            "hurt": 21,
+            "unfamiliar_gain": -0.07015412524066504
+          },
+          "identity": {
+            "gain": -0.3613869750197878,
+            "recurring_gain": -0.7227739500395756,
+            "helped": 9,
+            "hurt": 20,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 19,
+          "semantic": {
+            "gain": -0.16309909270799683,
+            "recurring_gain": -0.3399053478112214,
+            "helped": 11,
+            "hurt": 13,
+            "unfamiliar_gain": 0.013707162395227712
+          },
+          "identity": {
+            "gain": -0.1699526739056107,
+            "recurring_gain": -0.3399053478112214,
+            "helped": 10,
+            "hurt": 13,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 79,
+          "semantic": {
+            "gain": 1.1855253659401157,
+            "recurring_gain": 2.3687352713963916,
+            "helped": 32,
+            "hurt": 7,
+            "unfamiliar_gain": 0.0023154604838400645
+          },
+          "identity": {
+            "gain": 1.1843676356981958,
+            "recurring_gain": 2.3687352713963916,
+            "helped": 31,
+            "hurt": 6,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      }
+    }
+  },
+  "reserved": {
+    "macro": {
+      "n": 230,
+      "baseline": 40.50487289233708,
+      "e5_short": {
+        "hits": 45,
+        "semantic": {
+          "score": 39.46649341963624,
+          "gain": -1.0383794727008475,
+          "ci": [
+            -1.7263680409287572,
+            -0.37923227682286825
+          ],
+          "helped": 14,
+          "hurt": 52,
+          "recurring_gain": -2.0419210432519046
+        },
+        "identity": {
+          "score": 39.48391237071113,
+          "gain": -1.0209605216259523,
+          "ci": [
+            -1.709306114547874,
+            -0.3590067018696716
+          ],
+          "helped": 13,
+          "hurt": 49,
+          "recurring_gain": -2.0419210432519046
+        }
+      },
+      "e5_full": {
+        "hits": 46,
+        "semantic": {
+          "score": 39.2437491464172,
+          "gain": -1.2611237459198854,
+          "ci": [
+            -1.9328954148069641,
+            -0.6394181930119974
+          ],
+          "helped": 15,
+          "hurt": 58,
+          "recurring_gain": -2.5076234225389418
+        },
+        "identity": {
+          "score": 39.25106118106761,
+          "gain": -1.2538117112694709,
+          "ci": [
+            -1.925406401561302,
+            -0.6336394349173903
+          ],
+          "helped": 15,
+          "hurt": 57,
+          "recurring_gain": -2.5076234225389418
+        }
+      },
+      "bge_short": {
+        "hits": 81,
+        "semantic": {
+          "score": 38.24752180566806,
+          "gain": -2.2573510866690265,
+          "ci": [
+            -3.0283370579834585,
+            -1.5382195532327496
+          ],
+          "helped": 21,
+          "hurt": 95,
+          "recurring_gain": -4.390860367796225
+        },
+        "identity": {
+          "score": 38.30944270843897,
+          "gain": -2.1954301838981123,
+          "ci": [
+            -2.9602436106311485,
+            -1.4776129868707772
+          ],
+          "helped": 20,
+          "hurt": 91,
+          "recurring_gain": -4.390860367796225
+        }
+      },
+      "bge_full": {
+        "hits": 100,
+        "semantic": {
+          "score": 38.507624228315166,
+          "gain": -1.997248664021918,
+          "ci": [
+            -2.7688610421772717,
+            -1.2596206266089625
+          ],
+          "helped": 33,
+          "hurt": 91,
+          "recurring_gain": -3.915424706983759
+        },
+        "identity": {
+          "score": 38.547160538845205,
+          "gain": -1.9577123534918794,
+          "ci": [
+            -2.7265455242585896,
+            -1.2218353370795654
+          ],
+          "helped": 32,
+          "hurt": 89,
+          "recurring_gain": -3.915424706983759
+        }
+      },
+      "bm25_short": {
+        "hits": 50,
+        "semantic": {
+          "score": 39.78385073267432,
+          "gain": -0.7210221596627685,
+          "ci": [
+            -1.3868771013752026,
+            -0.10779453159940765
+          ],
+          "helped": 20,
+          "hurt": 48,
+          "recurring_gain": -1.3958334603830906
+        },
+        "identity": {
+          "score": 39.80695616214554,
+          "gain": -0.6979167301915453,
+          "ci": [
+            -1.3638824732680022,
+            -0.0886735945848858
+          ],
+          "helped": 19,
+          "hurt": 46,
+          "recurring_gain": -1.3958334603830906
+        }
+      },
+      "bm25_full": {
+        "hits": 68,
+        "semantic": {
+          "score": 40.12952295066812,
+          "gain": -0.37534994166896624,
+          "ci": [
+            -1.050974888161179,
+            0.270979234646312
+          ],
+          "helped": 25,
+          "hurt": 43,
+          "recurring_gain": -0.7989213040193288
+        },
+        "identity": {
+          "score": 40.10541224032742,
+          "gain": -0.3994606520096644,
+          "ci": [
+            -1.0750092802939362,
+            0.2426172846313235
+          ],
+          "helped": 24,
+          "hurt": 42,
+          "recurring_gain": -0.7989213040193288
+        }
+      },
+      "diver_full": {
+        "hits": 172,
+        "semantic": {
+          "score": 41.507614590087584,
+          "gain": 1.0027416977504988,
+          "ci": [
+            0.47166266942556556,
+            1.5548539433311646
+          ],
+          "helped": 61,
+          "hurt": 29,
+          "recurring_gain": 2.014977996421796
+        },
+        "identity": {
+          "score": 41.51236189054798,
+          "gain": 1.007488998210898,
+          "ci": [
+            0.48480071425959353,
+            1.5509312709673753
+          ],
+          "helped": 62,
+          "hurt": 26,
+          "recurring_gain": 2.014977996421796
+        }
+      }
+    },
+    "contrasts": {
+      "e5_short_semantic_vs_full": {
+        "gain": 0.2227442732190377,
+        "ci": [
+          -0.39646802393694686,
+          0.8781271195947581
+        ]
+      },
+      "e5_short_identity_vs_full": {
+        "gain": 0.23285118964351872,
+        "ci": [
+          -0.3889643603774053,
+          0.8899807829832638
+        ]
+      },
+      "bge_short_semantic_vs_full": {
+        "gain": -0.2601024226471084,
+        "ci": [
+          -0.785820387565094,
+          0.24529382531431404
+        ]
+      },
+      "bge_short_identity_vs_full": {
+        "gain": -0.23771783040623243,
+        "ci": [
+          -0.7555395529274468,
+          0.2697456369647084
+        ]
+      },
+      "bm25_short_semantic_vs_full": {
+        "gain": -0.34567221799380227,
+        "ci": [
+          -0.8617427083090048,
+          0.14003784047994275
+        ]
+      },
+      "bm25_short_identity_vs_full": {
+        "gain": -0.29845607818188097,
+        "ci": [
+          -0.8145889874749362,
+          0.18530781784358485
+        ]
+      }
+    },
+    "tasks": {
+      "biology": {
+        "n": 77,
+        "baseline": 52.89968750600552,
+        "e5_short": {
+          "hits": 12,
+          "semantic": {
+            "gain": -0.8714468947350322,
+            "recurring_gain": -1.6812264866178475,
+            "helped": 4,
+            "hurt": 22,
+            "unfamiliar_gain": -0.06166730285221722
+          },
+          "identity": {
+            "gain": -0.8406132433089237,
+            "recurring_gain": -1.6812264866178475,
+            "helped": 4,
+            "hurt": 20,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 9,
+          "semantic": {
+            "gain": -1.253813544631266,
+            "recurring_gain": -2.4785867433282838,
+            "helped": 3,
+            "hurt": 23,
+            "unfamiliar_gain": -0.029040345934247723
+          },
+          "identity": {
+            "gain": -1.2392933716641419,
+            "recurring_gain": -2.4785867433282838,
+            "helped": 3,
+            "hurt": 22,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 26,
+          "semantic": {
+            "gain": -3.5457610366840293,
+            "recurring_gain": -6.721095861493187,
+            "helped": 3,
+            "hurt": 46,
+            "unfamiliar_gain": -0.370426211874872
+          },
+          "identity": {
+            "gain": -3.3605479307465935,
+            "recurring_gain": -6.721095861493187,
+            "helped": 3,
+            "hurt": 43,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 36,
+          "semantic": {
+            "gain": -2.8037568621825426,
+            "recurring_gain": -5.387068328928845,
+            "helped": 7,
+            "hurt": 45,
+            "unfamiliar_gain": -0.22044539543623956
+          },
+          "identity": {
+            "gain": -2.6935341644644226,
+            "recurring_gain": -5.387068328928845,
+            "helped": 7,
+            "hurt": 43,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 17,
+          "semantic": {
+            "gain": -0.5393210496874594,
+            "recurring_gain": -0.9998691948752491,
+            "helped": 7,
+            "hurt": 19,
+            "unfamiliar_gain": -0.0787729044996699
+          },
+          "identity": {
+            "gain": -0.49993459743762453,
+            "recurring_gain": -0.9998691948752491,
+            "helped": 7,
+            "hurt": 17,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 29,
+          "semantic": {
+            "gain": -0.41892626668893773,
+            "recurring_gain": -0.8459776917667262,
+            "helped": 9,
+            "hurt": 19,
+            "unfamiliar_gain": 0.008125158388850737
+          },
+          "identity": {
+            "gain": -0.4229888458833631,
+            "recurring_gain": -0.8459776917667262,
+            "helped": 9,
+            "hurt": 18,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 64,
+          "semantic": {
+            "gain": 1.3183533607734843,
+            "recurring_gain": 2.6398029346988223,
+            "helped": 20,
+            "hurt": 14,
+            "unfamiliar_gain": -0.0030962131518542098
+          },
+          "identity": {
+            "gain": 1.3199014673494112,
+            "recurring_gain": 2.6398029346988223,
+            "helped": 21,
+            "hurt": 12,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      },
+      "economics": {
+        "n": 77,
+        "baseline": 27.312308412483677,
+        "e5_short": {
+          "hits": 17,
+          "semantic": {
+            "gain": -0.6084190010339272,
+            "recurring_gain": -1.1908244633311267,
+            "helped": 7,
+            "hurt": 10,
+            "unfamiliar_gain": -0.026013538736727574
+          },
+          "identity": {
+            "gain": -0.5954122316655633,
+            "recurring_gain": -1.1908244633311267,
+            "helped": 6,
+            "hurt": 10,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 19,
+          "semantic": {
+            "gain": -1.1824794711300037,
+            "recurring_gain": -2.3621497130366187,
+            "helped": 8,
+            "hurt": 12,
+            "unfamiliar_gain": -0.002809229223388534
+          },
+          "identity": {
+            "gain": -1.1810748565183093,
+            "recurring_gain": -2.3621497130366187,
+            "helped": 8,
+            "hurt": 12,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 26,
+          "semantic": {
+            "gain": -1.1659202362393726,
+            "recurring_gain": -2.33285387854002,
+            "helped": 11,
+            "hurt": 19,
+            "unfamiliar_gain": 0.0010134060612747597
+          },
+          "identity": {
+            "gain": -1.16642693927001,
+            "recurring_gain": -2.33285387854002,
+            "helped": 10,
+            "hurt": 19,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 31,
+          "semantic": {
+            "gain": -1.1312445146635202,
+            "recurring_gain": -2.2777930613742465,
+            "helped": 12,
+            "hurt": 16,
+            "unfamiliar_gain": 0.015304032047206347
+          },
+          "identity": {
+            "gain": -1.1388965306871233,
+            "recurring_gain": -2.2777930613742465,
+            "helped": 12,
+            "hurt": 16,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 19,
+          "semantic": {
+            "gain": -1.1716528057075795,
+            "recurring_gain": -2.3433947828883603,
+            "helped": 7,
+            "hurt": 16,
+            "unfamiliar_gain": 8.917147320141104e-05
+          },
+          "identity": {
+            "gain": -1.1716973914441802,
+            "recurring_gain": -2.3433947828883603,
+            "helped": 6,
+            "hurt": 16,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 24,
+          "semantic": {
+            "gain": -0.5906616004603265,
+            "recurring_gain": -1.3178623045759912,
+            "helped": 8,
+            "hurt": 15,
+            "unfamiliar_gain": 0.13653910365533817
+          },
+          "identity": {
+            "gain": -0.6589311522879956,
+            "recurring_gain": -1.3178623045759912,
+            "helped": 7,
+            "hurt": 15,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 47,
+          "semantic": {
+            "gain": 0.5626047062467422,
+            "recurring_gain": 1.1167952291137893,
+            "helped": 16,
+            "hurt": 9,
+            "unfamiliar_gain": 0.008414183379694896
+          },
+          "identity": {
+            "gain": 0.5583976145568946,
+            "recurring_gain": 1.1167952291137893,
+            "helped": 16,
+            "hurt": 9,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      },
+      "psychology": {
+        "n": 76,
+        "baseline": 41.30262275852204,
+        "e5_short": {
+          "hits": 16,
+          "semantic": {
+            "gain": -1.6352725223335833,
+            "recurring_gain": -3.2537121798067394,
+            "helped": 3,
+            "hurt": 20,
+            "unfamiliar_gain": -0.016832864860427642
+          },
+          "identity": {
+            "gain": -1.6268560899033697,
+            "recurring_gain": -3.2537121798067394,
+            "helped": 3,
+            "hurt": 19,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 18,
+          "semantic": {
+            "gain": -1.3470782219983868,
+            "recurring_gain": -2.6821338112519233,
+            "helped": 4,
+            "hurt": 23,
+            "unfamiliar_gain": -0.012022632744850032
+          },
+          "identity": {
+            "gain": -1.3410669056259616,
+            "recurring_gain": -2.6821338112519233,
+            "helped": 4,
+            "hurt": 23,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 29,
+          "semantic": {
+            "gain": -2.060371987083678,
+            "recurring_gain": -4.118631363355465,
+            "helped": 7,
+            "hurt": 30,
+            "unfamiliar_gain": -0.002112610811889801
+          },
+          "identity": {
+            "gain": -2.0593156816777327,
+            "recurring_gain": -4.118631363355465,
+            "helped": 7,
+            "hurt": 29,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 33,
+          "semantic": {
+            "gain": -2.0567446152196918,
+            "recurring_gain": -4.081412730648187,
+            "helped": 14,
+            "hurt": 30,
+            "unfamiliar_gain": -0.03207649979119729
+          },
+          "identity": {
+            "gain": -2.0407063653240933,
+            "recurring_gain": -4.081412730648187,
+            "helped": 13,
+            "hurt": 30,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 14,
+          "semantic": {
+            "gain": -0.4520926235932667,
+            "recurring_gain": -0.844236403385663,
+            "helped": 6,
+            "hurt": 13,
+            "unfamiliar_gain": -0.05994884380087042
+          },
+          "identity": {
+            "gain": -0.4221182016928315,
+            "recurring_gain": -0.844236403385663,
+            "helped": 6,
+            "hurt": 13,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 15,
+          "semantic": {
+            "gain": -0.11646195785763455,
+            "recurring_gain": -0.2329239157152691,
+            "helped": 8,
+            "hurt": 9,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -0.11646195785763455,
+            "recurring_gain": -0.2329239157152691,
+            "helped": 8,
+            "hurt": 9,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 61,
+          "semantic": {
+            "gain": 1.12726702623127,
+            "recurring_gain": 2.288335825452777,
+            "helped": 25,
+            "hurt": 6,
+            "unfamiliar_gain": -0.0338017729902368
+          },
+          "identity": {
+            "gain": 1.1441679127263884,
+            "recurring_gain": 2.288335825452777,
+            "helped": 25,
+            "hurt": 5,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      }
+    }
+  },
+  "reworded": {
+    "macro": {
+      "n": 77,
+      "baseline": 43.835813480876084,
+      "e5_short": {
+        "hits": 13,
+        "semantic": {
+          "score": 42.779155557974455,
+          "gain": -1.056657922901631,
+          "ci": [
+            -2.1391499827990343,
+            -0.14160655692072807
+          ],
+          "helped": 7,
+          "hurt": 24,
+          "recurring_gain": -1.961288901693243
+        },
+        "identity": {
+          "score": 42.855169030029465,
+          "gain": -0.9806444508466216,
+          "ci": [
+            -2.0658454430333775,
+            -0.055091596296879666
+          ],
+          "helped": 7,
+          "hurt": 22,
+          "recurring_gain": -1.961288901693243
+        }
+      },
+      "e5_full": {
+        "hits": 14,
+        "semantic": {
+          "score": 42.61630360897179,
+          "gain": -1.2195098719042938,
+          "ci": [
+            -2.4693047267615893,
+            -0.007473819199823164
+          ],
+          "helped": 8,
+          "hurt": 22,
+          "recurring_gain": -2.428942894478777
+        },
+        "identity": {
+          "score": 42.621342033636694,
+          "gain": -1.2144714472393885,
+          "ci": [
+            -2.463676726615709,
+            -0.0047228098667665384
+          ],
+          "helped": 8,
+          "hurt": 21,
+          "recurring_gain": -2.428942894478777
+        }
+      },
+      "e5_reworded": {
+        "hits": 14,
+        "semantic": {
+          "score": 43.24381530146788,
+          "gain": -0.5919981794082003,
+          "ci": [
+            -1.3878604506428727,
+            0.16801525798795997
+          ],
+          "helped": 7,
+          "hurt": 20,
+          "recurring_gain": -1.1839963588164006
+        },
+        "identity": {
+          "score": 42.61172173845084,
+          "gain": -1.2240917424252409,
+          "ci": [
+            -2.3720466151949533,
+            -0.14814988873825402
+          ],
+          "helped": 7,
+          "hurt": 21,
+          "recurring_gain": -2.4481834848504818
+        }
+      },
+      "bge_short": {
+        "hits": 29,
+        "semantic": {
+          "score": 41.76995127054741,
+          "gain": -2.065862210328676,
+          "ci": [
+            -3.2945831300176716,
+            -1.0398581526780986
+          ],
+          "helped": 11,
+          "hurt": 33,
+          "recurring_gain": -4.043483903261662
+        },
+        "identity": {
+          "score": 41.814071529245254,
+          "gain": -2.021741951630831,
+          "ci": [
+            -3.250250034128661,
+            -1.000077026456671
+          ],
+          "helped": 11,
+          "hurt": 32,
+          "recurring_gain": -4.043483903261662
+        }
+      },
+      "bge_full": {
+        "hits": 33,
+        "semantic": {
+          "score": 41.61210424357629,
+          "gain": -2.2237092372997913,
+          "ci": [
+            -3.48481060066992,
+            -1.108218065512238
+          ],
+          "helped": 11,
+          "hurt": 36,
+          "recurring_gain": -4.277010188166098
+        },
+        "identity": {
+          "score": 41.69730838679303,
+          "gain": -2.138505094083049,
+          "ci": [
+            -3.402822002602468,
+            -1.021386599782486
+          ],
+          "helped": 11,
+          "hurt": 33,
+          "recurring_gain": -4.277010188166098
+        }
+      },
+      "bge_reworded": {
+        "hits": 34,
+        "semantic": {
+          "score": 43.28897205413126,
+          "gain": -0.5468414267448288,
+          "ci": [
+            -1.3852363671101728,
+            0.27110118659591387
+          ],
+          "helped": 14,
+          "hurt": 25,
+          "recurring_gain": -1.0513256668661763
+        },
+        "identity": {
+          "score": 43.13740587347849,
+          "gain": -0.6984076073975901,
+          "ci": [
+            -1.669475996614634,
+            0.2297609318413203
+          ],
+          "helped": 14,
+          "hurt": 24,
+          "recurring_gain": -1.3968152147951802
+        }
+      },
+      "bm25_short": {
+        "hits": 17,
+        "semantic": {
+          "score": 42.77459195898532,
+          "gain": -1.061221521890764,
+          "ci": [
+            -2.0151212769290066,
+            -0.18689126904190673
+          ],
+          "helped": 6,
+          "hurt": 20,
+          "recurring_gain": -2.115645795968916
+        },
+        "identity": {
+          "score": 42.777990582891626,
+          "gain": -1.057822897984458,
+          "ci": [
+            -2.008274239678988,
+            -0.18571611277060424
+          ],
+          "helped": 6,
+          "hurt": 20,
+          "recurring_gain": -2.115645795968916
+        }
+      },
+      "bm25_full": {
+        "hits": 23,
+        "semantic": {
+          "score": 43.46061166179025,
+          "gain": -0.375201819085831,
+          "ci": [
+            -1.5674416398468307,
+            0.7774643688974037
+          ],
+          "helped": 12,
+          "hurt": 15,
+          "recurring_gain": -0.7440881923065149
+        },
+        "identity": {
+          "score": 43.46376938472282,
+          "gain": -0.37204409615325745,
+          "ci": [
+            -1.564915931273302,
+            0.7807094113566576
+          ],
+          "helped": 12,
+          "hurt": 15,
+          "recurring_gain": -0.7440881923065149
+        }
+      },
+      "diver_full": {
+        "hits": 63,
+        "semantic": {
+          "score": 44.71955744258968,
+          "gain": 0.8837439617135976,
+          "ci": [
+            0.036850287564329544,
+            1.7171437525941446
+          ],
+          "helped": 24,
+          "hurt": 6,
+          "recurring_gain": 1.971718207880339
+        },
+        "identity": {
+          "score": 44.821672584816255,
+          "gain": 0.9858591039401695,
+          "ci": [
+            0.16373541998456906,
+            1.788722429967142
+          ],
+          "helped": 24,
+          "hurt": 4,
+          "recurring_gain": 1.971718207880339
+        }
+      }
+    },
+    "contrasts": {
+      "e5_short_semantic_vs_full": {
+        "gain": 0.16285194900266284,
+        "ci": [
+          -1.2275039493981021,
+          1.5947753545064944
+        ]
+      },
+      "e5_short_identity_vs_full": {
+        "gain": 0.2338269963927672,
+        "ci": [
+          -1.1913050449258125,
+          1.7157498009509307
+        ]
+      },
+      "e5_reworded_semantic_vs_full": {
+        "gain": 0.6275116924960934,
+        "ci": [
+          -0.7675171069738558,
+          1.9760206128478641
+        ]
+      },
+      "e5_reworded_identity_vs_full": {
+        "gain": -0.009620295185852315,
+        "ci": [
+          -1.5731340270172576,
+          1.5143407401415603
+        ]
+      },
+      "bge_short_semantic_vs_full": {
+        "gain": 0.15784702697111536,
+        "ci": [
+          -0.6169711904805948,
+          0.906715873995844
+        ]
+      },
+      "bge_short_identity_vs_full": {
+        "gain": 0.11676314245221751,
+        "ci": [
+          -0.6562851436995434,
+          0.8632906706749809
+        ]
+      },
+      "bge_reworded_semantic_vs_full": {
+        "gain": 1.6768678105549626,
+        "ci": [
+          0.504374561382839,
+          3.0196169701922058
+        ]
+      },
+      "bge_reworded_identity_vs_full": {
+        "gain": 1.4400974866854588,
+        "ci": [
+          0.24907721643159558,
+          2.749280958726255
+        ]
+      },
+      "bm25_short_semantic_vs_full": {
+        "gain": -0.686019702804933,
+        "ci": [
+          -1.6667965306137862,
+          0.23848042265755331
+        ]
+      },
+      "bm25_short_identity_vs_full": {
+        "gain": -0.6857788018312005,
+        "ci": [
+          -1.6667905080894427,
+          0.23849246770623977
+        ]
+      }
+    },
+    "tasks": {
+      "biology": {
+        "n": 26,
+        "baseline": 55.59457398328998,
+        "e5_short": {
+          "hits": 4,
+          "semantic": {
+            "gain": -0.3056506715064961,
+            "recurring_gain": -0.6113013430129922,
+            "helped": 3,
+            "hurt": 8,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -0.3056506715064961,
+            "recurring_gain": -0.6113013430129922,
+            "helped": 3,
+            "hurt": 8,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 1,
+          "semantic": {
+            "gain": -1.9131579784043617,
+            "recurring_gain": -3.8263159568087235,
+            "helped": 1,
+            "hurt": 9,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -1.9131579784043617,
+            "recurring_gain": -3.8263159568087235,
+            "helped": 1,
+            "hurt": 9,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_reworded": {
+          "hits": 4,
+          "semantic": {
+            "gain": 0.07333219673362959,
+            "recurring_gain": 0.14666439346725918,
+            "helped": 2,
+            "hurt": 5,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -0.044877944890188884,
+            "recurring_gain": -0.08975588978037777,
+            "helped": 2,
+            "hurt": 5,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 10,
+          "semantic": {
+            "gain": -3.097959852012378,
+            "recurring_gain": -6.195919704024756,
+            "helped": 1,
+            "hurt": 15,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -3.097959852012378,
+            "recurring_gain": -6.195919704024756,
+            "helped": 1,
+            "hurt": 15,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 11,
+          "semantic": {
+            "gain": -2.4896800848859595,
+            "recurring_gain": -4.973514219206166,
+            "helped": 2,
+            "hurt": 15,
+            "unfamiliar_gain": -0.005845950565753647
+          },
+          "identity": {
+            "gain": -2.486757109603083,
+            "recurring_gain": -4.973514219206166,
+            "helped": 2,
+            "hurt": 15,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_reworded": {
+          "hits": 9,
+          "semantic": {
+            "gain": -1.8143917652173192,
+            "recurring_gain": -3.586882027432319,
+            "helped": 2,
+            "hurt": 13,
+            "unfamiliar_gain": -0.04190150300231883
+          },
+          "identity": {
+            "gain": -1.9396410140271134,
+            "recurring_gain": -3.879282028054227,
+            "helped": 2,
+            "hurt": 12,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 4,
+          "semantic": {
+            "gain": -0.7682439388128688,
+            "recurring_gain": -1.5364878776257376,
+            "helped": 0,
+            "hurt": 5,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -0.7682439388128688,
+            "recurring_gain": -1.5364878776257376,
+            "helped": 0,
+            "hurt": 5,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 8,
+          "semantic": {
+            "gain": -0.21000780878152966,
+            "recurring_gain": -0.42001561756305933,
+            "helped": 5,
+            "hurt": 4,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -0.21000780878152966,
+            "recurring_gain": -0.42001561756305933,
+            "helped": 5,
+            "hurt": 4,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 25,
+          "semantic": {
+            "gain": 1.5116917913821017,
+            "recurring_gain": 3.0233835827642035,
+            "helped": 9,
+            "hurt": 2,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": 1.5116917913821017,
+            "recurring_gain": 3.0233835827642035,
+            "helped": 9,
+            "hurt": 2,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      },
+      "economics": {
+        "n": 26,
+        "baseline": 35.46064544732884,
+        "e5_short": {
+          "hits": 7,
+          "semantic": {
+            "gain": -1.245737556561412,
+            "recurring_gain": -2.319294470353184,
+            "helped": 3,
+            "hurt": 6,
+            "unfamiliar_gain": -0.17218064276963954
+          },
+          "identity": {
+            "gain": -1.159647235176592,
+            "recurring_gain": -2.319294470353184,
+            "helped": 3,
+            "hurt": 5,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 10,
+          "semantic": {
+            "gain": -0.5409138437345208,
+            "recurring_gain": -1.0515971394796109,
+            "helped": 5,
+            "hurt": 6,
+            "unfamiliar_gain": -0.030230547989430888
+          },
+          "identity": {
+            "gain": -0.5257985697398054,
+            "recurring_gain": -1.0515971394796109,
+            "helped": 5,
+            "hurt": 5,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_reworded": {
+          "hits": 6,
+          "semantic": {
+            "gain": -0.7674450962472996,
+            "recurring_gain": -1.5348901924945992,
+            "helped": 4,
+            "hurt": 6,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -1.2635477298575506,
+            "recurring_gain": -2.527095459715101,
+            "helped": 4,
+            "hurt": 6,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 13,
+          "semantic": {
+            "gain": -0.13268890143741474,
+            "recurring_gain": -0.2845564402481769,
+            "helped": 8,
+            "hurt": 5,
+            "unfamiliar_gain": 0.01917863737334751
+          },
+          "identity": {
+            "gain": -0.14227822012408844,
+            "recurring_gain": -0.2845564402481769,
+            "helped": 8,
+            "hurt": 5,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 12,
+          "semantic": {
+            "gain": -1.5341761114751475,
+            "recurring_gain": -3.0456036364683006,
+            "helped": 6,
+            "hurt": 7,
+            "unfamiliar_gain": -0.02274858648199434
+          },
+          "identity": {
+            "gain": -1.5228018182341503,
+            "recurring_gain": -3.0456036364683006,
+            "helped": 6,
+            "hurt": 6,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_reworded": {
+          "hits": 13,
+          "semantic": {
+            "gain": 0.3898599809209008,
+            "recurring_gain": 0.7797199618418016,
+            "helped": 8,
+            "hurt": 3,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": 0.8053304811491907,
+            "recurring_gain": 1.6106609622983814,
+            "helped": 8,
+            "hurt": 3,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 9,
+          "semantic": {
+            "gain": -2.164903034531703,
+            "recurring_gain": -4.30941432562557,
+            "helped": 3,
+            "hurt": 8,
+            "unfamiliar_gain": -0.02039174343783555
+          },
+          "identity": {
+            "gain": -2.154707162812785,
+            "recurring_gain": -4.30941432562557,
+            "helped": 3,
+            "hurt": 8,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 11,
+          "semantic": {
+            "gain": -0.6964263051134746,
+            "recurring_gain": -1.3739062726315083,
+            "helped": 5,
+            "hurt": 7,
+            "unfamiliar_gain": -0.018946337595440774
+          },
+          "identity": {
+            "gain": -0.6869531363157542,
+            "recurring_gain": -1.3739062726315083,
+            "helped": 5,
+            "hurt": 7,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 20,
+          "semantic": {
+            "gain": 0.10852322730241012,
+            "recurring_gain": 0.22442421208513383,
+            "helped": 9,
+            "hurt": 2,
+            "unfamiliar_gain": -0.007377757480313545
+          },
+          "identity": {
+            "gain": 0.11221210604256691,
+            "recurring_gain": 0.22442421208513383,
+            "helped": 9,
+            "hurt": 1,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      },
+      "psychology": {
+        "n": 25,
+        "baseline": 40.45222101200944,
+        "e5_short": {
+          "hits": 2,
+          "semantic": {
+            "gain": -1.6185855406369851,
+            "recurring_gain": -2.9532708917135526,
+            "helped": 1,
+            "hurt": 10,
+            "unfamiliar_gain": -0.28390018956041735
+          },
+          "identity": {
+            "gain": -1.4766354458567763,
+            "recurring_gain": -2.9532708917135526,
+            "helped": 1,
+            "hurt": 9,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_full": {
+          "hits": 3,
+          "semantic": {
+            "gain": -1.2044577935739986,
+            "recurring_gain": -2.4089155871479973,
+            "helped": 2,
+            "hurt": 7,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -1.2044577935739986,
+            "recurring_gain": -2.4089155871479973,
+            "helped": 2,
+            "hurt": 7,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "e5_reworded": {
+          "hits": 4,
+          "semantic": {
+            "gain": -1.081881638710931,
+            "recurring_gain": -2.163763277421862,
+            "helped": 1,
+            "hurt": 9,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -2.363849552527983,
+            "recurring_gain": -4.727699105055966,
+            "helped": 1,
+            "hurt": 10,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_short": {
+          "hits": 6,
+          "semantic": {
+            "gain": -2.9669378775362354,
+            "recurring_gain": -5.6499755655120545,
+            "helped": 2,
+            "hurt": 13,
+            "unfamiliar_gain": -0.28390018956041735
+          },
+          "identity": {
+            "gain": -2.8249877827560272,
+            "recurring_gain": -5.6499755655120545,
+            "helped": 2,
+            "hurt": 12,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_full": {
+          "hits": 10,
+          "semantic": {
+            "gain": -2.647271515538267,
+            "recurring_gain": -4.811912708823825,
+            "helped": 3,
+            "hurt": 14,
+            "unfamiliar_gain": -0.48263032225270935
+          },
+          "identity": {
+            "gain": -2.4059563544119125,
+            "recurring_gain": -4.811912708823825,
+            "helped": 3,
+            "hurt": 12,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bge_reworded": {
+          "hits": 12,
+          "semantic": {
+            "gain": -0.21599249593806813,
+            "recurring_gain": -0.3468149350080111,
+            "helped": 4,
+            "hurt": 9,
+            "unfamiliar_gain": -0.08517005686812519
+          },
+          "identity": {
+            "gain": -0.9609122893148474,
+            "recurring_gain": -1.9218245786296948,
+            "helped": 4,
+            "hurt": 9,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_short": {
+          "hits": 4,
+          "semantic": {
+            "gain": -0.2505175923277201,
+            "recurring_gain": -0.5010351846554402,
+            "helped": 3,
+            "hurt": 7,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -0.2505175923277201,
+            "recurring_gain": -0.5010351846554402,
+            "helped": 3,
+            "hurt": 7,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "bm25_full": {
+          "hits": 4,
+          "semantic": {
+            "gain": -0.21917134336248864,
+            "recurring_gain": -0.4383426867249773,
+            "helped": 2,
+            "hurt": 4,
+            "unfamiliar_gain": 0.0
+          },
+          "identity": {
+            "gain": -0.21917134336248864,
+            "recurring_gain": -0.4383426867249773,
+            "helped": 2,
+            "hurt": 4,
+            "unfamiliar_gain": 0.0
+          }
+        },
+        "diver_full": {
+          "hits": 18,
+          "semantic": {
+            "gain": 1.0310168664562809,
+            "recurring_gain": 2.6673468287916804,
+            "helped": 6,
+            "hurt": 2,
+            "unfamiliar_gain": -0.6053130958791186
+          },
+          "identity": {
+            "gain": 1.3336734143958402,
+            "recurring_gain": 2.6673468287916804,
+            "helped": 6,
+            "hurt": 1,
+            "unfamiliar_gain": 0.0
+          }
+        }
+      }
+    }
+  }
+}

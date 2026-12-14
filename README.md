@@ -6,6 +6,8 @@ I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions
 
 ## Run the paper replay
 
+The [historical retriever comparison](results/dense-history-v1/README.md) varies request wording while the [expansion replay](results/diver-skip-v1/README.md) tests whether cached rankings can reduce inference.
+
 The [matching controls](results/prefix-v1/README.md) compare abbreviated requests with the earlier reworded workload.
 
 The [candidate-depth and full-repeat controls](results/history20-v1/README.md) separate feedback quality from the effect of combining two DIVER rankings.

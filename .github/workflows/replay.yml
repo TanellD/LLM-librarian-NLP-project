@@ -29,3 +29,5 @@ jobs:
       - run: python scripts/score_individual.py --check
       - run: python scripts/score_prefix.py --check
       - run: python scripts/score_reworded.py --check
+      - run: python scripts/dense_history.py --check
+      - run: python scripts/diver_skip.py --check
