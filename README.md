@@ -6,6 +6,8 @@ I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions
 
 ## Run the paper replay
 
+The [selective reuse experiment](results/reuse-gate-v1/README.md) tests whether predicting the value of historical rankings beats using them at random at the same frequency.
+
 The [historical retriever comparison](results/dense-history-v1/README.md) varies request wording while the [expansion replay](results/diver-skip-v1/README.md) tests whether cached rankings can reduce inference.
 
 The [matching controls](results/prefix-v1/README.md) compare abbreviated requests with the earlier reworded workload.
