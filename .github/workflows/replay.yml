@@ -24,3 +24,6 @@ jobs:
       - run: python scripts/score_bright12.py --check
       - run: python scripts/score_encounters.py --check
       - run: python scripts/score_flash12.py --check
+      - run: python scripts/score_history20.py --check
+      - run: python scripts/history_controls.py --check
+      - run: python scripts/score_individual.py --check

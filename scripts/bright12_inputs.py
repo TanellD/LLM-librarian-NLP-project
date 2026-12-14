@@ -36,7 +36,7 @@ def download(d):
             raise ValueError(name)
 
 
-def lexical(queries,docs,excluded):
+def lexical(queries,docs,excluded,depth=3):
     def words(s):
         return re.findall(r"\w+",s.lower())
     qs = [list(dict.fromkeys(words(q))) for q in queries]
@@ -56,7 +56,7 @@ def lexical(queries,docs,excluded):
             ids,tf = [np.asarray(x) for x in index[w]]
             score[ids] += np.log((len(docs)+1)/(len(ids)+.5))*tf*2.2/(tf+norm[ids])
         score[block] = -np.inf
-        pools.append(np.argsort(-score,kind="stable")[:3].tolist())
+        pools.append(np.argsort(-score,kind="stable")[:depth].tolist())
     return pools
 
 

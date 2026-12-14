@@ -6,6 +6,8 @@ I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions
 
 ## Run the paper replay
 
+The [candidate-depth and full-repeat controls](results/history20-v1/README.md) separate feedback quality from the effect of combining two DIVER rankings.
+
 From a checkout with Python 3.11, run the following in a virtual environment.
 
 ```sh

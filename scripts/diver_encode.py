@@ -61,35 +61,52 @@ def embed(texts, prefix, model, tok):
 
 
 def main():
-    OUT.mkdir(parents=True,exist_ok=True)
+    import argparse
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--abbreviated",action="store_true")
+    short = cli.parse_args().abbreviated
+    dest = OUT/"abbreviated" if short else OUT
+    dest.mkdir(parents=True,exist_ok=True)
     print("start",torch.__version__,torch.cuda.get_device_name(0),flush=True)
     tok = AutoTokenizer.from_pretrained(MODEL,revision=REV,padding_side="right")
     model = AutoModel.from_pretrained(MODEL,revision=REV,dtype=torch.bfloat16,
                                       attn_implementation="sdpa",device_map="cuda").eval()
     print("loaded",model.config.hidden_size,flush=True)
-    for domain in DOMAINS:
+    domains = DOMAINS + ("earth_science","robotics","stackoverflow","sustainable_living",
+                         "leetcode","pony","aops","theoremqa_questions","theoremqa_theorems") if short else DOMAINS
+    for domain in domains:
         start = time.monotonic()
         docs, dh = table("documents",domain,["id","content"])
         qs, qh = table("examples",domain,["id","query","excluded_ids"])
         print(domain,len(docs),len(qs),flush=True)
         index = {x["id"]:i for i,x in enumerate(docs)}
-        keys, nq = embed([x["query"] for x in qs],QUERY,model,tok)
-        matrix, nd = embed([x["content"] for x in docs],DOC,model,tok)
-        scores = keys @ matrix.T
+        queries = [x["query"] for x in qs]
+        if short:
+            queries = [" ".join(w[:min(24,(len(w)+1)//2)]) for w in map(str.split,queries)]
+        keys, nq = embed(queries,QUERY,model,tok)
+        scores = np.empty((len(keys),len(docs)),dtype=np.float32)
+        nd = 0
+        chunk = 10000 if short else len(docs)
+        for start_doc in range(0,len(docs),chunk):
+            matrix, tokens = embed([x["content"] for x in docs[start_doc:start_doc+chunk]],DOC,model,tok)
+            scores[:,start_doc:start_doc+len(matrix)] = keys @ matrix.T
+            nd += tokens
         for q,v in zip(qs,scores):
             for x in q["excluded_ids"]:
                 if x in index:
                     v[index[x]] = -np.inf
-        ranks = np.argsort(-scores,axis=1,kind="stable")[:,:100].astype("<u2")
-        assert len(docs)<65536
+        assert short or len(docs)<65536
+        ranks = np.argsort(-scores,axis=1,kind="stable")[:,:100].astype("<u4" if short else "<u2")
         vals = np.take_along_axis(scores,ranks,axis=1)
         assert np.isfinite(vals).all()
-        file = OUT/(domain+".npz")
+        file = dest/(domain+".npz")
         np.savez(file,order=ranks,scores=vals,keys=[q["id"] for q in qs])
         meta = dict(model=MODEL,revision=REV,dataset=DATA,gpu=torch.cuda.get_device_name(0),
                     documents=dh,examples=qh,rows=len(docs),queries=len(qs),tokens=nd+nq,
                     seconds=time.monotonic()-start,sha256=hashlib.sha256(file.read_bytes()).hexdigest())
-        (OUT/(domain+".json")).write_text(json.dumps(meta))
+        if short:
+            meta["abbreviated"] = True
+        (dest/(domain+".json")).write_text(json.dumps(meta))
         print("done",domain,meta,flush=True)
         del matrix, scores, docs
     print("COMPLETE",flush=True)

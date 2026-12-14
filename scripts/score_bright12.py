@@ -20,7 +20,7 @@ def auto_select(candidates,logits):
     return candidates[best] if logits[best]>0 else None
 
 
-def replay_task(d,data,extra_policies=None):
+def replay_task(d,data,extra_policies=None,*,history_depth=None):
     rows = data["rows"]
     n = len(rows)
     assert len({r["key"] for r in rows})==n
@@ -37,11 +37,13 @@ def replay_task(d,data,extra_policies=None):
                match_recurring=float(((choices==np.arange(n))&known).sum()/known.sum()))
     for r in rows:
         assert len(set(r["pool"]))==len(r["pool"])==100
-        assert len(r["logits"])==len(set(r["candidates"]))==len(r["candidates"])==3
-        assert np.isfinite(r["logits"]).all()
+        assert len(set(r["candidates"]))==len(r["candidates"])==(history_depth or 3)
+        if history_depth is None:
+            assert len(r["logits"])==3 and np.isfinite(r["logits"]).all()
         assert all(0<=doc<data["documents"] for doc in r["pool"]+r["candidates"])
-    policies = dict(automatic=[auto_select(r["candidates"],r["logits"]) for r in rows],
-                    checks=[next((x for x in r["candidates"] if x in r["gold"]),None) for r in rows])
+    policies = dict(checks=[next((x for x in r["candidates"] if x in r["gold"]),None) for r in rows])
+    if history_depth is None:
+        policies["automatic"] = [auto_select(r["candidates"],r["logits"]) for r in rows]
     for name,selected in (extra_policies or {}).items():
         if name in policies or len(selected)!=n or any(
                 x is not None and x not in r["candidates"] for x,r in zip(selected,rows)):

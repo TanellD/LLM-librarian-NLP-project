@@ -1,0 +1,68 @@
+{
+  "pilot": {
+    "n": 120,
+    "available": 6,
+    "minilm": {
+      "accepted": 56,
+      "listed": 2,
+      "different": 58
+    },
+    "batch": {
+      "accepted": 4,
+      "listed": 0,
+      "different": 0
+    },
+    "individual": {
+      "accepted": 30,
+      "listed": 2,
+      "different": 33
+    }
+  },
+  "disagreement": {
+    "n": 24,
+    "available": 2,
+    "minilm": {
+      "accepted": 20,
+      "listed": 1,
+      "different": 20
+    },
+    "batch": {
+      "accepted": 2,
+      "listed": 0,
+      "different": 0
+    },
+    "individual": {
+      "accepted": 11,
+      "listed": 1,
+      "different": 12
+    },
+    "sol": {
+      "accepted": 3,
+      "listed": 0,
+      "different": 5
+    }
+  },
+  "replay": {
+    "batch": {
+      "score": 32.404834617715785,
+      "vs_batch_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "individual": {
+      "score": 32.36902891588583,
+      "vs_batch_ci": [
+        -0.09784020834645893,
+        0.023071183565650914
+      ]
+    },
+    "cascade": {
+      "score": 32.38798692143117,
+      "vs_batch_ci": [
+        -0.07072561513791377,
+        0.03779788754553813
+      ]
+    }
+  }
+}

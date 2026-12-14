@@ -1,0 +1,12 @@
+{
+  "deepseek-v4.1-flash": {
+    "calls": 120,
+    "prompt": 119063,
+    "completion": 240
+  },
+  "gpt-6.1-sol": {
+    "calls": 24,
+    "prompt": 81827,
+    "completion": 270
+  }
+}
