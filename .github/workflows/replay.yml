@@ -32,3 +32,4 @@ jobs:
       - run: python scripts/dense_history.py --check
       - run: python scripts/diver_skip.py --check
       - run: python scripts/reuse_gate.py --check
+      - run: python scripts/paired12.py --check

@@ -6,6 +6,10 @@ I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions
 
 ## Run the paper replay
 
+The [12-task DIVER comparison](results/diver12-v1/README.md) tests historical DIVER rankings on full repeats, shortened requests and 77 paraphrases. At 50% recurrence, the average change was +0.30 points on full repeats and −0.27 on shortened requests. The full-repeat result trailed exact caching.
+
+![DIVER score changes by BRIGHT task and historical wording](results/figures/paired12.svg)
+
 The [selective reuse experiment](results/reuse-gate-v1/README.md) tests whether predicting the value of historical rankings beats using them at random at the same frequency.
 
 The [historical retriever comparison](results/dense-history-v1/README.md) varies request wording while the [expansion replay](results/diver-skip-v1/README.md) tests whether cached rankings can reduce inference.

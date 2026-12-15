@@ -1,4 +1,4 @@
-"""GPU worker. Read only public BRIGHT text and query exclusions, never relevance labels."""
+"""GPU worker for BRIGHT questions and optional earlier formulations, without labels."""
 import hashlib
 import json
 import os
@@ -60,13 +60,30 @@ def embed(texts, prefix, model, tok):
     return result, sum(map(len,ids))
 
 
+def variants(domain,qs,short,earlier):
+    full = [x["query"] for x in qs]
+    if not short:
+        return {"original":(qs,full)}
+    result = {"abbreviated":(qs,[" ".join(w[:min(24,(len(w)+1)//2)]) for w in map(str.split,full)])}
+    if earlier is not None:
+        result["original"] = (qs,full)
+        selected = [q for q in qs if domain+":"+q["id"] in earlier]
+        if selected:
+            result["reworded"] = (selected,[earlier[domain+":"+q["id"]] for q in selected])
+    return result
+
+
 def main():
     import argparse
     cli = argparse.ArgumentParser()
     cli.add_argument("--abbreviated",action="store_true")
     cli.add_argument("--pilot",action="store_true")
+    cli.add_argument("--paired",type=Path,help="JSON mapping of issue keys to previous formulations")
     args = cli.parse_args()
-    short = args.abbreviated
+    earlier = json.loads(args.paired.read_bytes()) if args.paired else None
+    if earlier is not None:
+        assert len(earlier)==77 and all(isinstance(x,str) and x.strip() for x in earlier.values())
+    short = args.abbreviated or earlier is not None
     dest = OUT/"abbreviated" if short else OUT
     dest.mkdir(parents=True,exist_ok=True)
     print("start",torch.__version__,torch.cuda.get_device_name(0),flush=True)
@@ -84,10 +101,9 @@ def main():
         qs, qh = table("examples",domain,["id","query","excluded_ids"])
         print(domain,len(docs),len(qs),flush=True)
         index = {x["id"]:i for i,x in enumerate(docs)}
-        queries = [x["query"] for x in qs]
-        if short:
-            queries = [" ".join(w[:min(24,(len(w)+1)//2)]) for w in map(str.split,queries)]
-        keys, nq = embed(queries,QUERY,model,tok)
+        arms = variants(domain,qs,short,earlier)
+        blocks = [embed(texts,QUERY,model,tok) for _,texts in arms.values()]
+        keys = np.concatenate([v for v,_ in blocks])
         scores = np.empty((len(keys),len(docs)),dtype=np.float32)
         nd = 0
         chunk = 10000 if short else len(docs)
@@ -109,23 +125,35 @@ def main():
             scores[:,start_doc:start_doc+len(matrix)] = keys @ matrix.T
             nd += tokens
         del cache
-        for q,v in zip(qs,scores):
-            for x in q["excluded_ids"]:
-                if x in index:
-                    v[index[x]] = -np.inf
         assert short or len(docs)<65536
-        ranks = np.argsort(-scores,axis=1,kind="stable")[:,:100].astype("<u4" if short else "<u2")
-        vals = np.take_along_axis(scores,ranks,axis=1)
-        assert np.isfinite(vals).all()
-        file = dest/(domain+".npz")
-        np.savez(file,order=ranks,scores=vals,keys=[q["id"] for q in qs])
-        meta = dict(model=MODEL,revision=REV,dataset=DATA,gpu=torch.cuda.get_device_name(0),
-                    documents=dh,examples=qh,rows=len(docs),queries=len(qs),tokens=nd+nq,
-                    seconds=time.monotonic()-start,sha256=hashlib.sha256(file.read_bytes()).hexdigest())
-        if short:
-            meta["abbreviated"] = True
-        (dest/(domain+".json")).write_text(json.dumps(meta))
-        print("done",domain,meta,flush=True)
+        offset = 0
+        for (arm,(questions,texts)),(_,nq) in zip(arms.items(),blocks):
+            folder = OUT/arm if earlier is not None else dest
+            folder.mkdir(exist_ok=True)
+            section = scores[offset:offset+len(questions)]
+            offset += len(questions)
+            for q,v in zip(questions,section):
+                for x in q["excluded_ids"]:
+                    if x in index:
+                        v[index[x]] = -np.inf
+            ranks = np.stack([np.argsort(-v,kind="stable")[:100].copy() for v in section])
+            ranks = ranks.astype("<u4" if short else "<u2")
+            vals = np.take_along_axis(section,ranks,axis=1)
+            assert np.isfinite(vals).all()
+            file = folder/(domain+".npz")
+            np.savez(file,order=ranks,scores=vals,keys=[q["id"] for q in questions])
+            meta = dict(model=MODEL,revision=REV,dataset=DATA,gpu=torch.cuda.get_device_name(0),
+                        documents=dh,examples=qh,rows=len(docs),queries=len(questions),tokens=nd+nq,
+                        seconds=time.monotonic()-start,sha256=hashlib.sha256(file.read_bytes()).hexdigest())
+            if arm=="abbreviated":
+                meta["abbreviated"] = True
+            if earlier is not None:
+                meta.update(arm=arm,query_sha=hashlib.sha256(json.dumps(texts).encode()).hexdigest(),
+                            query_tokens=nq,document_tokens=nd)
+            (folder/(domain+".json")).write_text(json.dumps(meta))
+            print("done",domain,arm,meta,flush=True)
+            del section,v
+        assert offset==len(keys)
         del matrix, scores, docs
         if domain=="theoremqa_questions":
             shared.unlink()
