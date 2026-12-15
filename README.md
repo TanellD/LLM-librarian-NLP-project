@@ -1,5 +1,7 @@
 # LLM Librarian
 
+The [review-order and bypass controls](results/review-controls-v1/README.md) compare all five-review subsets, test confirmation of the first choice, and measure how often raw rank can justify skipping GroupRank-7B.
+
 The [missing evidence experiment](results/discovery-v1/README.md) checks whether varied historical requests uncover relevant passages outside the current DIVER top 100. Five BM25 searches and one deeper search could each help eight of 239 questions with no listed positive in that ranking.
 
 The [experience study](results/experience-v1/README.md) compares zero through ten offline reviews at six recurrence rates. It includes paired retrieval results, simulated error dependence, reranker bypass and instructions for generating the question-by-method dataset.
