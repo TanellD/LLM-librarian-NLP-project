@@ -1,0 +1,45 @@
+{
+  "leetcode:1": [
+    173478,
+    189312,
+    255639,
+    264282
+  ],
+  "leetcode:2": [
+    409955
+  ],
+  "leetcode:4": [
+    223808
+  ],
+  "leetcode:5": [
+    196092
+  ],
+  "leetcode:6": [
+    160994
+  ],
+  "leetcode:34": [
+    269152
+  ],
+  "leetcode:70": [
+    243568
+  ],
+  "leetcode:106": [
+    28029,
+    78282,
+    246044,
+    264282,
+    278433
+  ],
+  "theoremqa_questions:TheoremQA_jianyu_xu/Ramsey_2.json": [
+    165
+  ],
+  "theoremqa_questions:TheoremQA_jianyu_xu/Stirling_number_second_kind_6.json": [
+    215
+  ],
+  "theoremqa_questions:TheoremQA_jianyu_xu/Stirling_number_first_kind_6.json": [
+    310
+  ],
+  "theoremqa_questions:TheoremQA_maxku/graphtheory6-shortestpath.json": [
+    344
+  ]
+}

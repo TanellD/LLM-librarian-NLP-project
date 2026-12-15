@@ -1,5 +1,7 @@
 # LLM Librarian
 
+The [missing evidence experiment](results/discovery-v1/README.md) checks whether varied historical requests uncover relevant passages outside the current DIVER top 100. Five BM25 searches and one deeper search could each help eight of 239 questions with no listed positive in that ranking.
+
 The [experience study](results/experience-v1/README.md) compares zero through ten offline reviews at six recurrence rates. It includes paired retrieval results, simulated error dependence, reranker bypass and instructions for generating the question-by-method dataset.
 
 The [six-question DIVER-v3 pilot](results/diver-v3-pilot/README.md) ran both expansion rounds, hybrid retrieval and two 32B rerankers. One promotion reduced nDCG@10. The pilot measures feasibility and cannot establish a general effect.

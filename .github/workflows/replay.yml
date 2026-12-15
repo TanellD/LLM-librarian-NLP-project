@@ -56,3 +56,4 @@ jobs:
       - run: python scripts/experience_actual.py --check
       - run: python scripts/experience_order.py --check
       - run: python scripts/experience_answers.py --check
+      - run: python scripts/discovery.py --check
