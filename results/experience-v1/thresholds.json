@@ -1,0 +1,470 @@
+{
+  "0/1": {
+    "gain": -1.56850605,
+    "recurring": -3.11127933,
+    "unfamiliar": -0.02573277,
+    "minimum_recurrence": null
+  },
+  "0/2": {
+    "gain": -0.30659859,
+    "recurring": -0.60879412,
+    "unfamiliar": -0.00440307,
+    "minimum_recurrence": null
+  },
+  "0/3": {
+    "gain": -0.78513899,
+    "recurring": -1.56007338,
+    "unfamiliar": -0.01020459,
+    "minimum_recurrence": null
+  },
+  "0/4": {
+    "gain": -1.01763919,
+    "recurring": -2.02409937,
+    "unfamiliar": -0.01117902,
+    "minimum_recurrence": null
+  },
+  "0/5": {
+    "gain": -1.1625972,
+    "recurring": -2.31093126,
+    "unfamiliar": -0.01426315,
+    "minimum_recurrence": null
+  },
+  "0/10": {
+    "gain": -1.20243925,
+    "recurring": -2.38440649,
+    "unfamiliar": -0.02047201,
+    "minimum_recurrence": null
+  },
+  "10/1": {
+    "gain": -1.07197951,
+    "recurring": -2.12105835,
+    "unfamiliar": -0.02290068,
+    "minimum_recurrence": null
+  },
+  "10/2": {
+    "gain": -0.2253061,
+    "recurring": -0.44655368,
+    "unfamiliar": -0.00405852,
+    "minimum_recurrence": null
+  },
+  "10/3": {
+    "gain": -0.55583321,
+    "recurring": -1.1038257,
+    "unfamiliar": -0.00784072,
+    "minimum_recurrence": null
+  },
+  "10/4": {
+    "gain": -0.68620795,
+    "recurring": -1.36380689,
+    "unfamiliar": -0.00860901,
+    "minimum_recurrence": null
+  },
+  "10/5": {
+    "gain": -0.74614559,
+    "recurring": -1.48121515,
+    "unfamiliar": -0.01107603,
+    "minimum_recurrence": null
+  },
+  "10/10": {
+    "gain": -0.70759631,
+    "recurring": -1.40057214,
+    "unfamiliar": -0.01462049,
+    "minimum_recurrence": null
+  },
+  "20/1": {
+    "gain": -0.56012026,
+    "recurring": -1.10299269,
+    "unfamiliar": -0.01724782,
+    "minimum_recurrence": null
+  },
+  "20/2": {
+    "gain": -0.08305765,
+    "recurring": -0.16347269,
+    "unfamiliar": -0.0026426,
+    "minimum_recurrence": null
+  },
+  "20/3": {
+    "gain": -0.17832415,
+    "recurring": -0.35159158,
+    "unfamiliar": -0.00505672,
+    "minimum_recurrence": null
+  },
+  "20/4": {
+    "gain": -0.18535563,
+    "recurring": -0.36633032,
+    "unfamiliar": -0.00438095,
+    "minimum_recurrence": null
+  },
+  "20/5": {
+    "gain": -0.12688014,
+    "recurring": -0.249813,
+    "unfamiliar": -0.00394728,
+    "minimum_recurrence": null
+  },
+  "20/10": {
+    "gain": -0.07546242,
+    "recurring": -0.14426144,
+    "unfamiliar": -0.00666341,
+    "minimum_recurrence": null
+  },
+  "30/1": {
+    "gain": -0.03650319,
+    "recurring": -0.05945265,
+    "unfamiliar": -0.01355373,
+    "minimum_recurrence": null
+  },
+  "30/2": {
+    "gain": 0.15793058,
+    "recurring": 0.31719604,
+    "unfamiliar": -0.00133489,
+    "minimum_recurrence": 0.00419076
+  },
+  "30/3": {
+    "gain": 0.35394739,
+    "recurring": 0.70958804,
+    "unfamiliar": -0.00169325,
+    "minimum_recurrence": 0.00238056
+  },
+  "30/4": {
+    "gain": 0.458646,
+    "recurring": 0.91779069,
+    "unfamiliar": -0.00049868,
+    "minimum_recurrence": 0.00054305
+  },
+  "30/5": {
+    "gain": 0.62266188,
+    "recurring": 1.2464063,
+    "unfamiliar": -0.00108255,
+    "minimum_recurrence": 0.00086778
+  },
+  "30/10": {
+    "gain": 0.73435569,
+    "recurring": 1.46534034,
+    "unfamiliar": 0.00337104,
+    "minimum_recurrence": 0.0
+  },
+  "33/1": {
+    "gain": 0.1192266,
+    "recurring": 0.24942052,
+    "unfamiliar": -0.01096733,
+    "minimum_recurrence": 0.04211919
+  },
+  "33/2": {
+    "gain": 0.23299067,
+    "recurring": 0.46731623,
+    "unfamiliar": -0.00133489,
+    "minimum_recurrence": 0.00284836
+  },
+  "33/3": {
+    "gain": 0.52338616,
+    "recurring": 1.04746633,
+    "unfamiliar": -0.00069401,
+    "minimum_recurrence": 0.00066212
+  },
+  "33/4": {
+    "gain": 0.63978503,
+    "recurring": 1.2792782,
+    "unfamiliar": 0.00029187,
+    "minimum_recurrence": 0.0
+  },
+  "33/5": {
+    "gain": 0.85013237,
+    "recurring": 1.70004165,
+    "unfamiliar": 0.00022309,
+    "minimum_recurrence": 0.0
+  },
+  "33/10": {
+    "gain": 0.98829527,
+    "recurring": 1.97174088,
+    "unfamiliar": 0.00484965,
+    "minimum_recurrence": 0.0
+  },
+  "40/1": {
+    "gain": 0.48158765,
+    "recurring": 0.97194025,
+    "unfamiliar": -0.00876495,
+    "minimum_recurrence": 0.00893739
+  },
+  "40/2": {
+    "gain": 0.45398684,
+    "recurring": 0.90777142,
+    "unfamiliar": 0.00020226,
+    "minimum_recurrence": 0.0
+  },
+  "40/3": {
+    "gain": 0.92308646,
+    "recurring": 1.84442048,
+    "unfamiliar": 0.00175244,
+    "minimum_recurrence": 0.0
+  },
+  "40/4": {
+    "gain": 1.12535128,
+    "recurring": 2.2467259,
+    "unfamiliar": 0.00397666,
+    "minimum_recurrence": 0.0
+  },
+  "40/5": {
+    "gain": 1.38223447,
+    "recurring": 2.75909912,
+    "unfamiliar": 0.00536982,
+    "minimum_recurrence": 0.0
+  },
+  "40/10": {
+    "gain": 1.58464451,
+    "recurring": 3.16183744,
+    "unfamiliar": 0.00745157,
+    "minimum_recurrence": 0.0
+  },
+  "50/1": {
+    "gain": 1.02655277,
+    "recurring": 2.05803594,
+    "unfamiliar": -0.00493039,
+    "minimum_recurrence": 0.00238995
+  },
+  "50/2": {
+    "gain": 0.83469725,
+    "recurring": 1.66673481,
+    "unfamiliar": 0.0026597,
+    "minimum_recurrence": 0.0
+  },
+  "50/3": {
+    "gain": 1.59544338,
+    "recurring": 3.18538882,
+    "unfamiliar": 0.00549793,
+    "minimum_recurrence": 0.0
+  },
+  "50/4": {
+    "gain": 1.81693019,
+    "recurring": 3.62571197,
+    "unfamiliar": 0.00814841,
+    "minimum_recurrence": 0.0
+  },
+  "50/5": {
+    "gain": 2.08718867,
+    "recurring": 4.16642924,
+    "unfamiliar": 0.00794809,
+    "minimum_recurrence": 0.0
+  },
+  "50/10": {
+    "gain": 2.38779972,
+    "recurring": 4.76377194,
+    "unfamiliar": 0.0118275,
+    "minimum_recurrence": 0.0
+  },
+  "60/1": {
+    "gain": 1.5585633,
+    "recurring": 3.11640387,
+    "unfamiliar": 0.00072273,
+    "minimum_recurrence": 0.0
+  },
+  "60/2": {
+    "gain": 1.25050828,
+    "recurring": 2.49636884,
+    "unfamiliar": 0.00464771,
+    "minimum_recurrence": 0.0
+  },
+  "60/3": {
+    "gain": 2.20686903,
+    "recurring": 4.40588901,
+    "unfamiliar": 0.00784904,
+    "minimum_recurrence": 0.0
+  },
+  "60/4": {
+    "gain": 2.43236566,
+    "recurring": 4.85347868,
+    "unfamiliar": 0.01125264,
+    "minimum_recurrence": 0.0
+  },
+  "60/5": {
+    "gain": 2.67723586,
+    "recurring": 5.34229876,
+    "unfamiliar": 0.01217295,
+    "minimum_recurrence": 0.0
+  },
+  "60/10": {
+    "gain": 2.98188501,
+    "recurring": 5.94984516,
+    "unfamiliar": 0.01392486,
+    "minimum_recurrence": 0.0
+  },
+  "70/1": {
+    "gain": 2.08237889,
+    "recurring": 4.16085781,
+    "unfamiliar": 0.00389998,
+    "minimum_recurrence": 0.0
+  },
+  "70/2": {
+    "gain": 1.7673262,
+    "recurring": 3.52756441,
+    "unfamiliar": 0.00708799,
+    "minimum_recurrence": 0.0
+  },
+  "70/3": {
+    "gain": 2.75657253,
+    "recurring": 5.50226597,
+    "unfamiliar": 0.0108791,
+    "minimum_recurrence": 0.0
+  },
+  "70/4": {
+    "gain": 2.89796968,
+    "recurring": 5.78297387,
+    "unfamiliar": 0.01296549,
+    "minimum_recurrence": 0.0
+  },
+  "70/5": {
+    "gain": 3.14081006,
+    "recurring": 6.26551057,
+    "unfamiliar": 0.01610954,
+    "minimum_recurrence": 0.0
+  },
+  "70/10": {
+    "gain": 3.32379711,
+    "recurring": 6.63159855,
+    "unfamiliar": 0.01599567,
+    "minimum_recurrence": 0.0
+  },
+  "80/1": {
+    "gain": 2.57758208,
+    "recurring": 5.14530118,
+    "unfamiliar": 0.00986297,
+    "minimum_recurrence": 0.0
+  },
+  "80/2": {
+    "gain": 2.30072057,
+    "recurring": 4.59092343,
+    "unfamiliar": 0.01051772,
+    "minimum_recurrence": 0.0
+  },
+  "80/3": {
+    "gain": 3.18333058,
+    "recurring": 6.35042795,
+    "unfamiliar": 0.01623321,
+    "minimum_recurrence": 0.0
+  },
+  "80/4": {
+    "gain": 3.27740089,
+    "recurring": 6.53812978,
+    "unfamiliar": 0.01667199,
+    "minimum_recurrence": 0.0
+  },
+  "80/5": {
+    "gain": 3.41124647,
+    "recurring": 6.80513999,
+    "unfamiliar": 0.01735295,
+    "minimum_recurrence": 0.0
+  },
+  "80/10": {
+    "gain": 3.4963725,
+    "recurring": 6.97613625,
+    "unfamiliar": 0.01660875,
+    "minimum_recurrence": 0.0
+  },
+  "90/1": {
+    "gain": 3.08525338,
+    "recurring": 6.15600481,
+    "unfamiliar": 0.01450195,
+    "minimum_recurrence": 0.0
+  },
+  "90/2": {
+    "gain": 2.91839413,
+    "recurring": 5.8223292,
+    "unfamiliar": 0.01445907,
+    "minimum_recurrence": 0.0
+  },
+  "90/3": {
+    "gain": 3.46961544,
+    "recurring": 6.92201781,
+    "unfamiliar": 0.01721307,
+    "minimum_recurrence": 0.0
+  },
+  "90/4": {
+    "gain": 3.49495014,
+    "recurring": 6.97251639,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "90/5": {
+    "gain": 3.54379532,
+    "recurring": 7.07020677,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "90/10": {
+    "gain": 3.55211412,
+    "recurring": 7.08684999,
+    "unfamiliar": 0.01737826,
+    "minimum_recurrence": 0.0
+  },
+  "95/1": {
+    "gain": 3.32339839,
+    "recurring": 6.63063381,
+    "unfamiliar": 0.01616297,
+    "minimum_recurrence": 0.0
+  },
+  "95/2": {
+    "gain": 3.22233233,
+    "recurring": 6.42934079,
+    "unfamiliar": 0.01532387,
+    "minimum_recurrence": 0.0
+  },
+  "95/3": {
+    "gain": 3.54363042,
+    "recurring": 7.06987696,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "95/4": {
+    "gain": 3.54796162,
+    "recurring": 7.07853935,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "95/5": {
+    "gain": 3.56717015,
+    "recurring": 7.11695642,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "95/10": {
+    "gain": 3.56594897,
+    "recurring": 7.11451968,
+    "unfamiliar": 0.01737826,
+    "minimum_recurrence": 0.0
+  },
+  "100/1": {
+    "gain": 3.57245197,
+    "recurring": 7.12752007,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "100/2": {
+    "gain": 3.57245197,
+    "recurring": 7.12752007,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "100/3": {
+    "gain": 3.57245197,
+    "recurring": 7.12752007,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "100/4": {
+    "gain": 3.57245197,
+    "recurring": 7.12752007,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "100/5": {
+    "gain": 3.57245197,
+    "recurring": 7.12752007,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  },
+  "100/10": {
+    "gain": 3.57245197,
+    "recurring": 7.12752007,
+    "unfamiliar": 0.01738388,
+    "minimum_recurrence": 0.0
+  }
+}

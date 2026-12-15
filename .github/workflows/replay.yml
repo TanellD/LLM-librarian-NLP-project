@@ -50,3 +50,9 @@ jobs:
       - run: python scripts/promotion_value.py --check
       - run: python scripts/pipeline.py --check
       - run: python scripts/score_diver_v3.py --check
+      - run: python scripts/experience.py --check
+      - run: python scripts/experience_threshold.py --check
+      - run: python scripts/experience_bypass.py --check
+      - run: python scripts/experience_actual.py --check
+      - run: python scripts/experience_order.py --check
+      - run: python scripts/experience_answers.py --check
