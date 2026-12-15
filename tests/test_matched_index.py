@@ -4,10 +4,21 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from matched_index import setup, read, DEST, ROOT, DOMAINS, np
-from ten_keys import merged
+from ten_keys import merged, closest_merge
 
 
 class MatchedInputs(unittest.TestCase):
+    def test_closest_merge(self):
+        pool = list(range(10))
+        values = [.95,.85]+[.2]*8
+        history = [list(range(10,20)),[1]+list(range(20,29))]
+        scores = np.array([.6,.8])
+        self.assertEqual(closest_merge(pool,values,history,scores,set()),
+                         merged(pool,values,history,scores,set()))
+        for scores,blocked in ((np.array([.8,.8]),set()),(scores,{21})):
+            with self.assertRaises(AssertionError):
+                closest_merge(pool,values,history,scores,blocked)
+
     def test_equal_evidence(self):
         history = [list(range(12,22)),list(range(22,32))]
         current = list(range(10))

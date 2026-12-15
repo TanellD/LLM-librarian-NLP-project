@@ -13,6 +13,14 @@ def merged(pool,values,history,similarity,blocked):
     return sorted(best,key=lambda doc:(-best[doc][0],-best[doc][1],doc))[:10]
 
 
+def closest_merge(pool,values,history,scores,blocked):
+    """Exact shortcut for a unique maximum with ten distinct eligible documents."""
+    j = np.argmax(scores)
+    assert np.isfinite(scores[j]) and np.count_nonzero(scores==scores[j])==1
+    assert len(set(history[j])-blocked)==10
+    return merged(pool,values,[history[j]],[scores[j]],blocked)
+
+
 def task(d,model,split):
     idx,hist,known,semantic,prefix,_,_ = setup(model,d,split)
     data = read(DEST/f"{model}-{split}-{d}.json")
@@ -33,6 +41,8 @@ def task(d,model,split):
             deltas[name][:,i] = np.where(c>=0,cached[c],0)
         for t,scores in enumerate(active):
             order = merged(data["rankings"][i][:10],data["values"][i][:10],history,scores,blocked)
+            assert order == closest_merge(data["rankings"][i][:10],data["values"][i][:10],
+                                          history,scores,blocked)
             deltas["keys"][t,i] = ndcg(order,r["positive"])-idx.base[0,i]
     return {k:(contributions(v,known,.5),contributions(v,known,1.).mean(),
                contributions(v,known,0.).mean()) for k,v in deltas.items()}

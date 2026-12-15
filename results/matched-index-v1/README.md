@@ -43,7 +43,30 @@ Each stored query key points to the same ten historical DIVER results available 
 
 The ten-link E5 index lost 0.53 points against the E5 margin control on 230 questions [−0.99, −0.12]. Both had the same gain on recurring questions (+18.76), while the index lost 1.01 points on unfamiliar questions. For BGE the change against the margin control was +0.14 [−0.06, +0.34] and against prefix lookup +0.01 [−0.08, +0.10]. These gains over weak retrieval cannot be attributed to the index mechanism alone. The strong historical retriever and synthetic prefix overlap matter. No ranking improvements over DIVER are claimed.
 
+## Reworded histories on the same 77 development questions
+
+The earlier requests were written with access to the originals. I used the raw reworded DIVER-Retriever-4B rankings without expansion or review. Each method had the same ten historical passages per stored request. The 100 histories, 50% recurrence and equal domain weighting stayed fixed.
+
+| nDCG@10 × 100 | E5-small-v2 | BGE-large-en-v1.5 |
+|---|---:|---:|
+| Original retrieval | 7.26 | 17.71 |
+| BM25 history lookup | 14.31 | 22.46 |
+| E5 semantic lookup, margin 0.03 | 19.41 | 24.83 |
+| All historical keys | 19.49 | 23.79 |
+| Merge only the closest historical list | 19.49 | 23.79 |
+| DIVER on current question | 46.61 | 46.61 |
+
+Against the original retrievers, gains were +12.23 [8.60, 15.99] and +6.08 [3.12, 8.97]. Against E5 lookup, differences were +0.08 [−1.66, 1.89] and −1.05 [−3.75, 1.43]. Intervals use 10,000 paired question bootstrap samples within domains, conditional on the histories. The same-encoder control in the JSON uses the stored index cosines, while E5 lookup uses the earlier replay's frozen similarity matrix.
+
+All 77 pairs shared at least one lowercase alphanumeric token (ASCII). The median share of distinct earlier tokens appearing in the original was 36%. Only 11 pairs shared no token of length four or more. The JSON field `no_long_shared_repeat` gives the exploratory mean across those 11 questions on recurring probes only. No claim about zero lexical overlap follows.
+
+### Why a single historical list suffices
+
+The highest historical cosine gives ten distinct eligible passages a common minimum score. Every other historical cosine is lower. Thus only current document scores can displace those ten. Both replay scripts verify a unique maximum and ten eligible passages, then check exact ordered equality for all 76,800 comparisons (2 encoders × 100 histories × (307 shortened + 77 reworded)). This shortcut can fail with tied histories, exclusions, shorter lists or passage-specific weights. It still requires finding the closest history and retrieving current passages. Latency savings were not measured.
+
 ## Reproduction
+
+Run `python scripts/paraphrase_keys.py --check` for [reworded results](paraphrases.json). The replay uses frozen counts of shared tokens, distinct earlier tokens and shared tokens of length at least four, in that order. Running without the flag rebuilds counts using local BRIGHT development questions.
 
 Run `python scripts/ten_keys.py --check` to reproduce [the ten-link comparison](ten.json).
 
