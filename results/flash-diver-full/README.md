@@ -29,6 +29,8 @@ Task-macro scores weight the twelve tasks equally and multiply nDCG@10 by 100. I
 
 ## Verification and cost
 
+An [offline confirmation check](confirmation.json) compared the same Flash choices with the cached MiniLM selections on identical candidates. Discarding explicit disagreements but allowing MiniLM abstentions left 178 listed among 505 accepted and scored 32.67. Requiring exact agreement left 52 listed among 131 accepted (39.7%) and scored 32.56. Compared with Flash alone the two changes were −0.319 [−0.565, −0.087] and −0.425 [−0.729, −0.139]. Neither check saved Flash calls. This exploratory comparison does not evaluate Pro. Replay with `python scripts/flash_confirmation.py --check`.
+
 Run `python scripts/score_flash_full.py --check` to replay [the full results](summary.json) from the [pilot](../flash-diver-pilot/votes.json) and [remaining decisions](votes.json). The scorer independently reconciles changes by current probe and historical source. Run `python scripts/plot_flash_full.py --paper` with Matplotlib to render the figure.
 
 All 1,264 additional responses were verified against the request hashes and model. Two explanations ending with a separate zero were counted as explicit abstentions after inspection. No request was repeated. Usage was 8,531,626 input and 2,606 output tokens for the additional run. At the checked [Router.cheap rates](https://router.cheap/api/pricing), the estimated cost was $2.56–$5.13 for this run and $2.81–$5.61 including the pilot. These tariff estimates are not billing receipts.

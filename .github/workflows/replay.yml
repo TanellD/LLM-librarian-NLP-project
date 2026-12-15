@@ -45,3 +45,4 @@ jobs:
       - run: python scripts/score_flash_diver.py --check
       - run: python scripts/score_flash_full.py --check
       - run: python scripts/flash_rank_gate.py --check
+      - run: python scripts/flash_confirmation.py --check

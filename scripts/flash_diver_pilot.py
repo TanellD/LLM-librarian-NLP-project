@@ -58,6 +58,7 @@ def verify_price(model=MODEL,price_hash=PRICE_HASH):
     entry = next(r for r in prices["data"] if r["model_name"]==model)
     if prices["group_ratio"]["default"]!=1 or digest(json.dumps(entry,sort_keys=True).encode())!=price_hash:
         raise RuntimeError("Pricing changed")
+    return prices
 
 
 def send(job,work=WORK,model=MODEL,input_rate=INPUT,output_rate=OUTPUT):
