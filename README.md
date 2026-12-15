@@ -1,5 +1,7 @@
 # LLM Librarian
 
+The [pipeline comparison](results/pipeline-v1/README.md) follows the 0.06 matching margin through retrieval, a smaller reranking study and an extractive reader. More questions received a relevant passage in the top two. Answer overlap showed no clear improvement.
+
 When a question returns in different words, can a retriever reuse evidence from the first encounter?
 
 I extend [BRIGHT](https://brightbenchmark.github.io/) with **1,384 shortened/full pairs across 12 tasks**, plus a reworded variant for 77 issues. Librarian matches an incoming query to an earlier issue and moves one accepted passage to the front when the match is confident. The experiment varies both how often issues recur and how reliably earlier evidence is selected.
