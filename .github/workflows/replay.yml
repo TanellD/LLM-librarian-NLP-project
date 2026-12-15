@@ -47,3 +47,4 @@ jobs:
       - run: python scripts/flash_rank_gate.py --check
       - run: python scripts/flash_confirmation.py --check
       - run: python scripts/score_pro_pilot.py --check
+      - run: python scripts/promotion_value.py --check

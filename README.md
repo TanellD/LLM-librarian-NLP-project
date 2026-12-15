@@ -8,6 +8,8 @@ At 50% recurrence, [offline DeepSeek V4.1 Flash review](results/flash-diver-full
 
 ## Run the paper replay
 
+The [selective promotion study](results/promotion-v1/README.md) tests when to act on Flash feedback. Raising the match margin to 0.06 improved the two-ranking fusion control from 33.39 to 33.80 on the same twelve tasks in an exploratory replay.
+
 The [paired Pro pilot](results/pro-diver-pilot/README.md) compares Flash and routed DeepSeek V4 Pro on identical historical passages. Neither replacing Flash nor adding a second review established a retrieval gain over Flash alone.
 
 The [DeepSeek V4.1 Flash pilot](results/flash-diver-pilot/README.md) compares offline reviews of the same 2,400 DIVER candidates on 120 historical requests. It reports a direct pilot replay separately from a projection to full histories.
