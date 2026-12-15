@@ -6,6 +6,8 @@ I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions
 
 ## Run the paper replay
 
+The [DeepSeek V4.1 Flash pilot](results/flash-diver-pilot/README.md) compares offline reviews of the same 2,400 DIVER candidates on 120 historical requests. It reports a direct pilot replay separately from a projection to full histories.
+
 The [offline MiniLM review](results/diver-review-v1/README.md) tests the top 20 historical DIVER candidates on 1,384 shortened BRIGHT questions across 12 tasks. It compares observed selections with the [simulated feedback thresholds](results/diver12-v1/precision.md).
 
 The [matched index comparison](results/matched-index-v1/README.md) tests how the same historical sources transfer across 77 development and 230 previously reserved questions, including controls with equal access to historical passages.

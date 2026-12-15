@@ -1,0 +1,845 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "votes": [
+    {
+      "key": "biology:22",
+      "sha": "868627389302cffd198960b12e3274b04e0c9bbf54ccedc9f8aa2c4abea7be7d",
+      "choice": 1,
+      "input": 3646,
+      "output": 2
+    },
+    {
+      "key": "biology:49",
+      "sha": "9e526594c037385000d16f9c65b9ed32390b65b10148576579f00bc4e71a0d43",
+      "choice": 2,
+      "input": 3943,
+      "output": 2
+    },
+    {
+      "key": "biology:11",
+      "sha": "ebe89ba6717ab29c38cb3e36df17521ff0feb2f90ebff1f8e53f43dca5e8844a",
+      "choice": 1,
+      "input": 5503,
+      "output": 2
+    },
+    {
+      "key": "biology:50",
+      "sha": "ed6f0f85cdff1cbaf869e16f0eaf3a588b1d5dc958d51160317f1333d2f84ec1",
+      "choice": 15,
+      "input": 1635,
+      "output": 2
+    },
+    {
+      "key": "biology:86",
+      "sha": "ff29c36aa0ece638684584bed845c580579e291568e1feee67fcc1386a2b9686",
+      "choice": 11,
+      "input": 7827,
+      "output": 2
+    },
+    {
+      "key": "biology:77",
+      "sha": "5f9a273394f6a7f70e4ae52552e53089d21d955b6078b763d1445463d7dbe5c6",
+      "choice": 2,
+      "input": 2388,
+      "output": 2
+    },
+    {
+      "key": "biology:4",
+      "sha": "17f5b23747bcc3f732a665356315515ddfc2780dd2c606e32c64cfdfa797239d",
+      "choice": 2,
+      "input": 8979,
+      "output": 2
+    },
+    {
+      "key": "biology:69",
+      "sha": "fce70220841909e3159ae53fb269af836e5884303b3c28abe4c125f10dc93a37",
+      "choice": 3,
+      "input": 2907,
+      "output": 2
+    },
+    {
+      "key": "biology:30",
+      "sha": "bc0dfc246d0bc767a42813810bca2652cd6f6acc0c894dbd760c673313e028c3",
+      "choice": 1,
+      "input": 4479,
+      "output": 2
+    },
+    {
+      "key": "biology:1",
+      "sha": "d67f20657709d185e397c2ed6e26b4e7e23e0c49225905c6975f6f43c8b2e147",
+      "choice": 2,
+      "input": 2202,
+      "output": 2
+    },
+    {
+      "key": "economics:63",
+      "sha": "d5e5568e0b09ea0b2cf164a9baa456273529dfc416644ec4cb602608e485a755",
+      "choice": 4,
+      "input": 2721,
+      "output": 2
+    },
+    {
+      "key": "economics:102",
+      "sha": "776490e82138bcda47c9f7395186083b405797eb8fecaf8c0c6cec98fd7cb6c2",
+      "choice": 13,
+      "input": 8759,
+      "output": 2
+    },
+    {
+      "key": "economics:15",
+      "sha": "0a36ee02ea2549c0f9d1a20aafdfc40a153b7e3e81dc363d0752384c03f56d69",
+      "choice": 4,
+      "input": 7235,
+      "output": 2
+    },
+    {
+      "key": "economics:100",
+      "sha": "fd36f515e74158e8c2e8b5a459ba158948fa7e68dce51ad9d44039289ad58562",
+      "choice": 2,
+      "input": 4415,
+      "output": 2
+    },
+    {
+      "key": "economics:24",
+      "sha": "0325d3ac04f3878552fcd72eb0c228f304b39df1f6e16ba4e66cfee97aac7edc",
+      "choice": 11,
+      "input": 6691,
+      "output": 2
+    },
+    {
+      "key": "economics:72",
+      "sha": "d85b6ca8125ad790cf2c8bfb3b3a9d8e6122588007e96512b2b95254b075c6f7",
+      "choice": 0,
+      "input": 6894,
+      "output": 2
+    },
+    {
+      "key": "economics:54",
+      "sha": "7921219eb1763ab27c7883c415d8b5ac127cd9621748632f39602d6d59f4e281",
+      "choice": 2,
+      "input": 2538,
+      "output": 2
+    },
+    {
+      "key": "economics:64",
+      "sha": "b8480eab085f4680ed3d6ad8ec69afa5d27ef583c425c05a91638d402b53fe12",
+      "choice": 10,
+      "input": 15055,
+      "output": 2
+    },
+    {
+      "key": "economics:66",
+      "sha": "17c0fef05d763b67a152a142103d2958637313ba79380d37f0d0e48f97e7a72e",
+      "choice": 1,
+      "input": 2164,
+      "output": 2
+    },
+    {
+      "key": "economics:2",
+      "sha": "fe8fa75e21095502810f8afd79f0ba6607369aca2a1be0a6a678e5795f2aec8d",
+      "choice": 2,
+      "input": 3305,
+      "output": 2
+    },
+    {
+      "key": "psychology:14",
+      "sha": "7976635072c406b332449a180135aef2706124da935719b3f706ce941160f55e",
+      "choice": 0,
+      "input": 5948,
+      "output": 2
+    },
+    {
+      "key": "psychology:15",
+      "sha": "d77a88d0228a6c6335b7a99f80166e31c437d59b1b426fea1e996259eb5fcb60",
+      "choice": 18,
+      "input": 6487,
+      "output": 2
+    },
+    {
+      "key": "psychology:74",
+      "sha": "c3dc83922004e95abea0f2afbf0fce7fda0b5d535e9de268f0cadca33dad6608",
+      "choice": 2,
+      "input": 13742,
+      "output": 2
+    },
+    {
+      "key": "psychology:97",
+      "sha": "ae0749ff6a09fe445ce9ce1db7b97a6726b4a4968bf44dba8c89547e7036a252",
+      "choice": 2,
+      "input": 13589,
+      "output": 2
+    },
+    {
+      "key": "psychology:44",
+      "sha": "53efa0dcd2f5929d83a927cdcfcc25a023ebdbef1729f3faf780104716bce003",
+      "choice": 2,
+      "input": 12160,
+      "output": 2
+    },
+    {
+      "key": "psychology:62",
+      "sha": "3967d47b4250013a695b2fe2546261c0faee0e690bbb3d237ba7689e2452e596",
+      "choice": 9,
+      "input": 7368,
+      "output": 2
+    },
+    {
+      "key": "psychology:17",
+      "sha": "3f67770fc481fbaee5986a6c8af507c41c030bc65b3127cb8005603cb758dedc",
+      "choice": 1,
+      "input": 6676,
+      "output": 2
+    },
+    {
+      "key": "psychology:28",
+      "sha": "3613bd0de6cef7d3cd77aeca945a65eaeea72d82f06fa6aef4cf5e0a763175af",
+      "choice": 0,
+      "input": 3662,
+      "output": 2
+    },
+    {
+      "key": "psychology:7",
+      "sha": "dc1de144e3494f11c124c1d63499f0dc89e06cbff58237aeccc1ead59de8dd23",
+      "choice": 3,
+      "input": 11269,
+      "output": 2
+    },
+    {
+      "key": "psychology:59",
+      "sha": "625adf9c6e50210d71713b1ca4705c95daf95a63e33f6fba860bb68c70466adb",
+      "choice": 3,
+      "input": 5270,
+      "output": 2
+    },
+    {
+      "key": "earth_science:32",
+      "sha": "7333ca85c7be25fc1b9389958996c506a218f0d99b05067ebb549608ccc7641c",
+      "choice": 10,
+      "input": 2764,
+      "output": 2
+    },
+    {
+      "key": "earth_science:93",
+      "sha": "97d8fb9f484a5160be1e7f97d8796f827567438d6306a41c550ac6bddeaebaf7",
+      "choice": 12,
+      "input": 10552,
+      "output": 2
+    },
+    {
+      "key": "earth_science:102",
+      "sha": "3fba7ef4f8c26cea7e488a93c46429d118b4cbe6b406db9f9376cfc85d3533a8",
+      "choice": 3,
+      "input": 2593,
+      "output": 2
+    },
+    {
+      "key": "earth_science:50",
+      "sha": "e5528a10fb3a93507f28bd1b696a4b3ec4e8197cb11bcd49308e15913e908598",
+      "choice": 0,
+      "input": 14379,
+      "output": 2
+    },
+    {
+      "key": "earth_science:6",
+      "sha": "2cb4e8e53444f00f7c3b14d5c5a1c5765ab6e68a7076a0a8b12a2dc55bb9c249",
+      "choice": 3,
+      "input": 2605,
+      "output": 2
+    },
+    {
+      "key": "earth_science:28",
+      "sha": "6f402a52c56bd46a2182fd0203aaadc4500147d08b7fc367809c5abd48ce22c2",
+      "choice": 3,
+      "input": 4245,
+      "output": 2
+    },
+    {
+      "key": "earth_science:90",
+      "sha": "01de77fb5995ebcaa0b53ca35d617397496a332359683b5ebaf53156fb104d62",
+      "choice": 1,
+      "input": 11619,
+      "output": 2
+    },
+    {
+      "key": "earth_science:10",
+      "sha": "c00eec9ff7602e42bff64568b55f150ddfdbccae989771ccece80be4d4d049c2",
+      "choice": 1,
+      "input": 10750,
+      "output": 2
+    },
+    {
+      "key": "earth_science:110",
+      "sha": "168efcacf14a249786af6f3b01ad12d4d2b1eada0a48903db27544f023aac7c7",
+      "choice": 0,
+      "input": 5294,
+      "output": 2
+    },
+    {
+      "key": "earth_science:69",
+      "sha": "f9c8f8f5068acab1375d81c1f8f2e20317af5c8cc592f01fe198fdb3691a741c",
+      "choice": 0,
+      "input": 2590,
+      "output": 2
+    },
+    {
+      "key": "robotics:15",
+      "sha": "ad20fdc204cedc05629ac467b030a47f579966a7bf3c2a1d5f0ccbe6d8c2e3c3",
+      "choice": 3,
+      "input": 2206,
+      "output": 2
+    },
+    {
+      "key": "robotics:93",
+      "sha": "f6e08b2f713ac96f81c8437151e208fec757f4e3553608d1195bc7f2f1c4b3b7",
+      "choice": 3,
+      "input": 4385,
+      "output": 2
+    },
+    {
+      "key": "robotics:92",
+      "sha": "028cfdb8575a4689d1501b63868ec3228e4d2f64908fc413f3b3fcc6d0a7d782",
+      "choice": 1,
+      "input": 3021,
+      "output": 2
+    },
+    {
+      "key": "robotics:8",
+      "sha": "e45a54acc61ec9e162530eee3f87133a71ca4e5d989aed28fcabf02208628fd7",
+      "choice": 4,
+      "input": 4461,
+      "output": 2
+    },
+    {
+      "key": "robotics:72",
+      "sha": "64b0aff9a04ce2d4aacc7a04a534e5c298e43895e55a9558f9f50719b52f4707",
+      "choice": 1,
+      "input": 1367,
+      "output": 2
+    },
+    {
+      "key": "robotics:90",
+      "sha": "ac28b9749c1bba4ca02ddebf90604aace0b3f51ee66bd40aa7313d1269b62e82",
+      "choice": 1,
+      "input": 5273,
+      "output": 2
+    },
+    {
+      "key": "robotics:64",
+      "sha": "37c2a1764834571bf1b105a9a5296509edfdb2652ab4728fea1edcfd01a26b1a",
+      "choice": 2,
+      "input": 4956,
+      "output": 2
+    },
+    {
+      "key": "robotics:65",
+      "sha": "eb039f0d8201ead0b8bcbbb088a7bef4654b9a5d300b47707ace82bd6014d395",
+      "choice": 17,
+      "input": 2218,
+      "output": 2
+    },
+    {
+      "key": "robotics:12",
+      "sha": "cef2292cbcc6559c6a9590c0b7b3cf402f972d59ace14d632d637d2796eac5a9",
+      "choice": 8,
+      "input": 5043,
+      "output": 2
+    },
+    {
+      "key": "robotics:58",
+      "sha": "72f30abacdc05425cdb258eec5c6e3746b66eb61f0f0ef0dee4f4c4138e1703b",
+      "choice": 9,
+      "input": 6145,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:61",
+      "sha": "d2a967b1fa16df25792aaf58dff784bcf288bf0151475a0f54081b3a6e55a2e0",
+      "choice": 1,
+      "input": 7391,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:3",
+      "sha": "1742200886458345d4602e4db59d000fb19fe5f94e50a52e03d7876a457b4f5c",
+      "choice": 11,
+      "input": 25560,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:98",
+      "sha": "344030cbcb6ea2f8f7633ded78176e44a5d31ca07ecfd1c51ea300b6d4fddafc",
+      "choice": 14,
+      "input": 16025,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:70",
+      "sha": "d721faff19f62c1490935542f1ba5e62a5d4e780aa36ed71c4f8d329333def5b",
+      "choice": 7,
+      "input": 14901,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:96",
+      "sha": "cad9ef599ea054b7fadc010566006667836f630567de454e891c8e00d18f4758",
+      "choice": 11,
+      "input": 10646,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:109",
+      "sha": "105c9a1c851c9260bed835019dc5b96ee5ddec1a7f27639fe1131fcd1fd5d943",
+      "choice": 2,
+      "input": 7817,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:75",
+      "sha": "4cdb125d540b98491fb4040db61ee96dbe17187065e9ce4fa04e3420967f6f2f",
+      "choice": 11,
+      "input": 13627,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:105",
+      "sha": "a7fa4b5459f5e46bd67e83ab514bb3e25f0eae62e79d4da01b5d683ff4a1fcf9",
+      "choice": 2,
+      "input": 6075,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:102",
+      "sha": "5e8f1b82c5f10040a821af55f0b83fb4a4bd17fe685bf279d88f0f7e35cca755",
+      "choice": 2,
+      "input": 6107,
+      "output": 2
+    },
+    {
+      "key": "stackoverflow:104",
+      "sha": "8ef1954f665ac164a00781395a0eec1422dd8091acfaa6e1451144956fda18f8",
+      "choice": 0,
+      "input": 7779,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:84",
+      "sha": "8d214f1e11adb303027d0867a22154c9c9ab984b43a6a10fb781b0e4c3cbf1c5",
+      "choice": 1,
+      "input": 6582,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:83",
+      "sha": "fa93787c46bb9f6c6cb709189ac3dc9305102c44507a8e9b52aa87e857ff6d5f",
+      "choice": 0,
+      "input": 3335,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:82",
+      "sha": "5ff5e0203eab7d8fb38b01085a9e793441c50f37531a6a65a8c1328635bb5b39",
+      "choice": 2,
+      "input": 4212,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:74",
+      "sha": "a2378d93f7495a66eb0506b60f44293420f23cb58f88c7ad71c46bfd07ba77d8",
+      "choice": 8,
+      "input": 5695,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:19",
+      "sha": "748bcad91264e55a5aa90ac90f5006ba306b7ace42c8ad6d7c27fab036fbcd43",
+      "choice": 19,
+      "input": 6169,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:20",
+      "sha": "7f0e1c595b8630572d31534145e973265eb244f7f1f2723c8e9f9a5da3a3adcc",
+      "choice": 3,
+      "input": 1484,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:85",
+      "sha": "bff30f3a6e4270864669e4b583be77d8123bf4f92d2c54045f42701f7a5cbeec",
+      "choice": 1,
+      "input": 3964,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:67",
+      "sha": "704f6121e8525b0b6ec79fc822d9e27f9f0591163081167c8a440f0ac1b8c1f8",
+      "choice": 0,
+      "input": 37225,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:71",
+      "sha": "9ce3d9998718d00484cf5f2132d96e62565bfeff828d10b455713b6412511cb1",
+      "choice": 1,
+      "input": 2215,
+      "output": 2
+    },
+    {
+      "key": "sustainable_living:97",
+      "sha": "13f2aeafc4aad7acef9385ec5efe192f94c98c7c8ccc5039bf80457c44b3b9cc",
+      "choice": 6,
+      "input": 1265,
+      "output": 2
+    },
+    {
+      "key": "leetcode:8",
+      "sha": "ddea1099234ede2274254f38ea4394dd45617c7b7dc0898a15b69b4adbb88539",
+      "choice": 1,
+      "input": 7474,
+      "output": 2
+    },
+    {
+      "key": "leetcode:77",
+      "sha": "c0d45e6ed3222e5ec2bcc33d95849e9fbb5023f81b0a452876985d0558c9a6ba",
+      "choice": 1,
+      "input": 12408,
+      "output": 2
+    },
+    {
+      "key": "leetcode:3",
+      "sha": "439c3e6330f13c2035d27875fe30a813e29c999858427bf05690f4fbff988e62",
+      "choice": 1,
+      "input": 8803,
+      "output": 2
+    },
+    {
+      "key": "leetcode:75",
+      "sha": "d0c0b7a8000132d9b92147089df153daee0c3413160f135bc00698ee9d855737",
+      "choice": 0,
+      "input": 4890,
+      "output": 2
+    },
+    {
+      "key": "leetcode:42",
+      "sha": "b0c0aa6c8ef7fd9465f2de91e532c2fc8e38cfdb015da2957227c66fb682e55c",
+      "choice": 3,
+      "input": 10615,
+      "output": 2
+    },
+    {
+      "key": "leetcode:26",
+      "sha": "4ccbdaa3a2cd02ac1a820f4cec73af0f71346f6f8bc1815c698dd442c9c291ce",
+      "choice": 2,
+      "input": 4139,
+      "output": 2
+    },
+    {
+      "key": "leetcode:107",
+      "sha": "dfb5156de63d698fe5548d1ce590496aad40e96c08bb09e8f39d9f5bc28223a8",
+      "choice": 10,
+      "input": 6659,
+      "output": 2
+    },
+    {
+      "key": "leetcode:82",
+      "sha": "6cca7ab97d18624a46912b69bab76a246af73d7b386e3b413c3aaf253150ba70",
+      "choice": 0,
+      "input": 7513,
+      "output": 2
+    },
+    {
+      "key": "leetcode:17",
+      "sha": "931acf3fb2c4c37e0852218b09cdfc255301650b56c1fe9233a295f064091154",
+      "choice": 0,
+      "input": 5857,
+      "output": 2
+    },
+    {
+      "key": "leetcode:66",
+      "sha": "60e2993edd798357d6110cf4b0375ab8a1d5b0da49f8897a75a7964b22c869ac",
+      "choice": 1,
+      "input": 8472,
+      "output": 2
+    },
+    {
+      "key": "pony:76",
+      "sha": "ed18d6669544863b8735595a14840d08770edebeed1830e50e70e7c71396820f",
+      "choice": 0,
+      "input": 3718,
+      "output": 2
+    },
+    {
+      "key": "pony:108",
+      "sha": "34bee9373006840834043dd2ede491aef5c5c106899d8e3664572b419d610fa0",
+      "choice": 0,
+      "input": 1502,
+      "output": 2
+    },
+    {
+      "key": "pony:25",
+      "sha": "f1f09c802de2c9060d9a0cf7701ad2ad4cc061272454be83eceef5f62c53a0f7",
+      "choice": 0,
+      "input": 2331,
+      "output": 2
+    },
+    {
+      "key": "pony:18",
+      "sha": "a7af0eb248277560e1a5f3ddce5b7e1ba351d27e14f435c1e7aa7ac08d3587c1",
+      "choice": 10,
+      "input": 2410,
+      "output": 2
+    },
+    {
+      "key": "pony:17",
+      "sha": "35a23263b460435511cfbbc2b353f24caa882289ecd609ff6b128f59f17e0f5e",
+      "choice": 0,
+      "input": 3881,
+      "output": 2
+    },
+    {
+      "key": "pony:74",
+      "sha": "61435823e8460a3d0eca1e6bad719d622e5049eddcbd9e67887202134b55f4ef",
+      "choice": 0,
+      "input": 3310,
+      "output": 2
+    },
+    {
+      "key": "pony:1",
+      "sha": "5b933393066c4716f39966fe6c21715adb979ae9af740735f88931d614ef03a6",
+      "choice": 0,
+      "input": 3630,
+      "output": 2
+    },
+    {
+      "key": "pony:2",
+      "sha": "f2917a83d460f73bea0447539bfd7555e5e5fab9edbc933b415c991c5e1e0832",
+      "choice": 2,
+      "input": 3665,
+      "output": 2
+    },
+    {
+      "key": "pony:14",
+      "sha": "ebdac07c9e72e70b40ddadfaad733515575bf00e952591af743f137868777c48",
+      "choice": 0,
+      "input": 3676,
+      "output": 2
+    },
+    {
+      "key": "pony:63",
+      "sha": "ed92d91a0751f51ec914f72573d010fa7b60db2aacba2b7c00931b070b3b43dd",
+      "choice": 2,
+      "input": 3582,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_2023_AIME_II_Problems/Problem_9",
+      "sha": "15b5b11f24a0ba1b94f789da1116d92f6f08274cc1177ffeb66003f7565ca663",
+      "choice": 1,
+      "input": 11524,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_2007_AIME_I_Problems/Problem_10",
+      "sha": "aa0ea5454183d5ebc0a0fc4df57917d35b81ddb9e292ccc3a12548062d81a557",
+      "choice": 0,
+      "input": 9387,
+      "output": 2
+    },
+    {
+      "key": "aops:math_train_geometry_317",
+      "sha": "0079b9786a6602282e26e5d6f2de26d723aecba5a64e66197a0d1de40b69860f",
+      "choice": 0,
+      "input": 9405,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_2002_AIME_I_Problems/Problem_6",
+      "sha": "d9e8aec5a0facea2e94b23684bec09d0d32936d3049eb0a8d75377c9b0ec9644",
+      "choice": 0,
+      "input": 12891,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_1971_AHSME_Problems/Problem_26",
+      "sha": "9aaa795cd6f8e5cec1c7b903b9bef36ef741319f110b4b13e01fda046fda5c30",
+      "choice": 0,
+      "input": 7227,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_1981_IMO_Problems/Problem_3",
+      "sha": "e823df0af67f933cbfa21fbb097a6ebc216f577cd8ff119a0f44e67770d487a3",
+      "choice": 0,
+      "input": 6502,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_2020_AMC_10A_Problems/Problem_24",
+      "sha": "373a2e3beedea43dd091c1a8c805af1f94554ba40aa051685e6c693eca138c54",
+      "choice": 0,
+      "input": 5055,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_2017_AMC_10B_Problems/Problem_14",
+      "sha": "ff4e1de554165e075e2c45673b7ba16111a518eb50943b2abe51ed4e465cff63",
+      "choice": 0,
+      "input": 6450,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_2011_AMC_8_Problems/Problem_6",
+      "sha": "b3bcd581749182ba9894d2649a3fe44d751faed9c2ecda50be349d6b278fd7b8",
+      "choice": 9,
+      "input": 4032,
+      "output": 2
+    },
+    {
+      "key": "aops:aops_2008_AMC_12B_Problems/Problem_16",
+      "sha": "d38886e79a3412a22d25c91b57004e4c98d9f9b538ecb37cf65112f12c3afccf",
+      "choice": 0,
+      "input": 3014,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_tonyxia/particle6.json",
+      "sha": "12f35b0332e2d06b1c233563c24e0d6ffda70b32e25717748c8511d556d40b94",
+      "choice": 0,
+      "input": 5686,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_wenhuchen/p_value2.json",
+      "sha": "ac53aa970dd9156028963860e813b0fe32cc12ead84aa2081d74a36608ed72c1",
+      "choice": 3,
+      "input": 3404,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_mingyin/Fundamental-Theorem-of-Calculus3.json",
+      "sha": "80f45a74c0b2a8c1e84c53c05498937bfbc3b9ea7f8f247081789a4918d935a6",
+      "choice": 0,
+      "input": 8879,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_wenhuchen/gauss_lemma2.json",
+      "sha": "233a8e26608f377d92ac68f238a03222221649974caf554540601c928cfc207e",
+      "choice": 0,
+      "input": 5654,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_elainewan/math_calculus_2_11.json",
+      "sha": "3f6c45f1fab3907c35891ba292769031d83f9780a7a71b2e72abddfecf17c7dd",
+      "choice": 0,
+      "input": 5866,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_panlu/similarity3.json",
+      "sha": "5f533ada8a622f0251c97d8b30947f3e2a93810bb73cff68ec59369bf182a451",
+      "choice": 0,
+      "input": 3796,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_mingyin/convexity1.json",
+      "sha": "5f0934c79310c6ea4b127747305be419f2985a5d521ec5f23e69b37f8344a346",
+      "choice": 0,
+      "input": 5177,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_xueguangma/dividend_discount_model_4.json",
+      "sha": "92cca171227ec20a0e397fa26000c79860d2ee20fec3fe43afc2f7905d5fa502",
+      "choice": 2,
+      "input": 3863,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_xueguangma/binomial_model_2.json",
+      "sha": "d6baa51c351ad9cd2611fd109e4d473d64854e357cb0d83dfd6bf9757d47a393",
+      "choice": 0,
+      "input": 3355,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_wenhuchen/Poisson_process3.json",
+      "sha": "dc67ae41874bc538186b18f136c168b346a4652291660fe36b2bb0fa6d8c1cc0",
+      "choice": 0,
+      "input": 2707,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_maxku/signalprocessing11-nyquist.json",
+      "sha": "c24b21773699f2f045897416dc3a9b8766c594966a180092dc0abe86587903ec",
+      "choice": 1,
+      "input": 14016,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_panlu/rigid-body3.json",
+      "sha": "3cb1508b006b7286d9f8cb5301d61605ea813e2cee2171adc3934c1a9b09db82",
+      "choice": 0,
+      "input": 9048,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_jianyu_xu/pigeonhole_3.json",
+      "sha": "6fe65715e8cd38637014b7a180f5bc5fde5889105ba0cc49e830dd3ffd29e104",
+      "choice": 5,
+      "input": 7796,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_jianyu_xu/Multinomial_4.json",
+      "sha": "0b98748510ef8961df371e32cade44942c2c7f7e728119e00c0577ca2613bc57",
+      "choice": 0,
+      "input": 11004,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_wenhuchen/Liouville\u2019s_theorem2.json",
+      "sha": "585a4a891654a2598bea30206fbb7b11caab56d256cec5d78d9befcb2894939d",
+      "choice": 0,
+      "input": 9191,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_maxku/ipnetwork13-hammingdist.json",
+      "sha": "c63b3d9c1f7079b37b7ed6051a0653d33df7a3a99dd23a9c2ea12ae98e07a523",
+      "choice": 1,
+      "input": 9251,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_jianyu_xu/Multinomial_1.json",
+      "sha": "31a560d455214c274eeb9dffd71e8ac393315cf34d35b37757a0136140b79733",
+      "choice": 0,
+      "input": 8981,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_tonyxia/maxplanar3.json",
+      "sha": "a6b881ff9470ac69f7a9c89e26253066fc81b3d4ba0c6438c9c8af3ec97a9aa7",
+      "choice": 0,
+      "input": 6443,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_jianyu_xu/pigeonhole_4.json",
+      "sha": "564c217d40430d7d5674bb2235a377b565a8e1d30aa998575d7cd295dc5403ff",
+      "choice": 19,
+      "input": 9566,
+      "output": 2
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_mingyin/series2.json",
+      "sha": "5540e974235cde252429021a5770007a1fc8e91fb98ad6ef2e21dd6ddd7bbca0",
+      "choice": 0,
+      "input": 12036,
+      "output": 2
+    }
+  ]
+}
