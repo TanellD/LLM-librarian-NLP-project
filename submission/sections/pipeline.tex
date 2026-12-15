@@ -1,0 +1,6 @@
+\subsection{Does better retrieval improve the answer?}
+At 50\% recurrence, the 0.06 margin improved retrieval on the seven tasks with reference answers (749 questions). With reasoning-query DIVER-Retriever-4B, nDCG@10 rose from 36.65 to 37.70. The fraction of questions with a listed positive among the first two passages rose from 42.59\% to 44.65\% (paired gain 2.06 percentage points, 95\% interval 1.16 to 2.99).
+
+An exploratory extractive reader selected the sentence with the highest term-frequency cosine similarity to the question across the first two passages. Each candidate was truncated to 64 words. Mean token F1 against the reference changed from 7.731 to 7.729 on a 0--100 scale (paired difference $-0.002$, 95\% interval $[-0.113,0.108]$). With two rankings fused, the gain was $+0.014$ ($[-0.084,0.112]$). A passage can contain useful evidence even when its most lexically similar sentence does not match the reference. This control measures lexical overlap. A planned generative evaluation remains incomplete.
+
+In a separate replay on the 77 development questions, promotion after DIVER-GroupRank-7B reranking raised nDCG@10 from 46.70 to 47.79 ($+1.09$, 95\% interval $[-0.42,2.76]$). The interval includes zero. This smaller reranker and development subset cannot establish a gain over the full leaderboard pipeline.

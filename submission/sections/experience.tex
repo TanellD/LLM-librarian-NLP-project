@@ -1,0 +1,15 @@
+\subsection{Accumulating judgments on a fixed candidate list}
+A second experiment held the earlier top 20 passages fixed. For each source I simulated up to ten assessments and evaluated prefixes of length 1, 2, 3, 4, 5 and 10. Each assessment can choose one passage or abstain. Librarian promotes a document after at least two votes and a strict majority of non-abstentions. A missing document can enter the top 100 at rank one, displacing the last document. Current question exclusions still apply.
+
+Let $h$ be the fraction of earlier lists in a task containing a listed positive, $p$ the target precision and $c$ a coverage multiplier. A list with a positive returns its first positive with probability $cp$. Every list returns a uniformly sampled document from its first three unlisted passages with total probability $ch(1-p)$. Remaining probability goes to abstention. Expected acceptance is $ch$ and the fraction of positives among accepted decisions in expectation is $p$. This optimistic construction concentrates correct responses on one document. In the correlated condition, each later assessment copies the first with probability 0.75. All policies share the same histories and 20 simulation seeds.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/experience.pdf}
+\caption{Simulated evidence accumulation at 50\% recurrence. The left panel shows change relative to reasoning-query DIVER-Retriever-4B. The right panel shows the fraction of requests that would bypass DIVER-GroupRank-7B on the smaller development sample.}
+\label{fig:experience}
+\end{figure}
+
+At 80\% target precision and $c=1$, five independent reviews improved nDCG@10 by 3.41 points. Ten improved it by 3.50. Copying earlier decisions reduced the five-review gain to 2.64. With $c=0.5$, increasing the number of reviews from five to ten raised the gain from 2.34 to 3.28. The benefit of another review therefore depends on both coverage and error dependence.
+
+With one actual DeepSeek V4.1 Flash selection, admitting missing passages increased Recall@100 from 63.68 to 63.76. In-pool promotion scored 33.14 nDCG@10 and unrestricted injection scored 33.11. On the 77 development questions, bypassing GroupRank-7B when a match supplied a usable selection avoided 39.66\% of reranker calls in replay. The change was $+0.76$ points (95\% interval $[-1.71,3.18]$). The interval permits material degradation. These estimates concern call counts and exclude offline review costs.

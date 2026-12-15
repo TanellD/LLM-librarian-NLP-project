@@ -1,0 +1,23 @@
+\subsection{How much does the index add beyond a cache?}
+The other 230 questions lack the rewordings and panel judgments used above.
+I therefore reran both sets with a common historical request consisting of the first half of the words (rounded up, at most 24). The later request was the full original. I used 100 histories at 50\% recurrence and averaged the three domain scores equally. Both sets had already been examined, so this analysis is exploratory.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\hline
+Method on 230 questions & E5-small-v2 & BGE-large-en-v1.5\\
+\hline
+Original index & 6.17 & 15.02\\
+Update first DIVER result & 8.69 & 16.71\\
+Index all ten DIVER results & 15.05 & 19.99\\
+E5 semantic cache & 15.57 & 19.85\\
+Prefix cache & 15.55 & 19.98\\
+DIVER on the full question & 39.56 & 39.56\\
+\hline
+\end{tabular}
+\end{center}
+
+Using the first historical DIVER-Retriever-4B result without review raised nDCG@10 on the 0--100 scale by 2.52 points for E5 (95\% paired bootstrap interval 1.23 to 3.91) and 1.69 for BGE (0.63 to 2.88). Weighting by agreement with other retrievers yielded 8.64 and 16.66, respectively.
+
+For equal access to evidence, I attached the historical query vector to each of the ten highest-ranked passages and scored each passage by its best cosine similarity across document and query vectors. Both caches could return the same ten passages on a match and otherwise used the original index. The prefix cache knew the shortening rule. BGE gained only 0.01 points over prefix lookup ($-0.08$ to $0.10$). E5 lost 0.53 points against the semantic cache ($-0.99$ to $-0.12$), with the loss concentrated on unfamiliar questions. The experiment supports reusing historical DIVER rankings, while the benefit of changing the index remains uncertain.

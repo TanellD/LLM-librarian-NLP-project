@@ -1,0 +1,22 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llr}
+\hline
+History & Policy & nDCG@10\\ \hline
+None & Reasoning-3B & 53.08\\
+Resolved & Exact match & 53.08\\
+ & BM25 & 57.06\\
+ & TF--IDF & 58.49\\
+ & E5-small-v2, cosine threshold & 61.32\\
+ & Librarian, fixed gap & 62.13\\
+ & Librarian, top 100 only & 60.06\\
+ & E5-small-v2, calibrated gap & 62.33\\ \hline
+Up to three & Original wording, simulated review & 53.64\\
+ & Generated text, simulated review & 55.65\\
+ & Generated text, AI majority & 52.13\\
+Unchecked & Generated text, first result & 52.60\\ \hline
+\end{tabular}
+\caption{Later retrieval at 50\% recurrence. Resolved histories permit insertion unless marked top 100 only. All other conditions preserve the candidate set.}
+\label{tab:main}
+\end{table}

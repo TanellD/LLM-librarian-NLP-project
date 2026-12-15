@@ -1,0 +1,14 @@
+\subsection{Predicting the benefit of promotion}
+A relevant passage already ranked second can gain little from promotion, and a move can displace another relevant result. I therefore trained ridge regression to predict the change in nDCG@10 from moving an eligible Flash choice to first place. Features included the best E5 cosine and its lead over the runner-up, the selected passage's ranks in the current and historical lists, and overlap of the historical top twenty with the current top ten and top hundred. I standardized features on training tasks, gave each of 100 observations per question weight 0.01, and used an unpenalized intercept and squared coefficient penalty of ten. I excluded the evaluated task from training and held both TheoremQA tasks out together. The predictor never saw issue identity, recurrence status or evaluation labels.
+
+The primary rule kept a move only for a positive predicted gain. On the 1,384 questions it scored 33.07 versus 32.99 for unconditional promotion after a match (paired change $+0.085$, interval $-0.073$ to $0.232$). The effect on unfamiliar requests was zero in this replay. The gain over the original promotion rule remains uncertain.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/promotion.pdf}
+\caption{Selective promotion on the same Flash decisions at 50\% recurrence. Each point compares with the corresponding current ranking without memory. Bars are pointwise paired 95\% intervals conditional on fitted predictions.}
+\end{figure}
+
+A secondary rule required a lead of 0.06 instead of 0.03 between the two highest E5 similarities. It raised the reasoning-query score to 33.14, a gain of 0.57 over 32.58 without memory (interval 0.27 to 0.87). Among unfamiliar questions the fraction of changed rankings fell from 1.24\% to 0.13\% and the mean loss shrank from 0.083 to 0.013 points. With two current rankings fused, the same rule improved 33.39 to 33.80 (gain 0.41, interval 0.15 to 0.69). Removing the 120 pilot issues and rebuilding histories gave 33.13 versus 33.57 (gain 0.44, interval 0.16 to 0.75).
+
+A second regression predicted gains for moving to position two. Choosing the best predicted move or abstaining yielded 33.84 with fusion. Its advantage over the 0.06 rule was 0.036 points (interval $-0.068$ to $0.142$). The simpler rule requires no training labels or new inference. Its fusion gain remained positive under Bonferroni adjustment for seven policies within this comparison, but resampling whole tasks gave an interval of $-0.10$ to $1.03$. These exploratory analyses reuse previously inspected tasks.

@@ -1,5 +1,11 @@
-# Local Overleaf sources; keep outside version control.
-/submission/
+# Publish the paper and its inputs, excluding local builds and templates.
+/submission/*
+!/submission/main.tex
+!/submission/main.pdf
+!/submission/lit.bib
+!/submission/sections/
+!/submission/tables/
+!/submission/figures/
 
 # Local secrets and Python environments
 .env

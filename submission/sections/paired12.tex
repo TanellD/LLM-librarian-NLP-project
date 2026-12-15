@@ -1,0 +1,32 @@
+\subsection{Independent historical DIVER retrieval across all twelve tasks}
+\label{sec:paired12}
+I encoded the BRIGHT corpora with AQ-MedAI's Diver-Retriever-4B-1020 \cite{diver}. For each question I ran original and shortened queries against the same document vectors. I also encoded the 77 earlier development formulations. I kept the published reasoning-query probe rankings \cite{diverpools}, E5-small-v2 matching and weighted rank fusion fixed. The primary comparison specified before scoring these new rankings used shortened histories. Other comparisons were exploratory. Prior experiments had already used the questions.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\hline
+History & Baseline & Librarian & Change [95\% interval] \\
+\hline
+Short, 12 tasks & 32.58 & 32.31 & $-0.27$ [$-0.52,-0.02$] \\
+Full, 12 tasks & 32.58 & 32.88 & $+0.30$ [$0.07,0.53$] \\
+Short, other 9 & 29.66 & 29.28 & $-0.38$ [$-0.65,-0.11$] \\
+Full, other 9 & 29.66 & 29.71 & $+0.06$ [$-0.21,0.32$] \\
+Reworded, 77 & 43.84 & 44.46 & $+0.63$ [$-0.34,1.50$] \\
+\hline
+\end{tabular}
+\end{center}
+
+The historical top twenty contained a listed positive for 922 full questions and 654 shortened ones. On recurring traffic alone the baseline scored 32.53. Full history yielded 33.31 and shortened history 32.09. At 50\% recurrence, full history exceeded shortened history by 0.57 points in the paired comparison ($[0.31,0.83]$). The three initial tasks contributed most of the positive full-repeat result. Re-encoding them in smaller document batches yielded 42.36 versus 42.37 in the earlier run.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/paired12.pdf}
+\caption{Change after historical DIVER fusion at 50\% recurrence. The dashed line separates the three initial tasks from the remaining nine. Horizontal intervals on the mean indicate paired 95\% question bootstrap intervals.}
+\label{fig:paired12}
+\end{figure}
+
+On full repeats, literal matching reached 32.97. E5 matching lost 0.093 points against this control ($[-0.135,-0.054]$). Combining the current original and reasoning-query rankings on every request reached 33.39 without a history. These comparisons show that the positive full-repeat result does not establish an advantage for semantic memory.
+
+\paragraph{Reworded requests after reranking.}
+In a separate exploratory replay, I fused the reworded DIVER history with the frozen Diver-GroupRank-7B rankings from Section~\ref{sec:diver}. The score increased from 46.70 to 47.99 on 77 development questions. The lower endpoint of the unadjusted paired interval was close to zero ($+1.293$, $[0.002,2.669]$ with 10,000 draws and $[0.041,2.644]$ with 200,000 draws). Fusing the reranker output with its own initial retrieval order instead reached 50.56 without historical information. These results concern a smaller reranker on three tasks and do not measure DIVER-v3 on the BRIGHT leaderboard.

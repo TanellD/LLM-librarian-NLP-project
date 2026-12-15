@@ -1,0 +1,14 @@
+\subsection{Does a more diverse memory help?}
+I next alternated distinct candidates from two historical searches until six passages were available. On development I combined the generated explanation and abbreviated request, each retrieved by the hybrid method. On title histories I combined E5-small-v2 and BM25. At depth six, the number of histories containing a listed positive stayed at 36 of 77 on development and rose from 34 to 36 of 230 on titles relative to the first search alone.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/sequence.pdf}
+\caption{MiniLM selects among six historical candidates inside the later top 100. Paired 95\% intervals compare each policy with its own ranking without memory. The historical search differs between the two workloads.}
+\label{fig:sequence}
+\end{figure}
+
+With the same full-question MiniLM decision rule, E5 rose from 6.17 to 6.93 on title histories (Figure~\ref{fig:sequence}). Replacing historical alternatives with the same number of current alternatives on the same requests yielded a paired advantage for memory of $+0.75$ points ($[0.16,1.51]$). The additional gain over storing three E5 results was only $+0.10$ ($[-0.07,0.41]$). DIVER lost 0.67 points on these histories ($[-1.24,-0.04]$). Six questions improved and 31 deteriorated. This divergence limits the case for a general improvement from diversification.
+
+\paragraph{Competitive verification and selective intervention.}
+On the 77 development questions I used the frozen GroupRank-7B scores to compare historical candidates with the DIVER encoder's leader. A higher sum across both shuffles was required to displace the leader. This replay used scores from groups of ten, so it cannot estimate the performance or cost of isolated pairwise inference. The gain was $+1.00$ ($[-0.58,2.98]$), with a paired advantage of $+0.73$ ($[-0.81,2.65]$) over comparing the same number of current alternatives. Requiring a nonpositive MiniLM logit for the leader reduced the share of requests eligible for comparison from 36.00\% to 26.73\% and the gain to $+0.52$. The difference from randomly retaining the same expected share of promotions per domain was $-0.07$ ($[-1.06,0.70]$). These exploratory comparisons provide no clear evidence that the uncertainty rule identifies better interventions.

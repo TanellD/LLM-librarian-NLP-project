@@ -1,0 +1,33 @@
+\subsection{Testing the top-ten rule on 230 additional questions}
+I fixed the rule on the 77 development questions and ran DIVER-GroupRank-7B on the remaining 77 biology, 77 economics and 76 psychology questions. These questions had appeared in earlier retrieval analyses. Their GroupRank results were unavailable when the rule was selected. Each question used the top 100 from original-query DIVER-Retriever-4B-1020. Two seeded shuffles divided those passages into groups of ten. Of 4,600 group responses, four failed parsing and contributed zero scores on that pass.
+
+At 50\% recurrence, a match with cosine margin at least 0.06 triggered bypass if the earlier DeepSeek V4.1 Flash selection already ranked in the first ten. Bypass returned the original ranking with that passage first. Otherwise GroupRank ran as usual. I required at least 20\% fewer reranking calls and a lower paired 95\% confidence bound above $-1$ nDCG@10 point. The rule avoided 35.22\% of calls and 34.72\% of recorded prompt and output tokens in replay. The mean change was $+0.37$ points, but the lower bound of $-1.05$ missed the quality criterion. Excluding the four affected questions gave $+0.34$ points with interval $[-1.11,1.80]$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\hline
+Policy & nDCG@10 & Change & 95\% interval \\
+\hline
+GroupRank-7B & 40.09 & & \\
+\quad Top-ten bypass & 40.47 & $+0.37$ & $[-1.05,1.78]$ \\
+\quad Promote after reranking & 41.43 & $+1.34$ & $[0.46,2.26]$ \\
+\hline
+GroupRank with raw rank fusion & 43.02 & & \\
+\quad Top-ten bypass & 42.15 & $-0.87$ & $[-2.08,0.33]$ \\
+\quad Promote after fusion & 43.93 & $+0.91$ & $[0.15,1.70]$ \\
+\hline
+\end{tabular}
+\caption{Task means on 230 additional questions. Each change is relative to the first row of its block. Promotion after ranking uses any matched selection in the top 100 and retains all reranker calls.}
+\label{tab:bypassvalidation}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/bypass-validation.pdf}
+\caption{Reweighting the same 100 histories on the additional questions. Bars on the left show paired 95\% intervals for changes relative to each always-rerank baseline. The dashed lines mark the quality and call-reduction targets.}
+\label{fig:bypassvalidation}
+\end{figure}
+
+The stronger control adds 0.1 times the reciprocal rank from the raw top 20 to the reciprocal GroupRank position, with offset 60 in both terms. After inspecting the bypass comparison, I also tested promoting a matched in-pool passage after all ranking stages. These exploratory comparisons used the same histories. The gain over fusion was largest in psychology. The intervals are unadjusted for multiple comparisons. This component study cannot establish superiority over the complete DIVER-v3 pipeline.

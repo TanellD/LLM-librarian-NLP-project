@@ -1,0 +1,19 @@
+\subsection{Predicting the value of reuse}
+I fitted a separate ridge regression for each historical retriever on the 77 development issues. The target was the signed change in nDCG@10 after fusion. Inputs were the E5 match similarity, overlap with the current top ten and top hundred, whether the historical first result was in the current top ten, whether fusion preserved first place, the number of changed top-ten positions and the number of new top-ten documents. I standardized inputs on training events and used an unpenalized intercept. The objective was squared error summed over eligible events and divided by 100 histories, plus ten times the squared coefficient norm.
+
+Only matches that changed the top ten were eligible. The model accepted a change if the predicted gain was positive. A random control selected the same number of eligible changes uniformly within each task and history. I calculated its expectation analytically. Both policies require the current ranking. The table reports results on the same 230 previously reserved questions. The baseline scored 40.50.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+History & Fuse on match & Random & Learned \\
+\hline
+BGE, short & 38.25 & 40.35 & 40.42 \\
+E5, short & 39.47 & 40.45 & 40.49 \\
+BM25, short & 39.78 & 40.39 & 40.34 \\
+DIVER, full & 41.51 & 41.30 & 41.00 \\
+\hline
+\end{tabular}
+\end{center}
+
+I chose BGE for closer inspection after observing the earlier losses, so this comparison is exploratory. The learned rule reduced the fraction of rankings changed from 43.09\% to 3.16\%. It gained 2.17 points over fusion on every match, but only 0.066 over random selection (paired 95\% interval $[-0.085,0.188]$). Even using labels to accept every beneficial BGE change and reject all others reached only 40.92. With full DIVER history, the learned rule lost 0.51 points relative to fusion on every match. Transferring the BM25 rule unchanged to the remaining nine tasks (1,077 questions) gave a difference of $-0.002$ against no reuse ($[-0.047,0.041]$). Intervals condition on the fitted rules and sampled histories.

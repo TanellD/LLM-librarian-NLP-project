@@ -1,0 +1,13 @@
+\subsection{Can history recover a complete retrieval miss?}
+I call a question a \emph{complete miss} if the current top 100 contains no listed positive. A historical result can add evidence even when another positive is already present. I count these partial recoveries separately. On development, both Reasoning-3B and DIVER missed all positives for six questions each. The six mixed passages could recover none of those cases. On the 230 title histories, they could recover eight of 151 E5 misses and one of 25 DIVER misses, assuming access to the correct history.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/outside.pdf}
+\caption{Share of complete misses with a listed positive in the union of earlier title searches by E5 and BM25. Labels show question counts. This measures availability before matching or automatic selection.}
+\label{fig:outside}
+\end{figure}
+
+I allowed MiniLM to insert the best unseen historical passage at rank one if its full-question logit exceeded zero and the leader's logit. The last result was dropped to maintain 100 candidates. On the title workload, E5 recovered one complete miss and DIVER recovered none across the replay. E5 gained 0.08 recall@100 points but lost 0.04 nDCG@10 points ($[-0.26,0.22]$). DIVER lost 0.63 nDCG@10 points ($[-0.96,-0.33]$). Allowing both promotion and insertion also reduced E5's gain from $+0.76$ to $+0.37$.
+
+At depth 100 per historical engine, 46 E5 misses and three DIVER misses had a possible recovery (Figure~\ref{fig:outside}). Of those, 14 and two respectively had no listed positive in the full question's BM25 top 100. This comparison allows up to 200 historical candidates versus 100 current candidates. In a follow-up, I restricted selection to unseen passages present in both the historical union and the current BM25 top 100. Reciprocal rank fusion \cite{rrf} selected one challenger for the same MiniLM check. This recovered two E5 misses and no DIVER misses. The overlap requirement excludes precisely the cases where only history supplies a positive.

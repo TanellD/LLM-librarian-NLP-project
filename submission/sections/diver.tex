@@ -1,0 +1,19 @@
+\section{Transfer to DIVER Components}
+\label{sec:diver}
+To isolate the effect of the later ranking, I held the earlier requests, candidates, votes and E5-small-v2 matches fixed. I replaced Reasoning-3B with AQ-MedAI's Diver-Retriever-4B-1020 \cite{diver}. On all 307 original questions without memory, the encoder scored 49.97 in biology, 31.76 in economics and 42.13 in psychology. The corresponding published DIVER-Retriever (v2) scores are 49.0, 32.0 and 41.9. The published 46.8 for DIVER (v3) averages twelve datasets and includes additional processing, query expansion and reranking. I used the original BRIGHT passages and queries throughout this comparison.
+
+On the 77 development questions at 50\% recurrence, three simulated checks improved the DIVER encoder by 3.04 points. The difference in gains relative to Reasoning-3B was $+0.47$ points ($[-1.13,1.85]$). Automatic feedback improved the DIVER encoder by 0.47 points ($[-1.08,2.39]$). The estimated change was positive only in economics ($+2.03$), with small losses in biology ($-0.45$) and psychology ($-0.17$). The paired difference in automatic gains between DIVER and Reasoning-3B was $+1.43$ points ($[0.30,2.71]$). This comparison measures sensitivity to the same feedback. Reasoning-3B still scored higher in absolute terms with automatic feedback (52.13 versus 46.97).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/diver.pdf}
+\caption{Change relative to each system's own ranking at 50\% recurrence, with paired 95\% intervals. Every system can promote only within its top 100. The lower two rows use historical BRIGHT labels.}
+\label{fig:diver}
+\end{figure}
+
+I also reranked the same DIVER top 100 with Diver-GroupRank-7B \cite{diver7}, a smaller model than the 32B reranker in the full system. I summed scores over two shuffled passes with ten passages per group. The initial six-question pilot reached the 8,000-token cap on all 120 prompts. Stopping at the closing answer tag reduced generated tokens from 960,000 to 139,075. Across runs, 1,064 of 1,200 scores agreed. I used the second configuration throughout and froze the resulting rankings. The intervals condition on this single run.
+
+GroupRank scored 46.70 without memory. Automatic promotion yielded 46.62 ($-0.07$, $[-1.01,0.91]$), three simulated checks yielded 49.02 ($+2.32$, $[1.09,3.78]$), and a supplied positive yielded 55.34 ($+8.64$, $[5.90,11.69]$). The gain with label-guided checks persisted across all three rankings (Figure~\ref{fig:diver}).
+
+\paragraph{Selective reranking.}
+When a matched issue's majority-Direct passage appeared in the encoder's top ten, I simulated returning the encoder order and skipping GroupRank. This avoided 16.82\% of reranking requests and 16.44\% of weighted prompt and output tokens. Relative to always reranking, the change was $-0.05$ points ($[-1.82,1.68]$). A random bypass at the same rate within each domain yielded $+0.01$. The difference of $-0.06$ points ($[-1.44,1.32]$) provides no evidence that memory selected better requests to skip. These are gross token estimates. The experiment cannot establish net savings or a loss below one point.

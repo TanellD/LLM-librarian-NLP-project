@@ -1,0 +1,28 @@
+\section{When Can a Request Skip Agentic Search?}
+\label{sec:routing}
+A useful memory may help decide \emph{when to stop searching}, even when it cannot improve a local ranking. I replayed a selective policy on the 77 development questions at 50\% recurrence. Every request first uses Reasoning-3B and the fixed E5-small-v2 margin. If the matched issue's first majority-Direct passage appears in the current top ten, Librarian promotes it and returns that list. Otherwise the request goes to the unchanged agent. The decision uses neither the agent response nor the evaluation labels.
+
+Let $s$ be the weighted fraction of requests served locally, $L$ their mean local nDCG@10 in points and $A$ the mean score the agent would achieve on \emph{those same requests}. With identical fallback rankings, the change relative to always calling the agent is
+\[
+ \Delta=s(L-A),\qquad s(L-100)\leq\Delta\leq sL.
+\]
+The lower bound assumes a perfect agent on every skipped request. It is a bound on this replay, with no allowance for generalization. The published BRIGHT mean cannot replace $A$ because the policy selects particular questions.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrr}
+\hline
+Local decision & Skip rate & $L$ & Lower bound\\ \hline
+Majority, first rank only & 5.07\% & 91.88 & $-0.41$\\
+Majority, top ten, promote & 14.52\% & 71.50 & $-4.14$\\
+Majority, top ten, keep order & 14.52\% & 73.65 & $-3.83$\\
+Original search, first in top three & 4.65\% & 83.63 & $-0.76$\\
+Generated search, top three overlap & 26.39\% & 59.68 & $-10.64$\\ \hline
+\end{tabular}
+\caption{Potential agent sessions avoided. The last two exploratory rules preserve the local ranking. They require the first original historical result in the current top three, or any generated-search top-three result in the current top ten, respectively.}
+\label{tab:routing}
+\end{table}
+
+The primary rule would skip 14.52\% of sessions (paired question bootstrap interval 9.77--19.69\%). On the same requests, retaining the local order yielded 73.65 versus 71.50 after promotion. The difference from promotion across all requests was $-0.31$ points ($[-1.58,1.04]$). This suggests testing memory as a routing signal before using it to change ranks.
+
+The broader overlap rule exceeds the exploratory 20\% target. To keep the overall loss within one point, the agent's conditional score would have to be at most 63.46 on its skipped cases. No agent traces were available to test that condition. The stricter first-rank rule satisfies the one-point bound on this sample but skips only 5.07\%. Session counts do not directly determine savings in tokens or money. A cost comparison must include the dense search on each request, historical generation and review, and the actual cost of each avoided agent session.

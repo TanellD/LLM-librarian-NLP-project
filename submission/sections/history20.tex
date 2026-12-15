@@ -1,0 +1,24 @@
+\subsection{Candidate depth and complementary rankings}
+I expanded historical BM25 retrieval from three to twenty passages. All 1,384 top-three prefixes were unchanged. I compared the first listed positive policy with a weighted adaptation of reciprocal rank fusion \cite{rrf}. After a match, a document at current rank $r$ receives $1/(60+r)$ plus $0.1/(60+h)$ if it appears at historical rank $h$. Both ranks start at one. Fusion keeps the current pool fixed and uses no judgments.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+Depth & Hits & Usable & Label-assisted & Fusion \\
+\hline
+3 & 131 & 62 & 33.06 & 32.20 \\
+20 & 344 & 188 & 34.03 & 31.97 \\
+\hline
+\end{tabular}
+\end{center}
+A hit means that at least one listed positive appears in history. A usable hit also occurs at ranks 2--100 of the later pool before matching. The final two columns report overall nDCG@10 at 50\% recurrence. With official judgments, greater depth added 0.97 points (paired 95\% interval $[0.73,1.24]$). Without judgments, fusion at depth twenty lost 0.61 points against the 32.58 baseline.
+
+\paragraph{Exact repeats.}
+A separate exploratory comparison used complete historical questions in biology, economics and psychology, the three initial tasks with independently computed original-query DIVER-Retriever-4B rankings (307 questions). With identical full inputs, BM25 found a listed positive in 91 top-twenty lists and original-query DIVER in 235. The probe still used the published reasoning-query ranking. BM25 fusion scored 40.96. Fusing the historical original-query DIVER ranking after E5 matching increased the baseline from 41.34 to 42.37 ($+1.03$, paired 95\% interval $[0.58,1.49]$). The estimate was positive on each task.
+
+A perfect cache keyed by issue identity scored 42.38. Computing both rankings on every query scored 43.41. These controls attribute the gain to complementary rankings. They provide no evidence that semantic matching improves on exact lookup for verbatim repeats. Section~\ref{sec:paired12} extends this test to abbreviated histories across all twelve tasks.
+
+\paragraph{Matching controls.}
+On all twelve tasks, none of the 1,384 complete questions equalled a stored prefix after whitespace normalization. I therefore added a control that applies the known shortening rule to the incoming question and accepts a unique historical match. It identified 99.70\% of recurring issues, compared with 87.41\% for E5-small-v2. With BM25 history at depth twenty, their respective scores were 31.95 and 31.97. The difference for E5 was $+0.018$ ($[-0.030,0.068]$). Recognizing more repeats did not remedy the loss from reusing the historical ranking.
+
+On the original 77 reworded development questions, E5-small-v2 identified 71.34\% of repeats. Fusing the earlier hybrid list retrieved with the Flash expansion moved the reasoning-query DIVER score from 43.84 to 43.81 ($-0.02$, $[-1.27,1.16]$). Perfect issue matching yielded 44.04. This small replay changes the historical retrieval method and sample as well as the wording, so it cannot isolate the effect of paraphrasing.

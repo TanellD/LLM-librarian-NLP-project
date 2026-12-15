@@ -1,0 +1,15 @@
+\subsection{Can an earlier search recover missing evidence?}
+Of 1,384 questions, 239 had no listed positive in the reasoning-query DIVER-Retriever-4B top 100. I compared the top 15 BM25 passages from one abbreviated request with the first three passages from each of five requests using the word-deletion procedure. Both strategies allow 15 returned slots. Overlap reduced the varied searches to 10,372 distinct question--document pairs across the benchmark, compared with 20,760 for one deeper search.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/discovery.pdf}
+\caption{Questions with a listed historical positive outside the current top 100, before matching and review. The right panel restricts counts to the 239 questions without a current positive. Earlier DIVER retrieval uses DIVER-Retriever-4B-1020 on the abbreviated request.}
+\label{fig:discovery}
+\end{figure}
+
+One deeper search supplied additional positives for 91 questions, compared with 47 for five searches. Pony accounted for 67 and 31 of these questions, respectively. Both strategies could recover eight complete misses. With the 0.06 match margin, a correct match occurred in at least one history for four of those eight questions under the deeper strategy and six under the varied strategy.
+
+At 50\% recurrence, I replaced rank 100 with the first allowed missing passage listed for the matched historical question. Five searches improved Recall@100 by 0.036 points relative to one deeper search (95\% interval $[-0.035,0.151]$). Supplementing the earlier DIVER top 20 with five BM25 searches increased the number of recoverable complete misses from 18 to 23. With access to historical labels, the incremental gain was 0.071 Recall@100 points ($[0.005,0.182]$).
+
+Automatic selection remained difficult. Selecting the largest positive MiniLM score among missing candidates from five searches changed Recall@100 by $-0.019$ points. Placing that document first reduced nDCG@10 by 0.598 points. For missing documents selected by DeepSeek V4.1 Flash from the earlier DIVER list, Recall@100 increased by 0.085 points and first-place insertion changed nDCG@10 by $-0.036$ ($[-0.150,0.102]$). The observed benefit of Flash promotion came from passages already in the current pool. On the separate 77-question development sample, adding a reworded earlier DIVER search to the abbreviated one supplied no further listed positive outside the original-query top 100.

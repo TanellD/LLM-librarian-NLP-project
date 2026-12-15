@@ -1,0 +1,30 @@
+\section{Recurring Questions on All 12 Tasks}
+\label{sec:twelve}
+I extended the comparison to all 1,384 BRIGHT questions using the public DIVER-Retriever-4B top-100 lists retrieved with GPT-4 reasoning queries \cite{diver,diverpools}. I used the supplied order before QRRanker and the official BRIGHT judgments \cite{bright}. Question identifiers and texts matched across both sources. The distributed candidate files differed from BRIGHT on 24 relevance sets. Both arms used the same official labels. This comparison uses a different retrieval run and historical policy from Section~\ref{sec:diver}. The published 46.8 for the full DIVER-v3 pipeline is outside this experiment.
+
+For each earlier request I took the first half of the question's words rounded up, capped at 24. No complete question was copied. This makes the wording overlap optimistic. BM25 retrieved three candidates from the task corpus and MiniLM stored the highest-scoring one if its logit was positive. I kept the E5 margin of 0.03, the restriction to promotion inside the current top 100 and 100 histories per task. Each task received equal weight with 50\% recurring traffic.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrr}
+\hline
+Task & Questions & DIVER & DIVER + Librarian\\ \hline
+Biology & 103 & 53.58 & 52.45\\
+Earth science & 116 & 56.66 & 55.22\\
+Economics & 103 & 29.37 & 28.36\\
+Psychology & 101 & 41.08 & 40.90\\
+Robotics & 101 & 21.54 & 21.07\\
+Stack Overflow & 117 & 28.32 & 28.10\\
+Sustainable living & 108 & 25.97 & 25.13\\
+LeetCode & 142 & 33.50 & 33.81\\
+Pony & 112 & 12.11 & 12.11\\
+AoPS & 111 & 9.55 & 9.40\\
+TheoremQA questions & 194 & 39.35 & 38.97\\
+TheoremQA theorems & 76 & 39.91 & 39.89\\ \hline
+All tasks & 1,384 & \textbf{32.58} & \textbf{32.12}\\ \hline
+\end{tabular}
+\caption{Paired nDCG@10 in points with automatic historical feedback. The same DIVER rankings are used on both sides before memory is applied.}
+\label{tab:twelve}
+\end{table}
+
+Automatic promotion reduced nDCG@10 by 0.46 points (paired 95\% interval $[-0.65,-0.27]$, Table~\ref{tab:twelve}). Twenty questions improved and 137 deteriorated after averaging over histories. LeetCode was the only task with a positive point estimate ($+0.31$, $[-0.50,1.25]$). The change on recurring probes was $-0.89$ compared with $-0.03$ on unfamiliar probes. Of 579 passages accepted across possible histories, 74 were listed positives. Simulating review with access to BRIGHT labels for the same three earlier candidates raised the score to 33.06 ($+0.48$, $[0.31,0.67]$). This diagnostic uses privileged feedback and cannot establish an automatic improvement.

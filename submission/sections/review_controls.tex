@@ -1,0 +1,13 @@
+\subsection{Does the choice of review order explain the learning curve?}
+I averaged the effect of five votes over all $\binom{9}{4}=126$ ways of combining the original review with four shuffled assessments. The unit of evaluation remained the question. On 120 probes, in-pool promotion averaged 34.19 nDCG@10, compared with 34.78 for the original review alone (difference $-0.59$, 95\% interval $[-1.05,-0.18]$). With only shuffled assessments, five versus one gave $-0.03$ points ($[-0.25,0.18]$). The original review had access to the retrieval order and was collected earlier. This design cannot isolate those two effects.
+
+A second rule let subsequent votes veto the original selection. It required a strict majority among non-abstentions supporting that selection. It preserved an initial abstention. Five reviews yielded 34.50 nDCG@10. The corresponding generated token F1 on 70 questions was 18.15, compared with 18.20 without memory ($-0.06$, interval $[-0.26,0.14]$). This rule always reuses an observed baseline or original-review context.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/review-controls.pdf}
+\caption{Left, averaging over available sets of Flash reviews. The shuffled-only curve stops at five because only nine shuffled reviews exist per question. Right, the change relative to always running DIVER-GroupRank-7B when bypass requires the selected passage to appear within a given raw rank. Bars show paired 95\% intervals.}
+\label{fig:reviewcontrols}
+\end{figure}
+
+On 77 development questions, skipping GroupRank-7B when a matched Flash selection already ranked in the first ten avoided 37.30\% of calls and 37.40\% of recorded prompt and output tokens in replay. The score rose from 46.70 to 48.14, with an exploratory interval for the gain of $[-0.82,3.70]$. The interval includes a loss. Only nine questions overlap the ten-review sample, precluding a precise estimate of how repeated voting affects bypass.

@@ -1,0 +1,13 @@
+\subsection{Stability under passage reordering}
+For ten questions per task, I reused the original DeepSeek V4.1 Flash review and shuffled the twenty historical candidates nine times. Each assessment used the same shortened request. The analysis kept the full histories, ignored matches to sources outside the pilot and assigned equal weight to recurring and unfamiliar observations for each pilot question. I mapped all votes back to document identifiers before counting them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.88\linewidth]{figures/experience-flash.pdf}
+\caption{Observed change relative to reasoning-query DIVER-Retriever-4B on 120 pilot questions. Vertical bars show paired 95\% bootstrap intervals. In-pool promotion selects the passage with the most votes, breaking ties by its original rank. Majority injection requires at least two votes.}
+\label{fig:flashorder}
+\end{figure}
+
+Only 41 of 120 questions retained the same decision across all ten assessments, including abstentions. In-pool promotion scored 34.78 after the original assessment and 34.24 after ten, compared with 34.28 without memory. The paired change from one to ten was $-0.54$ points (95\% interval $[-1.02,-0.11]$). Using one shuffled assessment at a time gave a mean change of $-0.22$ relative to the baseline. The original responses were collected earlier, so differences in model serving may also contribute. These exploratory intervals are unadjusted for multiple comparisons.
+
+For the 70 pilot questions with reference answers, DeepSeek V4.1 Flash generated 137 answers from distinct ordered two-passage contexts. The generator saw the question and passages only. Token F1 was 18.20 without memory, 18.26 with one review and 18.10 with ten reviews under in-pool promotion. Neither paired interval against the baseline excluded zero. Reference overlap leaves factual correctness and grounding unresolved. Repeated assessment of fixed evidence therefore provides little support for the independent-error simulation. A stronger follow-up would collect additional evidence at each encounter.

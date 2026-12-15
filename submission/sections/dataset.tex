@@ -1,0 +1,30 @@
+\section{Constructing a Recurring-Question Dataset}
+I extend the short-document version of \href{https://huggingface.co/datasets/xlangai/BRIGHT}{BRIGHT} \cite{bright} with a simulated recurring workload. I retain the original corpora, document exclusions and positive identifiers. Table~\ref{tab:data} describes the project split (seed 20261204). I used the development split to design the method. After fixing the development analysis, I opened the remaining 230 questions for a separate transfer experiment (Section~\ref{sec:transfer}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrr}
+\hline
+Domain & Documents & Dev. & Reserved & History\\ \hline
+Biology & 57,359 & 26 & 77 & 13\\
+Economics & 50,220 & 26 & 77 & 13\\
+Psychology & 52,835 & 25 & 76 & 12\\ \hline
+Total & 160,414 & 77 & 230 & 38\\ \hline
+\end{tabular}
+\caption{The last column counts earlier requests sampled per history.}
+\label{tab:data}
+\end{table}
+
+
+\subsection{Pairing requests by issue}
+An issue key combines the domain and original question ID. I constructed one synthetic earlier request per development issue with access to the full question. The later probe is the unchanged BRIGHT question. The median length falls from 91 whitespace-delimited words in the originals to 12 in the earlier requests. All 77 pairs differ in wording. I use the original positive set for the earlier request when simulating review. This assumes that the abbreviated request preserves the information need.
+
+For example, the earlier request for biology question 14 asks \emph{Where do those shifting colors in total darkness behind shut eyelids come from?} The later question also asks whether the experience constitutes seeing and why it can occur outside complete darkness. A passage that explains the colors might address only part of the later question.
+
+\subsection{Sampling histories and defining recurrence}
+For each history, I randomly permute the development issues within each domain and take the first half, rounding down. I use NumPy's default generator with seeds 20261213, 20261214 and 20261215 in the domain order of Table~\ref{tab:data}. Each of 100 histories contains 38 distinct earlier requests. I then present all 77 original questions against the same fixed history, without adding new entries during evaluation.
+
+A probe is recurring if its key is in the sampled history, including unresolved requests. Otherwise it is unfamiliar. Biology question 14 recurs in 48 histories and is unfamiliar in 52. Every probe occurs in both conditions across the experiment. The resulting 3,800 recurring and 3,900 unfamiliar observations share 77 underlying questions. The scoring rule varies their relative weight.
+
+\subsection{Reconstructing the workload}
+The project includes a workload manifest in \texttt{results/recurring-bright-v1/} with the source revision, the earlier request keyed by issue, and each ordered list of historical keys. Joining the keys to BRIGHT recovers the original probes. Only the evaluator uses the key to determine recurrence. The matcher sees the texts and domain. These histories simulate repeat exposure and do not measure natural recurrence rates or independent user behavior.

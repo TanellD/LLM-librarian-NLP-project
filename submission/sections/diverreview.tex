@@ -1,0 +1,14 @@
+\section{Offline Review of Historical DIVER Candidates}
+I scored all 27,680 pairs of shortened requests and historical DIVER-Retriever-4B top-twenty passages using the MS MARCO MiniLM-L6-v2 cross-encoder \cite{mini}. The reviewer saw only the earlier request and the candidate text. For each request I stored the highest-scoring passage if its logit exceeded zero. The E5-small-v2 match margin, current reasoning-query ranking and within-pool promotion rule stayed fixed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/diver_review.pdf}
+\caption{Offline selection on 1,384 requests. The highlighted row uses the primary rule. The left bars show listed passages in dark teal and total acceptances in light blue. The right panel shows paired changes at 50\% recurrence. The last row trains a selector on the other eleven tasks.}
+\end{figure}
+
+MiniLM selected 661 passages, close to the 654 expected acceptances in the simulation. Only 127 (19.2\%) were listed. The task mean fell from 32.58 to 32.09 ($-0.49$, paired 95\% interval $-0.71$ to $-0.27$). Relative to the BM25 top-three policy, the difference was $-0.03$ ($-0.23$ to $0.17$). Pony gained 0.42 points, but its Bonferroni-adjusted interval across twelve tasks included zero ($-0.04$ to $1.27$).
+
+Of the 127 listed selections, 47 were already first for the full question and 20 were outside its top hundred. Only 60 could benefit directly from promotion on a correct match. Correctly matched listed selections added 0.35 points, correctly matched unlisted selections lost 0.83, and incorrect matches lost 0.02. These components use the benchmark judgments, which can omit useful passages.
+
+In a separate exploratory test I fit a logistic regression on the other eleven tasks using historical DIVER and MiniLM ranks, MiniLM scores and margins, and BM25 top-three membership. No candidate reached the 0.60 cutoff in the omitted tasks. A stricter rule can avoid errors simply by abstaining. The experiment supports reporting both listed share and the fraction of rankings that actually change.

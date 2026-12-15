@@ -1,6 +1,26 @@
 # LLM Librarian
 
-The [230-question GroupRank-7B validation](results/bypass-validation/README.md) found that the top-ten rule could skip 35.22% of reranking calls but narrowly missed the quality target. In a separate exploratory comparison, promotion after fusion improved nDCG@10 from 43.02 to 43.93.
+[Paper (PDF)](submission/main.pdf) | [LaTeX](submission/main.tex) | [Recurring BRIGHT dataset](datasets/recurring-bright/README.md)
+
+When a question returns in different words, can a retriever reuse evidence from the first encounter?
+
+I extend [BRIGHT](https://brightbenchmark.github.io/) with **1,384 shortened/full pairs across 12 tasks**, plus a reworded variant for 77 issues. Librarian matches an incoming query to an earlier issue and moves one accepted passage to the front when the match is confident. The experiment varies both how often issues recur and how reliably earlier evidence is selected.
+
+## Results at 50% simulated recurrence
+
+Across 100 simulated histories, the choice of offline reviewer changed the direction of the effect. On the same twenty historical candidates, MiniLM reduced nDCG@10 from 32.58 to 32.09. DeepSeek V4.1 Flash raised it to 32.99.
+
+| Baseline and evaluation set | Baseline | With Librarian | Paired change in nDCG@10 (95% interval) |
+| --- | ---: | ---: | ---: |
+| [DIVER-Retriever-4B, reasoning queries, 12 tasks, 1,384 questions](results/flash-diver-full/README.md) | 32.58 | 32.99 | +0.41 [+0.10, +0.74] |
+| [DIVER-GroupRank-7B, 3 tasks, 230 questions](results/bypass-validation/README.md) | 40.09 | 41.43 | +1.34 [+0.46, +2.26] |
+| DIVER-GroupRank-7B fused with DIVER-Retriever-4B-1020, same 230 questions | 43.02 | 43.93 | +0.91 [+0.15, +1.70] |
+
+The last two rows promote a passage **after** reranking. Both comparisons were exploratory and used every reranking call. Their intervals are unadjusted for multiple comparisons. These experiments do not establish a leaderboard result or superiority over the full DIVER-v3 pipeline.
+
+The [prespecified bypass test](results/bypass-validation/protocol.md) skipped 35.22% of GroupRank calls in replay. The paired change was +0.37 points (95% interval from -1.047 to +1.779). The lower bound fell below the required -1 point, so the test could not establish that quality stayed within tolerance.
+
+## Experiment guide
 
 The [review-order and bypass controls](results/review-controls-v1/README.md) compare all five-review subsets, test confirmation of the first choice, and measure how often raw rank can justify skipping GroupRank-7B.
 
@@ -11,14 +31,6 @@ The [experience study](results/experience-v1/README.md) compares zero through te
 The [six-question DIVER-v3 pilot](results/diver-v3-pilot/README.md) ran both expansion rounds, hybrid retrieval and two 32B rerankers. One promotion reduced nDCG@10. The pilot measures feasibility and cannot establish a general effect.
 
 The [pipeline comparison](results/pipeline-v1/README.md) follows the 0.06 matching margin through retrieval, a smaller reranking study and an extractive reader. More questions received a relevant passage in the top two. Answer overlap showed no clear improvement.
-
-When a question returns in different words, can a retriever reuse evidence from the first encounter?
-
-I extend [BRIGHT](https://brightbenchmark.github.io/) with **1,384 shortened/full pairs across 12 tasks**, plus a reworded variant for 77 issues. Librarian matches an incoming query to an earlier issue and moves one accepted passage to the front when the match is confident. The experiment varies both how often issues recur and how reliably earlier evidence is selected.
-
-At 50% recurrence, [offline DeepSeek V4.1 Flash review](results/flash-diver-full/README.md) raised reasoning-query DIVER-Retriever-4B from **32.58 to 32.99** nDCG@10 (paired gain +0.41, 95% interval +0.10 to +0.74). The comparison with two current rankings fused was inconclusive. These are recurring-workload results, separate from the standard BRIGHT leaderboard.
-
-## Run the paper replay
 
 The [selective promotion study](results/promotion-v1/README.md) tests when to act on Flash feedback. Raising the match margin to 0.06 improved the two-ranking fusion control from 33.39 to 33.80 on the same twelve tasks in an exploratory replay.
 
@@ -44,6 +56,8 @@ The [matching controls](results/prefix-v1/README.md) compare abbreviated request
 
 The [candidate-depth and full-repeat controls](results/history20-v1/README.md) separate feedback quality from the effect of combining two DIVER rankings.
 
+## Run the paper replay
+
 From a checkout with Python 3.11, run the following in a virtual environment.
 
 ```sh
@@ -52,6 +66,8 @@ python scripts/prepare_dataset.py
 python scripts/reproduce_results.py --check
 python scripts/diver_group_results.py --check
 python scripts/score_diver.py --check
+python scripts/score_flash_full.py --check
+python scripts/bypass_validate.py --check
 python -m unittest discover -s tests
 ```
 
@@ -132,9 +148,9 @@ Run `python scripts/agent_routing.py --check` to verify the routing analysis.
 
 ## Explore the study
 
-- [Dataset and schema](datasets/recurring-bright/README.md) ? [Workload](datasets/recurring-bright/workload.json)
-- [Methodology](docs/methodology.md) ? [Reproduction](docs/reproduction.md) ? [Experiment index](experiments/README.md)
-- [Numerical results](results/summary.json) ? [Limitations](docs/limitations.md) ? [Earlier experiments](docs/exploratory_findings.md)
+- [Dataset and schema](datasets/recurring-bright/README.md) | [Workload](datasets/recurring-bright/workload.json)
+- [Methodology](docs/methodology.md) | [Reproduction](docs/reproduction.md) | [Experiment index](experiments/README.md)
+- [Numerical results](results/summary.json) | [Limitations](docs/limitations.md) | [Earlier experiments](docs/exploratory_findings.md)
 
 These are exploratory retrieval results with synthetic recurrence. The development replay excludes all 230 reserved questions. A [separate transfer test](results/reserved-e5-v1/README.md) subsequently opened those questions and found a +0.04 point change with E5-small-v2 and automatic MiniLM review (95% interval -0.10 to +0.20). The baseline uses the encoder alone. NVIDIA's [agentic BRIGHT submission](https://github.com/NVIDIA/NeMo-Retriever/blob/main/retrieval-bench/submissions/bright_agentic.md) is a separate system. It does not establish a BRIGHT leaderboard record or measure generated answers.
 
@@ -146,4 +162,4 @@ I am the sole author. I developed the ideas, read and double-checked the sources
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff) for this project and cite [Su et al., BRIGHT](https://arxiv.org/abs/2407.12883) when using the underlying benchmark. The course manuscript is kept separately from this repository.
+See [CITATION.cff](CITATION.cff) for this project and cite [Su et al., BRIGHT](https://arxiv.org/abs/2407.12883) when using the underlying benchmark. To rebuild the [paper](submission/main.pdf), run `pdflatex main`, `bibtex main`, and `pdflatex main` twice more from `submission/`.

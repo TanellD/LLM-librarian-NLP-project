@@ -1,0 +1,82 @@
+\section{Results}
+\input{tables/comparison}
+\subsection{How much can verified history help?}
+With a relevant passage supplied for every historical issue, Librarian outperforms Reasoning-3B by 9.05 points (95\% interval $[6.15,12.21]$, Table~\ref{tab:main}). Confining the supplied passage to the top 100 yields 60.06, a gain of 6.97 points ($[4.30,9.90]$). Thus 2.07 points of the unrestricted gain come from allowing insertion. Exact matching never activates on the alternative wording. The fixed margin identifies 71.3\% of recurring issues correctly and fires on 4.7\% of unfamiliar ones. It lowers the score on 2.7\% of unfamiliar probes.
+
+The advantage over the calibrated E5-small-v2 cosine threshold is only 0.81 points ($[-0.24,1.89]$). A calibrated margin scores slightly higher than the fixed 0.03 rule. This comparison attributes most of the observed improvement to access to resolved issues and semantic matching. It leaves the best choice of confidence rule open.
+
+\subsection{How much survives a three-passage review budget?}
+Generated explanations raise historical hybrid search nDCG@10 from 8.71 to 31.01. Across 77 possible earlier requests, the first three results contain an official positive for 33 issues, up from nine with the abbreviated request alone. Stopping at the first positive requires 177 checks across those 77 requests, compared with 219 for the original wording.
+
+On later questions, the generated-search policy beats Reasoning-3B by 2.57 points ($[1.10,4.28]$). Against the same review budget with original wording, the gain is 2.01 points ($[0.43,3.79]$). Raising the cap from three to ten requires 286 additional checks for an increase of only 0.05 points before rounding. These counts measure simulated work. They provide no estimate of human review time.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/recurrence.pdf}
+\caption{Gain over Reasoning-3B with generated search and up to three BRIGHT-guided checks. Each point reweights the same recurring and unfamiliar probes. The band joins paired 95\% intervals at the six evaluated shares.}
+\label{fig:traffic}
+\end{figure}
+
+The effect depends on traffic composition (Figure~\ref{fig:traffic}). At zero recurrence the point estimate is slightly negative. A collection of repeatedly investigated issues with trustworthy feedback is therefore a more promising setting than a stream of unrelated questions.
+
+\subsection{How sensitive is retrieval to feedback quality?}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/feedback.pdf}
+\caption{Expected gain at 50\% recurrence under simulated review errors. False rejection is fixed at 20\%. The band connects paired 95\% intervals at the four tested rates. Table~\ref{tab:errors} lists all eight settings.}
+\label{fig:errors}
+\end{figure}
+At a fixed 20\% false rejection rate, raising false acceptance from 5\% to 20\% increases the expected number of unlisted selections from 7.2 to 25.0 across 77 requests. The expected number of listed positives falls only from 28.0 to 26.6. Yet the retrieval gain nearly halves, from 1.73 to 0.88 points (Figure~\ref{fig:errors}). Tracking only how many useful passages are saved would hide much of the change.
+
+At 50\% false acceptance the estimated gain turns negative. The intervals include zero at both 20\% and 50\% false acceptance with 20\% rejection. These settings illustrate sensitivity under independent errors. Real errors may cluster on difficult questions, and the simulation cannot establish a universal threshold for deploying memory.
+
+\subsection{What happens with automated feedback?}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/evidence.pdf}
+\caption{Effect of historical evidence at 50\% recurrence under official BRIGHT labels. Only the first policy can insert a passage from outside the Reasoning-3B top 100. The vertical line marks no change.}
+\label{fig:evidence}
+\end{figure}
+The panel accepted 44 passages, of which 18 were official positives. On official labels, later retrieval fell by 0.96 points relative to Reasoning-3B (Figure~\ref{fig:evidence}, $[-2.46,0.63]$). Among the 26 unlisted selections, the two external judges agreed on Direct for 23 abbreviated requests. Only ten of these retained both votes for the complete question. A short formulation may omit a condition that distinguishes background from direct evidence. Changes in model responses could also contribute.
+
+For a sensitivity analysis, I pooled both systems' top ten across all histories for the 29 questions whose rankings changed. This yielded 303 distinct question--passage pairs, including 71 official positives. The same two external judges assessed unlisted pairs without seeing ranks. Adding the 45 pairs with two valid Direct votes to the common relevance sets and recomputing both ideal rankings gave 57.35 for Reasoning-3B and 58.06 for Librarian. The difference of 0.71 points ($[-0.61,2.23]$) remains uncertain. The judges participated in selection, so this analysis cannot independently validate missing positives.
+
+\input{sections/transfer}
+\input{sections/diver}
+\input{sections/reliability}
+\input{sections/sequence}
+\input{sections/outside}
+\input{sections/interventions}
+\input{sections/bright12}
+\input{sections/flash12}
+\input{sections/history20}
+\input{sections/densehistory}
+\input{sections/reusegate}
+\input{sections/paired12}
+\input{sections/indexmemory}
+\input{sections/matchedindex}
+\input{sections/paraphrasekeys}
+\input{sections/support}
+\input{sections/precision}
+\input{sections/diverreview}
+\input{sections/flashpilot}
+\input{sections/flashfull}
+\input{sections/propilot}
+\input{sections/promotion}
+\input{sections/pipeline}
+\input{sections/encounters}
+\input{sections/experience}
+\input{sections/experience_actual}
+\input{sections/review_controls}
+\input{sections/bypass_validation}
+\input{sections/discovery}
+\input{sections/routing}
+
+\section{Conclusion}
+On 230 additional questions, the top-ten bypass rule avoided 35.22\% of GroupRank-7B calls in replay but narrowly missed the prespecified quality criterion. Exploratory promotion after reranking improved nDCG@10 by 1.34 points over GroupRank-7B and 0.91 points over its fusion with the original retrieval ranking.
+
+Across the twelve-task extension, the offline reviewer changed the direction of the effect. With the same twenty historical DIVER candidates, MiniLM reduced the reasoning-query baseline by 0.49 points and DeepSeek V4.1 Flash improved it by 0.41. The gain was concentrated on recurring questions and varied across tasks. The stronger two-ranking control left less room for improvement.
+
+The recurring-question extension of BRIGHT separates whether an issue has appeared before from whether its earlier evidence was useful. Replaying the same 77 questions across 100 histories makes it possible to study both conditions without changing the corpus. With three simulated checks, the estimated gain over Reasoning-3B ranges from $-0.07$ points on unfamiliar questions to $+5.21$ on recurring ones.
+
+At 50\% recurrence the gain reaches 9.05 points with supplied positives and unrestricted insertion. Under the same top-100 constraint used for review, the gain is 6.97 points with supplied positives. It falls to 2.57 with three benchmark-guided checks and becomes a 0.96-point loss with the automated panel. In the controlled simulation, accepting more unlisted passages erodes the gain even when a similar number of positives are stored. On 230 previously reserved questions, a different retriever and automatic reviewer also failed to demonstrate a reliable gain. A stronger test requires independently collected historical feedback, new user formulations and a frozen policy evaluated against competing methods with equal access to history. Across twelve tasks, the small improvement on exact repeats disappeared when earlier questions were shortened. Literal caching and fusion of two current rankings both outperformed semantic history on full repeats. Answer quality and performance on the full BRIGHT leaderboard remain open questions.

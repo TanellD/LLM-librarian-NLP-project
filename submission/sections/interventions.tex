@@ -1,0 +1,23 @@
+\subsection{Where should historical evidence enter retrieval?}
+I first let MiniLM rank the current top seven jointly with any of the six matched historical passages missing from the top 100. I preserved the remaining order and truncated to 100. Against reranking seven alone, augmentation changed nDCG@10 by $-1.88$ on Reasoning-3B, $-2.01$ on DIVER and $-2.64$ after GroupRank. On title histories the corresponding changes were $-0.02$ on E5 and $-4.66$ on DIVER. Adding the same number of fresh BM25 candidates instead yielded 7.65 on E5 and 28.93 on DIVER, compared with 7.09 and 28.04 with history.
+
+I then changed the E5 query or document representation on the 230 title histories. Both experiments used the 105 automatically accepted passages from Section~\ref{sec:transfer}. For a matched issue with an eligible accepted passage, I searched the full domain with $3q+p$, where $q$ and $p$ are unit vectors for the incoming question and historical passage. The control used the current first result as $p$ on the same requests. Separately, I prepended the earlier title to the accepted passage and re-encoded it. Each history replaced only the corresponding available document vectors, without needing a match at query time. The control prepended the opening words of the passage, matching the title's word count.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrr}
+\hline
+E5 representation & Full question & Body only\\ \hline
+Unmodified & 6.17 & 5.56\\
+Query with current leader & 6.31 & 5.88\\
+Query with historical passage & 6.72 & 5.91\\
+Document with repeated opening & 6.04 & 5.39\\
+Document with historical title & 6.45 & 5.55\\ \hline
+\end{tabular}
+\caption{Absolute nDCG@10 scores on the 230 previously evaluated title histories. Body-only questions use the original labels as a proxy.}
+\label{tab:interventions}
+\end{table}
+
+Neither historical representation reliably improved nDCG@10 over unmodified E5 (Table~\ref{tab:interventions}). For body-only queries, historical expansion increased recall@100, the mean percentage of listed positives retrieved, from 14.94 to 16.14 ($+1.20$ points, $[0.20,2.31]$). The advantage over expansion with the current leader was uncertain ($+0.52$, $[-0.48,1.61]$). The estimated nDCG@10 benefit of adding titles to documents fell from $+0.28$ to approximately zero when the title was removed from the query.
+
+A retrospective label-based check isolated the nine accepted passages listed as positives. Restricting historical query expansion to those associations yielded $+0.68$ points for full questions and $+0.43$ for bodies. Using only the remaining 96 yielded $-0.13$ and $-0.08$. This small, label-dependent analysis motivates testing independently verified evidence on new questions.

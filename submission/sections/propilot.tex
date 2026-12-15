@@ -1,0 +1,19 @@
+\subsection{Does a second reviewer justify its cost?}
+I repeated the 120-question pilot using the same twenty passages per request, in the same order. Router.cheap returned \texttt{deepseek-v4-pro-0813}, but its Last Resort catalogue mapped that identifier to \texttt{deepseek-v4-pro}. I report the result as routed DeepSeek V4 Pro. The exact underlying revision is unverified. I varied only the model field. Despite the request to disable thinking and return one integer, the API reported 247,338 completion tokens for Pro versus 240 for Flash. These are usage counts, including any hidden computation counted by the provider.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\hline
+Review rule & Pro calls & Listed / accepted & nDCG@10\\
+\hline
+Flash alone & 0 & 32/79 & 34.67\\
+Pro alone & 120 & 28/78 & 34.25\\
+Pro if Flash abstains & 41 & 33/87 & 34.67\\
+Pro if Flash selects rank 4--20 & 28 & 32/75 & 34.70\\
+Require Pro confirmation & 79 & 20/45 & 34.48\\
+\hline
+\end{tabular}
+\end{center}
+
+I replayed the paired decisions on the pilot histories (DIVER alone 34.28). In the two escalation rules Pro replaces the original decision, including when it abstains. Confirmation keeps only identical nonzero choices. The listed share fell from 40.5\% with Flash to 35.9\% with Pro (paired difference $-4.6$ percentage points, 95\% interval $-13.6$ to $3.9$). Pro changed nDCG@10 by $-0.42$ relative to Flash (interval $-1.21$ to $0.31$). The highest scoring rule improved on Flash by only 0.025 points (interval $-0.66$ to $0.62$). The pilot provides little reason to incur the added review cost. I did not extend Pro to the remaining questions.

@@ -1,0 +1,26 @@
+\subsection{Flash review across all twelve tasks}
+I froze the pilot prompt and reviewed the remaining 1,264 shortened requests with DeepSeek V4.1 Flash. All 1,384 historical reviews used twenty DIVER passages each. The model selected 833 passages, of which 271 (32.5\%) were listed. Of those listed selections, 126 already ranked first for the full question, 137 could be promoted and eight were outside the top hundred.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\hline
+Current ranking & Without memory & With Flash & Gain [95\% interval]\\
+\hline
+Reasoning query & 32.58 & 32.99 & $+0.41$ [$0.10$, $0.74$]\\
+Two rankings fused & 33.39 & 33.64 & $+0.25$ [$-0.03$, $0.55$]\\
+\hline
+\end{tabular}
+\end{center}
+
+The comparison uses the published reasoning-query DIVER-Retriever-4B top hundred, with the same E5-small-v2 margin and promotion rule as in the pilot. The fusion control also uses the current original-query top twenty. Scores average the twelve tasks equally at 50\% recurrence. Intervals resample questions within each task 10,000 times, holding reviewer decisions and histories fixed. Removing the pilot issues from both memory and evaluation and rebuilding histories gave 32.35 versus 32.80 on the remaining 1,264 questions ($+0.45$, interval $0.13$ to $0.82$). These issues were used in earlier experiments.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/flash_full.pdf}
+\caption{Offline Flash review of historical DIVER passages. The overall listed share pools acceptances. The score change averages tasks equally. Task intervals are pointwise and exploratory.}
+\end{figure}
+
+Replacing MiniLM with Flash on identical candidates gained 0.90 points (interval 0.58 to 1.23). Relative to DIVER alone, Flash gained 0.91 on recurring requests and lost 0.08 on unfamiliar requests. Gains on correctly matched listed passages contributed 1.17 points, while unlisted selections and incorrect matches cost 0.72 and 0.04 points respectively. Average scores improved on 108 issues and fell on 168, so the larger improvements outweighed more frequent losses.
+
+Seven tasks improved. Sustainable Living gained 3.28 points and Earth Science lost 1.98. Omitting Sustainable Living reduced the mean gain to 0.15 (interval $-0.15$ to $0.46$). Resampling entire tasks instead of questions gave an interval of $-0.29$ to $1.16$. This evidence supports a gain for the fixed twelve-task recurring workload. It leaves generalization to new tasks and superiority over the stronger fusion control unresolved.

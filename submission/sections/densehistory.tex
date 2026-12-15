@@ -1,0 +1,21 @@
+\subsection{Historical retriever and query wording}
+I repeated the three-task analysis on the 230 previously reserved questions, with histories sampled within that subset. This is an exploratory reuse of previously analysed data. Each method contributes twenty historical passages. I used the E5-small-v2 matcher and the same weighted fusion rule throughout. In addition to BM25 and E5-small-v2, I used \href{https://huggingface.co/BAAI/bge-large-en-v1.5}{BAAI/bge-large-en-v1.5} with the retrieval instruction from the cached encoder configuration. The reasoning-query DIVER baseline scored 40.50.
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Historical retriever & Short request & Full repeat \\
+\hline
+BM25 & 39.78 & 40.13 \\
+E5-small-v2 & 39.47 & 39.24 \\
+BGE-large-en-v1.5 & 38.25 & 38.51 \\
+DIVER-Retriever-4B & -- & 41.51 \\
+\hline
+\end{tabular}
+\end{center}
+The dash marks a condition measured separately in Section~\ref{sec:paired12}. Historical DIVER fusion on full repeats gained 1.00 point (paired 95\% interval $[0.47,1.56]$). Exact lookup also scored 41.51. Computing both rankings on every query reached 42.60, including on requests without a history.
+
+For short requests, BGE supplied at least one listed positive on 81 of 230 questions, compared with 50 for BM25. Nevertheless, BGE fusion improved 21 questions and hurt 95 after averaging across histories. BM25 fusion improved 20 and hurt 48. Having a relevant candidate somewhere in the list was insufficient to predict the effect of promoting overlapping passages.
+
+\paragraph{Skipping query expansion.}
+I assumed that only the original-query DIVER ranking was stored. On exact repeats, I returned that ranking directly if the gap between its first two similarities reached the task-specific median estimated from the 77 development questions. Other repeats used fusion and new requests used the reasoning-query ranking. This policy avoided expansion on 24.89\% of current requests and scored 40.40. Randomly skipping the same expected number within each history and task scored 40.73. The paired difference was $-0.33$ ($[-1.03,0.35]$). The estimates exclude the earlier encounter and measure simulated decisions. If the reasoning-query list had already been cached, exact reuse could preserve the baseline on all verbatim repeats by construction.

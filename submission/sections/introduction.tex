@@ -1,0 +1,14 @@
+\section{Introduction}
+A technical support team may resolve a difficult question once and then spend time finding the same evidence for later users. The second user may describe a symptom while the first used a technical term. An exact query cache misses that connection. A semantic match introduces a different risk. Two questions can share a topic while requiring different evidence.
+
+I make two contributions. First, I extend BRIGHT with a workload in which the fraction of returning issues can vary while the questions and document collections stay fixed. An issue counts as recurring even if the previous search failed. Counting only successful resolutions would exclude precisely the cases where a useful passage was hard to find.
+
+Second, I measure how errors in earlier feedback affect later retrieval. I first vary the availability of evidence. I then hold the candidate lists fixed and vary the probability of accepting or rejecting each passage. Librarian can move just one passage, so each change in rank can be traced to a particular earlier decision.
+
+\subsection{Authorship and use of AI}
+I am the sole author. I developed the research ideas, read and double-checked the sources, and checked the experimental results myself. I used GPT-6.1 Sol through Codex and DeepSeek to find sources, GPT-6.1 Sol for programming assistance, and GPT-6.3 Astra to finalize the report and check experiment reproducibility. These roles are separate from the models used to generate search text and judge passages in the experiments.
+
+\section{Related Work}
+BRIGHT tests retrieval when connecting a question to a relevant document requires reasoning \cite{bright}. I encode the original question with NVIDIA's \emph{Llama NV-Embed-Reasoning-3B} encoder \cite{nv}. Throughout this paper, \emph{Reasoning-3B} denotes this specific single-encoder baseline. NVIDIA's agentic BRIGHT submission also uses a search agent \cite{agent}. Its leaderboard score is outside the scope of this comparison.
+
+The historical search step draws on Hypothetical Document Embeddings (HyDE), which uses a generated document to guide dense retrieval \cite{hyde}. Here a generated explanation serves as input to both BM25 \cite{bm25} and E5-small-v2 \cite{e5,e5model}. Reciprocal Rank Fusion (RRF) combines their rankings \cite{rrf}. The stored evidence is a corpus passage selected from the resulting list.

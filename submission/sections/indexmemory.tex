@@ -1,0 +1,31 @@
+\section{Can an Earlier Request Improve the Document Index?}
+I tested whether feedback can recover a passage missing from a later top hundred. The experiment used the same 77 development questions and 100 histories at 50\% recurrence. All methods received the first passage accepted by the earlier majority panel, if any. For a unit document key $k_d$ and the set $H_d$ of accepted earlier request embeddings, I replaced the key by
+\[
+ k'_d=\frac{k_d+\bar h_d}{\lVert k_d+\bar h_d\rVert_2},
+ \qquad \bar h_d=|H_d|^{-1}\sum_{h\in H_d}h.
+\]
+Documents with no accepted requests retained their original keys. A multiple-key variant scored each document by the maximum cosine similarity over its original key and all associated request keys. To recover the exact top hundred, I rescored every potentially updated document alongside the original top 120. At most 13 documents could change per task in a history.
+
+I adapted Evolving Retrieval Memory (ERM) \cite{hu26erm} to a single batch. I split each stored Flash expansion at the first sentence boundary or newline. For the same accepted document, I retained units that increased cosine similarity to the earlier request, accumulated softmax-weighted gains and added the best two available units to the key before normalization. This adaptation omits iterative expansion, generation verification and the saturation loop. Its results cannot be directly compared with the original paper's nDCG@1.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\hline
+Automatic feedback, nDCG@10 & E5-small-v2 & BGE-large-en-v1.5\\
+\hline
+Original index & 7.26 & 17.71\\
+Matched insertion & 11.52 & 19.94\\
+Maximum over keys & 12.07 & 19.22\\
+Single-batch ERM adaptation & 12.45 & 20.76\\
+Mean request enrichment & 12.68 & 20.32\\
+\hline
+\end{tabular}
+\end{center}
+
+Mean enrichment gained 5.42 points on E5 ($[2.80,8.42]$) and 2.61 on BGE ($[0.81,4.82]$). Recall@100 rose by 3.33 and 1.87 percentage points. Against the ERM adaptation, the differences were $+0.23$ ($[-0.28,0.87]$) and $-0.44$ ($[-1.22,0.17]$). Rotating the accepted passages among accepted issues within each history reduced the gains by 3.74 and 4.33 points, respectively.
+
+\paragraph{Transfer and repeated feedback.}
+On the 230 previously reserved title histories with MiniLM feedback, mean enrichment moved E5 from 6.17 to 6.35 ($+0.18$, $[-0.24,0.79]$). Removing the title from the probe reduced the change to $+0.01$ ($[-0.52,0.67]$). The transfer experiment changed both the feedback source and the wording of historical requests.
+
+In a separate development simulation, each feedback draw returned the same listed passage with probability 0.75 and an unlisted passage otherwise. Requiring two of three independent draws to agree added 2.40 E5 points and 2.02 BGE points over one draw. This design favors agreement because all correct draws return the same document. Repeating the same possibly incorrect decision three times produced no gain by construction.

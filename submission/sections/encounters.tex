@@ -1,0 +1,16 @@
+\subsection{Does repeated feedback help?}
+I varied the number of earlier encounters per known issue while preserving the same 100 histories, 50\% recurrence and original E5 matching keys. The first encounter reused the original abbreviated request. For each later encounter I randomly omitted a quarter of its words, rounding down and removing at least one word when possible. I repeated BM25 retrieval and MiniLM review. A passage needed support from strictly more than half of all encounters, including abstentions in the denominator. These are correlated variants of one request. They cannot establish how independent users would behave.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/encounters.pdf}
+\caption{Change in nDCG@10 from DIVER-Retriever-4B across twelve tasks, with paired 95\% intervals. The label-guided simulation checks the first three candidates at each encounter. Two encounters require unanimity, whereas three require two votes.}
+\label{fig:encounters}
+\end{figure}
+
+The one-encounter score of 32.12 rose to 32.42 after ten encounters ($+0.30$, $[0.14,0.46]$). DIVER alone still led by 0.16 points. On recurring probes alone, the ten-encounter policy scored 32.21 versus 32.53 for DIVER ($-0.31$, $[-0.52,-0.11]$). Two encounters had the highest automatic point estimate (32.44 overall). No tested depth exceeded DIVER (Figure~\ref{fig:encounters}).
+
+Ten encounters exposed at least one listed candidate for 235 issues, up from 131. Yet the number of listed passages retained by automatic review fell from 74 of 579 to 51 of 251. The share of requests with a changed ranking fell from 9.89\% to 4.01\%. Randomly retaining the same expected fraction of original interventions within each task yielded 32.41. The ten-encounter advantage over this control was $+0.006$ points ($[-0.083,0.092]$), providing little evidence that voting selected better interventions.
+
+\paragraph{Independent-error simulation.}
+I separately fixed the original three candidates and assumed independent candidate reviews with 20\% false rejection and 20\% false acceptance. If the probability of selecting a particular passage at one encounter is $p$, its probability of winning after $m$ encounters is $\Pr[\mathrm{Binomial}(m,p)>m/2]$. Weighting the corresponding ranking changes by these probabilities gave 32.49 after one encounter and 32.97 after ten. This label-dependent calculation illustrates the importance of the error assumptions. The automatic study also varies the retrieved candidates, so the gap between experiments cannot isolate error correlation.

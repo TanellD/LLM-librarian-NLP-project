@@ -1,0 +1,14 @@
+\section{How Reliable Must Historical Feedback Be?}
+I simulated passage selection on the 1,384 shortened requests across all twelve tasks. The first twenty historical DIVER-Retriever-4B results contained at least one listed positive for 654 requests. Let $c$ be this coverage fraction within a task. With probability $p$ the simulated reviewer selects the first listed result if present. Otherwise, with probability $c$, the error branch selects the first unlisted result. More precisely, the selection probabilities on request $i$ are $p\,\mathbf{1}\{\text{covered}_i\}$ for a listed result and $(1-p)c$ for an unlisted result. The remainder is abstention. Across the task the expected acceptance rate is $c$ and the listed share of expected acceptances is $p$. I averaged the two endpoints analytically. This model uses benchmark labels, including for identifying errors. Unlisted results may be relevant.
+
+After an E5-small-v2 match with margin at least 0.03, the selected passage moves to first place only if already in the current top hundred. The baseline uses published reasoning-query DIVER-Retriever-4B rankings. The stronger control also fuses the current original-query top twenty as in the preceding DIVER comparison. Neither control needs history.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/feedback_precision.pdf}
+\caption{Simulated historical feedback at 50\% recurrence. Horizontal lines show the corresponding memory-free scores. Shading adds pointwise paired 95\% intervals for gains to each fixed baseline. The straight lines follow from the mixture model.}
+\end{figure}
+
+The estimated break-even precision was 25.8\% against the reasoning-query baseline and 41.3\% against the stronger control when adding memory only to the former. Restricting errors to requests containing a listed result raised these estimates to 34.3\% and 48.1\%. At 60\% precision the main simulation scored 34.36 versus 33.39 for the stronger control (paired difference $+0.98$, 95\% interval $0.49$ to $1.46$). Adding feedback directly to the stronger control at 50\% precision raised its score to 34.46 (gain $1.07$, interval $0.81$ to $1.33$).
+
+The observed DeepSeek V4.1 Flash decisions on three BM25 candidates scored 32.40 against 32.58 without memory. They used a different candidate pool and accepted only 117 passages, of which 14 were listed. The simulation therefore provides a target for a future reviewer study. It does not establish that an automatic reviewer achieves the simulated gains. All thresholds are exploratory and conditional on the candidate pool, recurrence, error model and fixed histories.
