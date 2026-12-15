@@ -33,3 +33,6 @@ jobs:
       - run: python scripts/diver_skip.py --check
       - run: python scripts/reuse_gate.py --check
       - run: python scripts/paired12.py --check
+      - run: python scripts/index_memory.py --check
+      - run: python scripts/index_transfer.py --check
+      - run: python scripts/index_repeats.py --check

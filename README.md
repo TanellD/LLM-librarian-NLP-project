@@ -6,6 +6,8 @@ I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions
 
 ## Run the paper replay
 
+The [document enrichment experiment](results/index-memory-v1/README.md) evaluates full-corpus key updates, multiple representations and a single-batch adaptation of Evolving Retrieval Memory with two frozen encoders.
+
 The [12-task DIVER comparison](results/diver12-v1/README.md) tests historical DIVER rankings on full repeats, shortened requests and 77 paraphrases. At 50% recurrence, the average change was +0.30 points on full repeats and −0.27 on shortened requests. The full-repeat result trailed exact caching.
 
 ![DIVER score changes by BRIGHT task and historical wording](results/figures/paired12.svg)
