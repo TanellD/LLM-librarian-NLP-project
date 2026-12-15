@@ -1,5 +1,7 @@
 # Matched historical requests on the 77 and 230 question sets
 
+The [passage aggregation experiment](support.md) tests rank weighting, agreement, repeated requests and reranking current DIVER results.
+
 **Main finding.** DIVER's historical rankings helped both smaller retrievers. Attaching the first result to a historical question raised E5 by 2.52 [1.23, 3.91] and BGE by 1.69 [0.63, 2.88] on the 230 questions. Recall@100 rose by 1.73 and 0.80 percentage points. DIVER's first result was listed for 44 of 230 questions, compared with five for BM25. MiniLM accepted 88 BM25 candidates, four listed. Batched Flash accepted 30, none listed. Unlisted passages may still be relevant. Since systems vary in selection rate and candidate source, these comparisons do not isolate reviewer accuracy.
 
 I used the same shortening rule and historical policies for both sets. Each earlier request contains the first half of the words rounded up, capped at 24. The probe is the complete original. Each of the three domains contributes equally to nDCG@10 (0 to 100), with 100 histories per split and 50% recurrence. The datasets have been analysed before. These are exploratory comparisons.

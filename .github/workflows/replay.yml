@@ -39,3 +39,4 @@ jobs:
       - run: python scripts/matched_index.py --check
       - run: python scripts/ten_keys.py --check
       - run: python scripts/paraphrase_keys.py --check
+      - run: python scripts/passage_support.py --check
