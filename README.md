@@ -1,5 +1,7 @@
 # LLM Librarian
 
+The [six-question DIVER-v3 pilot](results/diver-v3-pilot/README.md) ran both expansion rounds, hybrid retrieval and two 32B rerankers. One promotion reduced nDCG@10. The pilot measures feasibility and cannot establish a general effect.
+
 The [pipeline comparison](results/pipeline-v1/README.md) follows the 0.06 matching margin through retrieval, a smaller reranking study and an extractive reader. More questions received a relevant passage in the top two. Answer overlap showed no clear improvement.
 
 When a question returns in different words, can a retriever reuse evidence from the first encounter?

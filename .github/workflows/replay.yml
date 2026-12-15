@@ -49,3 +49,4 @@ jobs:
       - run: python scripts/score_pro_pilot.py --check
       - run: python scripts/promotion_value.py --check
       - run: python scripts/pipeline.py --check
+      - run: python scripts/score_diver_v3.py --check
