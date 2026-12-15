@@ -1,0 +1,11 @@
+# Local reviewer protocol
+
+The primary policy reuses the earlier MS MARCO MiniLM-L6-v2 rule. On the abbreviated historical query it selects the largest logit from DIVER-Retriever-4B's top 20 if positive. The current ranking is the published reasoning-query DIVER top 100. Only after a semantic match (E5-small-v2 margin 0.03), move the selected document to rank one if already in the current pool. The primary outcome is paired change in equally task-weighted nDCG@10 × 100 on 100 half-domain histories at 50% recurrence. Compare with no feedback and MiniLM on three BM25 candidates. Report pooled listed fraction, acceptance, actual ranking changes, recurring and unfamiliar effects separately.
+
+Secondary comparisons use just the first three DIVER candidates, logit cutoffs 2, 4, 6 and 8, an additional margin of 2 over the next logit, and agreement between MiniLM and the first DIVER candidate. Also evaluate the same operations on top of original-query plus reasoning-query rank fusion. An ungated first DIVER result is a control. These are exploratory comparisons on previously used data. No threshold is selected using the evaluation labels.
+
+Use official relevance labels only for evaluation. A listed passage is a proxy for useful feedback. Unlisted passages may be relevant. No issue identifiers are used by the matcher. The precision simulation assumed 654 expected acceptances with a specific error mechanism, so individual thresholds from that study do not guarantee gains here.
+
+## Separate exploratory transfer test
+
+After seeing early results for the first four tasks, I added supervised passage selection. Fit a logistic regression on historical candidates and binary BRIGHT labels in the other eleven tasks. Evaluate only on the omitted task. Use historical DIVER and MiniLM ranks, MiniLM score and gap, and whether the passage also appeared in the earlier BM25 top three. No current rankings or test-task labels enter the predictor. Select the largest predicted probability at a cutoff of 0.60, with 0.30, 0.40 and 0.50 as sensitivity checks. Compare with the same procedure using only DIVER rank. The benchmark tasks may share content and have all been examined previously. This test measures cross-task transfer conditional on training labels, not independent validation.

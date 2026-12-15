@@ -41,3 +41,4 @@ jobs:
       - run: python scripts/paraphrase_keys.py --check
       - run: python scripts/passage_support.py --check
       - run: python scripts/feedback_precision.py --check
+      - run: python scripts/diver_review.py --check

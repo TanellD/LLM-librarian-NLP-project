@@ -6,6 +6,8 @@ I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions
 
 ## Run the paper replay
 
+The [offline MiniLM review](results/diver-review-v1/README.md) tests the top 20 historical DIVER candidates on 1,384 shortened BRIGHT questions across 12 tasks. It compares observed selections with the [simulated feedback thresholds](results/diver12-v1/precision.md).
+
 The [matched index comparison](results/matched-index-v1/README.md) tests how the same historical sources transfer across 77 development and 230 previously reserved questions, including controls with equal access to historical passages.
 
 The [document enrichment experiment](results/index-memory-v1/README.md) evaluates full-corpus key updates, multiple representations and a single-batch adaptation of Evolving Retrieval Memory with two frozen encoders.
