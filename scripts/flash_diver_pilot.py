@@ -2,12 +2,11 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
-import re
 import requests
 import pyarrow.parquet as pq
 from flash_review import MODEL, PRICE_HASH, INPUT, OUTPUT, digest, getkey
 from paired12 import ROOT, DEST, TASKS, CACHE, read, save, sha, abbreviate
-from score_flash_diver import indices
+from score_flash_diver import indices, parse
 
 WORK = ROOT/"runs/flash-diver-pilot"
 OUT = ROOT/"results/flash-diver-pilot"
@@ -42,12 +41,6 @@ def prepare(*,remaining=False):
     print("bytes",sum(len(p["payload"]) for p in packets),"max",max(len(p["payload"]) for p in packets),
           "reserve USD",sum(p["reserve"] for p in packets)/1e9,flush=True)
     return packets
-
-
-def parse(text):
-    if not re.fullmatch(r"(?:[0-9]|1[0-9]|20)",text.strip()):
-        raise ValueError("Expected one choice")
-    return int(text)
 
 
 CAP = 2_000_000_000

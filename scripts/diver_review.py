@@ -47,7 +47,7 @@ def attribution(rows,selected,choices,known,delta):
     return dict(ranks=buckets,components=parts)
 
 
-def evaluate(rows,choices,known,picks):
+def evaluate(rows,choices,known,picks,*,split_effects=False):
     raw = np.array([ndcg(r["pool"],r["gold"]) for r in rows])
     base = contributions(raw,known,.5)
     results = {}
@@ -70,6 +70,9 @@ def evaluate(rows,choices,known,picks):
                              helped=int((v>1e-10).sum()),hurt=int((v< -1e-10).sum()))
         if name=="top20_0":
             results[name].update(attribution(rows,selected,choices,known,delta))
+            if split_effects:
+                results[name]["split_effects"] = (contributions(delta,known,1.),
+                                                   contributions(delta,known,0.))
     return base,results
 
 

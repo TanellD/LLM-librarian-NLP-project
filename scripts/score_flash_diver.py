@@ -1,11 +1,22 @@
 """Estimate the complete-policy effect by sampling historical sources, not probes."""
 import argparse
+import re
 from paired12 import ROOT, DEST, TARGET, TASKS, read, save, np, match, ndcg, contributions, paired
 from diver_review import policies, OUT as LOCAL
 from librarian.memory import promote
 from hashlib import sha256
 
 OUT = ROOT/"results/flash-diver-pilot"
+
+
+def parse(text):
+    value = text.strip()
+    # Explanations may mention passage IDs. Only allow a final explicit abstention.
+    if value.endswith("\n\n0") and not re.search(r"(?m)^\s*\d+\s*$",value[:-3]):
+        return 0
+    if not re.fullmatch(r"(?:[0-9]|1[0-9]|20)",value):
+        raise ValueError("Expected one choice")
+    return int(value)
 
 
 def indices(d,keys):

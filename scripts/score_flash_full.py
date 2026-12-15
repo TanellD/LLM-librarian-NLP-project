@@ -2,7 +2,7 @@
 import argparse
 from diver_review import OUT as LOCAL, evaluate, policies
 from paired12 import ROOT, DEST, TARGET, TASKS, read, save, np, match, paired, fuse
-from score_flash_diver import OUT as PILOT, indices
+from score_flash_diver import OUT as PILOT, indices, source_effects
 
 OUT = ROOT/"results/flash-diver-full"
 
@@ -42,13 +42,18 @@ def task(d,pilot,additional,exclude):
                  listed=sum(x in r["gold"] for x,r in zip(flash,rows,strict=True)))
     vectors = {}
     for label,rs in (("base",rows),("fusion",fused)):
-        base,results = evaluate(rs,matches,known,picks)
+        base,results = evaluate(rs,matches,known,picks,split_effects=True)
         f = results["top20_0"]
         delta = f.pop("per_query")
+        repeat,new = f.pop("split_effects")
+        np.testing.assert_allclose(delta,(repeat+new)/2,atol=1e-10)
+        # Independently sum the same changes by historical source, as in the pilot.
+        source = source_effects(rs,matches,known,flash,range(n))
+        np.testing.assert_allclose(source.mean(axis=0),[repeat.mean(),new.mean()],atol=1e-10)
         diff = delta-results["mini"]["per_query"]
         stats[label] = dict(**f,baseline=base.mean(),mini=results["mini"]["score"],
                             vs_mini=diff.mean(),ci=paired([delta]))
-        vectors[label] = (delta,diff)
+        vectors[label] = (delta,diff,repeat,new,base)
     return stats,vectors
 
 
@@ -61,11 +66,23 @@ def summarize(pilot,additional,exclude):
         row = {k:np.mean([s[k] for s in rs]) for k in ("baseline","score","gain","recurring",
                 "unfamiliar","mini","vs_mini","changed_pct")}
         row["ci"] = paired([g[label][0] for g in vecs])
+        row["recurring_ci"] = paired([g[label][2] for g in vecs])
+        row["unfamiliar_ci"] = paired([g[label][3] for g in vecs])
+        row["helped"] = sum(s["helped"] for s in rs)
+        row["hurt"] = sum(s["hurt"] for s in rs)
         row["vs_mini_ci"] = paired([g[label][1] for g in vecs])
         row["components"] = {k:np.mean([s["components"][k] for s in rs]) for k in rs[0]["components"]}
         row["ranks"] = {b:{k:sum(s["ranks"][b][k] for s in rs) for k in ("n","listed")}
                         for b in rs[0]["ranks"]}
         result[label] = row
+    gaps = [g["base"][4]+g["base"][0]-g["fusion"][4] for g in vecs]
+    result["vs_fusion_without_memory"] = dict(gain=np.mean([g.mean() for g in gaps]),ci=paired(gaps))
+    # Sensitivity to task composition, separate from within-task question resampling.
+    effects = {d:v["base"][0] for d,(_,v) in records.items()}
+    result["task_resample_ci"] = paired([np.array([v.mean() for v in effects.values()])])
+    for d,(s,_) in records.items():
+        rest = [v for k,v in effects.items() if k!=d]
+        s["without_task"] = dict(gain=np.mean([v.mean() for v in rest]),ci=paired(rest))
     result["tasks"] = dict(zip(TASKS,stats))
     return result
 
@@ -81,6 +98,11 @@ def run():
     for k in ("base","fusion"):
         np.testing.assert_allclose(full[k]["mini"],reference[k]["top20_0"]["score"],atol=1e-10,rtol=0)
     assert full["accepted"]-rest["accepted"]==79 and full["listed"]-rest["listed"]==32
+    for report in (full,rest):
+        for k in ("base","fusion"):
+            ranks = report[k]["ranks"]
+            assert sum(r["n"] for r in ranks.values())==report["accepted"]
+            assert sum(r["listed"] for r in ranks.values())==report["listed"]
     return dict(full=full,remaining=rest,usage={k:sum(v[k] for v in record["votes"]) for k in ("input","output")})
 
 

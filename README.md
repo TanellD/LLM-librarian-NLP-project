@@ -2,7 +2,9 @@
 
 When a question returns in different words, can a retriever reuse evidence from the first encounter?
 
-I extend [BRIGHT](https://brightbenchmark.github.io/) with **77 paired questions and 100 simulated histories**. Librarian matches an incoming query to an earlier issue and moves one accepted passage to the front when the match is confident. The experiment varies both how often issues recur and how reliably earlier evidence is selected.
+I extend [BRIGHT](https://brightbenchmark.github.io/) with **1,384 shortened/full pairs across 12 tasks**, plus a reworded variant for 77 issues. Librarian matches an incoming query to an earlier issue and moves one accepted passage to the front when the match is confident. The experiment varies both how often issues recur and how reliably earlier evidence is selected.
+
+At 50% recurrence, [offline DeepSeek V4.1 Flash review](results/flash-diver-full/README.md) raised reasoning-query DIVER-Retriever-4B from **32.58 to 32.99** nDCG@10 (paired gain +0.41, 95% interval +0.10 to +0.74). The comparison with two current rankings fused was inconclusive. These are recurring-workload results, separate from the standard BRIGHT leaderboard.
 
 ## Run the paper replay
 
