@@ -71,7 +71,13 @@ def send(job,work=WORK,model=MODEL,input_rate=INPUT,output_rate=OUTPUT):
         r = requests.post("https://router.cheap/v1/chat/completions",data=p["payload"],
                           headers={"Content-Type":"application/json","Authorization":"Bearer "+token},
                           timeout=(10,180),allow_redirects=False)
-        r.raise_for_status()
+        if not r.ok:
+            try:
+                err = r.json().get("error",{})
+                message = str(err.get("message","")) if isinstance(err,dict) else ""
+            except (ValueError,AttributeError):
+                message = ""
+            raise RuntimeError((r.status_code,ascii(message.replace(token,"[redacted]")[:360])))
         obj = r.json()
         c = obj["choices"][0]
         usage = obj["usage"]

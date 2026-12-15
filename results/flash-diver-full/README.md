@@ -23,6 +23,8 @@ Flash selected 833 passages and 271 were listed positives (32.5%). Of these, 126
 
 ## Uncertainty
 
+An [exploratory rank filter](rank_gate.json) kept Flash choices only when the earlier DIVER ranking placed them in the top three. The listed share rose to 182/461 (39.5%) versus 89/372 (23.9%) for discarded choices. The mean score fell to 32.79, a difference of −0.204 [−0.449, +0.024] versus keeping all Flash choices. Excluding the pilot produced a similar difference of −0.223 [−0.494, +0.022]. The reviewer still saw twenty candidates, so the filter saves no review tokens. Run `python scripts/flash_rank_gate.py --check` for this comparison.
+
 Task-macro scores weight the twelve tasks equally and multiply nDCG@10 by 100. Intervals use 10,000 paired question resamples within tasks, holding the 100 histories and model responses fixed. Task intervals are pointwise. Seven tasks improved. Omitting Sustainable Living reduced the mean gain to +0.15 [−0.15, +0.46]. Resampling whole tasks instead gave [−0.29, +1.16]. Generalization to other tasks is uncertain.
 
 ## Verification and cost

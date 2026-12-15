@@ -26,19 +26,33 @@ def plan():
     return sorted(packets,key=lambda p:-p["reserve"])
 
 
-def execute(packets):
+def execute(packets,retry_denied=False):
     WORK.mkdir(parents=True,exist_ok=True)
     markers = {WORK/f"{i:03d}.sent":i for i in range(120)}
     if len(packets)!=120 or not set(WORK.glob("*.sent")).issubset(markers):
         raise RuntimeError("Unexpected reservations")
+    denied = {i for path,i in markers.items() if path.exists() and not path.with_suffix(".json").exists()}
+    if denied and (not retry_denied or denied!={0,119}):
+        raise RuntimeError("Check the two source denials and pricing before explicitly retrying")
+    retry = WORK/"after-routing-change"
+    if denied:
+        retry.mkdir(exist_ok=True)
+    if any(p.name not in {f"{i:03d}.sent" for i in denied} for p in retry.glob("*.sent")):
+        raise RuntimeError("Unexpected retry reservation")
+    def folder(i):
+        return retry if i in denied else WORK
+    for i in denied:
+        if read(WORK/f"{i:03d}.sent")!=dict(sha=packets[i]["sha"],reserve=packets[i]["reserve"]):
+            raise RuntimeError("Original reservation mismatch")
+    prior = sum(packets[i]["reserve"] for i in denied)
     def review(i):
-        return send((i,packets[i]),WORK,MODEL,INPUT,OUTPUT)
-    done = {i:review(i) for path,i in markers.items() if path.exists()}
+        return send((i,packets[i]),folder(i),MODEL,INPUT,OUTPUT)
+    done = {i:review(i) for i in markers.values() if (folder(i)/f"{i:03d}.sent").exists()}
     pending = [i for i in range(120) if i not in done]
     verify_price(MODEL,PRICE_HASH)
     with ThreadPoolExecutor(6) as pool:
         while pending:
-            spent = sum(v["input"]*INPUT+v["output"]*OUTPUT for v in done.values())
+            spent = prior+sum(v["input"]*INPUT+v["output"]*OUTPUT for v in done.values())
             batch = pending[:6 if done else 1]
             while batch and spent+sum(packets[i]["reserve"] for i in batch)>CAP:
                 batch.pop()
@@ -53,8 +67,9 @@ def execute(packets):
 if __name__=="__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--paid-pilot",action="store_true")
+    cli.add_argument("--retry-source-denials",action="store_true")
     args = cli.parse_args()
     packets = plan()
     print("Pro pilot validated",len(packets))
     if args.paid_pilot:
-        execute(packets)
+        execute(packets,args.retry_source_denials)
