@@ -36,3 +36,5 @@ jobs:
       - run: python scripts/index_memory.py --check
       - run: python scripts/index_transfer.py --check
       - run: python scripts/index_repeats.py --check
+      - run: python scripts/matched_index.py --check
+      - run: python scripts/ten_keys.py --check

@@ -101,7 +101,7 @@ class Index:
         hits = self.relevant[self.indices,positions]
         return np.stack([100*(hits[:,:10]@DISCOUNT)/self.ideal,100*hits.sum(axis=1)/self.total])
 
-    def apply(self,hist,selected,method,choices):
+    def apply(self,hist,selected,method,choices,weights=None):
         scores = self.scores.copy()
         if method in ("matched","restricted"):
             for i,j in enumerate(choices):
@@ -115,9 +115,17 @@ class Index:
                 if selected[j] is not None:
                     updates[self.ids[selected[j]]].append(int(j))
             for col,queries in updates.items():
-                key = (method,col,tuple(sorted(queries)))
+                queries.sort()
+                strength = tuple(weights[j] for j in queries) if weights is not None else ()
+                key = (method,col,tuple(queries),strength)
                 if key not in self.cache:
-                    self.cache[key] = evolve(self.g,self.s,self.spans,self.offset+col,queries,method)
+                    if method=="weighted":
+                        if len(strength)!=len(queries):
+                            raise ValueError("Missing evidence weights")
+                        self.cache[key] = cosine_sum(self.g,self.s,[self.offset+col]+queries,
+                            [1]+[w/len(queries) for w in strength])
+                    else:
+                        self.cache[key] = evolve(self.g,self.s,self.spans,self.offset+col,queries,method)
                 scores[:,col] = np.where(self.allowed[:,col],self.cache[key],-np.inf)
         return self.metrics(scores)
 
