@@ -53,14 +53,14 @@ def reserve(packets):
     return total
 
 
-def verify_price():
+def verify_price(model=MODEL,price_hash=PRICE_HASH):
     prices = requests.get("https://router.cheap/api/pricing",timeout=20,allow_redirects=False).json()
-    entry = next(r for r in prices["data"] if r["model_name"]==MODEL)
-    if prices["group_ratio"]["default"]!=1 or digest(json.dumps(entry,sort_keys=True).encode())!=PRICE_HASH:
+    entry = next(r for r in prices["data"] if r["model_name"]==model)
+    if prices["group_ratio"]["default"]!=1 or digest(json.dumps(entry,sort_keys=True).encode())!=price_hash:
         raise RuntimeError("Pricing changed")
 
 
-def send(job,work=WORK):
+def send(job,work=WORK,model=MODEL,input_rate=INPUT,output_rate=OUTPUT):
     i,p = job
     target = work/f"{i:03d}.json"
     marker = work/f"{i:03d}.sent"
@@ -81,9 +81,9 @@ def send(job,work=WORK):
     if read(marker)!=dict(sha=p["sha"],reserve=p["reserve"]) or not target.exists():
         raise RuntimeError("Unresolved previous attempt, no automatic retry")
     out = read(target)
-    if out["sha"]!=p["sha"] or out["model"]!=MODEL or out["finish"]!="stop":
+    if out["sha"]!=p["sha"] or out["model"]!=model or out["finish"]!="stop":
         raise RuntimeError("Invalid model or reply")
-    if out["input"]*INPUT+out["output"]*OUTPUT>p["reserve"]:
+    if out["input"]*input_rate+out["output"]*output_rate>p["reserve"]:
         raise RuntimeError("Reservation exceeded")
     return dict(key=p["key"],sha=p["sha"],choice=parse(out["text"]),
                 input=out["input"],output=out["output"])
