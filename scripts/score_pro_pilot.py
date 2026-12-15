@@ -33,7 +33,7 @@ def comparison(flash,pro):
     result = {}
     for policy in ("flash","pro","abstain","below_three","confirm"):
         selected = {}
-        calls = peak = 0
+        calls = peak = pro_input = pro_output = 0
         for k,f in flash.items():
             p = pro[k]
             choice,use = pick(policy,f["choice"],p["choice"])
@@ -42,7 +42,10 @@ def comparison(flash,pro):
                 peak += 600*f["input"]+2400*f["output"]
             if use:
                 calls += 1
-                peak += 1320*p["input"]+3960*p["output"]
+                pro_input += p["input"]
+                pro_output += p["output"]
+                # Last Resort lists a 9x balance multiplier for the Pro alias.
+                peak += 9*(1320*p["input"]+3960*p["output"])
         outcomes = np.array([[(int(bool(selected[k])),int(selected[k] in gold[k]))
                               for k in sorted(selected) if k.startswith(d+":")] for d in TASKS])
         counts = sum(outcomes[j,draws[j]].sum(1) for j in range(12))
@@ -54,7 +57,8 @@ def comparison(flash,pro):
             ref = vectors
             ref_ratios = ratios
         row = dict(accepted=accepted,listed=listed,precision=listed/accepted if accepted else None,
-                   pro_calls=calls,peak_usd=peak/1e9,
+                   pro_calls=calls,pro_input=pro_input,pro_output=pro_output,
+                   peak_balance=peak/1e9,off_peak_balance=peak/2e9,
                    eligible=sum(s["flash"]["eligible"] for s in stats),
                    eligible_listed=sum(s["flash"]["eligible_listed"] for s in stats))
         if accepted:
@@ -73,6 +77,8 @@ def run():
     def votes(path,model):
         a = read(path/"votes.json")
         assert a["model"]==model and len(a["votes"])==120
+        if path==OUT:
+            assert a["served_by_model"]=="deepseek-v4-pro" and a["source"]=="deepseek-lastresort"
         return {v["key"]:v for v in a["votes"]}
     return comparison(votes(FLASH,"deepseek-v4.1-flash"),votes(OUT,"deepseek-v4-pro-0813"))
 
@@ -87,4 +93,4 @@ if __name__=="__main__":
     else:
         save(OUT/"summary.json",result)
     for k,r in result.items():
-        print(k,r["listed"],r["accepted"],r["small_base"],r["peak_usd"])
+        print(k,r["listed"],r["accepted"],r["small_base"],r["peak_balance"])

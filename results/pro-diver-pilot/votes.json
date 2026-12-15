@@ -1,0 +1,847 @@
+{
+  "model": "deepseek-v4-pro-0813",
+  "served_by_model": "deepseek-v4-pro",
+  "source": "deepseek-lastresort",
+  "votes": [
+    {
+      "key": "sustainable_living:67",
+      "sha": "0812b2a27509dc107ce9f90e085f6677f4e60e6210d35cd5dde1248ebc45f352",
+      "choice": 0,
+      "input": 37303,
+      "output": 1493
+    },
+    {
+      "key": "stackoverflow:3",
+      "sha": "00576a0e77ec7ddfba2360027acc2d11c83ead9ad4e0e15a3240e13b5917ed17",
+      "choice": 0,
+      "input": 25638,
+      "output": 2526
+    },
+    {
+      "key": "earth_science:50",
+      "sha": "0e70548a5cb941d5bc906cb189650b0a5687c2a044e6947ef03337289b0bd279",
+      "choice": 0,
+      "input": 14457,
+      "output": 500
+    },
+    {
+      "key": "psychology:74",
+      "sha": "19605924a6dce9668132d1bfee1afa5e82b2847cb92d0cd77a5b21982a5f948e",
+      "choice": 2,
+      "input": 13820,
+      "output": 649
+    },
+    {
+      "key": "stackoverflow:70",
+      "sha": "6c76b47ee93eaf26fec44ab8fc9fa70a748b15e0d97f1eabc9b9a3667dc94873",
+      "choice": 1,
+      "input": 14979,
+      "output": 3986
+    },
+    {
+      "key": "economics:64",
+      "sha": "cb57b5294ae4a26c73a46910b93d97cd28465a7733a0eac2f3b7dcefb145855c",
+      "choice": 10,
+      "input": 15133,
+      "output": 12227
+    },
+    {
+      "key": "earth_science:90",
+      "sha": "cabc9ad1776aeb139acd750e659ae69c5227d671bcd1507751c1e43b107fa4da",
+      "choice": 1,
+      "input": 11697,
+      "output": 738
+    },
+    {
+      "key": "psychology:97",
+      "sha": "bd93b5663df6fe462f528e71df4c1338d3cd566146c5ee26af905191f4d799e8",
+      "choice": 1,
+      "input": 13667,
+      "output": 2002
+    },
+    {
+      "key": "stackoverflow:98",
+      "sha": "4af55cf738230765baca8674a66cb5e459e633cf7cdcc4cb2b2cebe7affad6b2",
+      "choice": 14,
+      "input": 16103,
+      "output": 899
+    },
+    {
+      "key": "earth_science:10",
+      "sha": "521fea377834026ca35ac99f6b752c7a2fc837d0b5bf97eb0104e4f19e9c4336",
+      "choice": 1,
+      "input": 10828,
+      "output": 236
+    },
+    {
+      "key": "stackoverflow:75",
+      "sha": "8f536b378db1eacc660e4c483a332f81b8eca40b1654a6037b3bc5ad30c76085",
+      "choice": 11,
+      "input": 13705,
+      "output": 759
+    },
+    {
+      "key": "earth_science:93",
+      "sha": "1b802712afaab29e7b54a84e219fea66d4951230787238f421eb5a364cf3d4b6",
+      "choice": 12,
+      "input": 10630,
+      "output": 1563
+    },
+    {
+      "key": "psychology:44",
+      "sha": "33f0dd4fad7eeec5af532cc10fdcfa5da614bf4d2905213cd9fe0fcffdb7ffa9",
+      "choice": 2,
+      "input": 12238,
+      "output": 136
+    },
+    {
+      "key": "biology:4",
+      "sha": "20234ed22dbd235c50c1784e4dbfa4ad44415c3c990a8cb5b27f3f32af9c783f",
+      "choice": 2,
+      "input": 9057,
+      "output": 2368
+    },
+    {
+      "key": "psychology:7",
+      "sha": "dfce7b97dc7b98e9a762d9a563c0beca762c1ef4aaf0c64d7d518ef3b18101f9",
+      "choice": 13,
+      "input": 11347,
+      "output": 7300
+    },
+    {
+      "key": "leetcode:77",
+      "sha": "eacc481812902658d96ab7ee3203bf3aee38c433150f6f3f27e606b3cb91140e",
+      "choice": 1,
+      "input": 12486,
+      "output": 241
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_maxku/signalprocessing11-nyquist.json",
+      "sha": "79b35e60081dccc7796243651590b5c15f6199c195f857cd2e2f710ef25a2db9",
+      "choice": 0,
+      "input": 14094,
+      "output": 870
+    },
+    {
+      "key": "biology:86",
+      "sha": "e25f49ffd79b9653af259075f6a173f71363103907d1980bcbe140a83d432249",
+      "choice": 0,
+      "input": 7905,
+      "output": 2347
+    },
+    {
+      "key": "stackoverflow:96",
+      "sha": "93b8ad9931abbaa3cd84bf60acbae24ebbf25676f99bc1c7f6bf14165b59d789",
+      "choice": 11,
+      "input": 10724,
+      "output": 481
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_mingyin/series2.json",
+      "sha": "1d6d4e750775b97dc4318d2a42a4834298d358e24771d292f748a94cad62ec6f",
+      "choice": 0,
+      "input": 12114,
+      "output": 548
+    },
+    {
+      "key": "economics:102",
+      "sha": "390be6c7c70bc121ace454298cbd92713da96536347cc99b00da60b201b1c52c",
+      "choice": 13,
+      "input": 8837,
+      "output": 4249
+    },
+    {
+      "key": "leetcode:42",
+      "sha": "dd48000f99903976b6b073f49e01fdce30c21fb5b5c64f3f7c154863292bf000",
+      "choice": 0,
+      "input": 10693,
+      "output": 3576
+    },
+    {
+      "key": "aops:aops_2002_AIME_I_Problems/Problem_6",
+      "sha": "ba0a9b839d1a66eae1ab325a87b383964717ed662d235be61296c4aa58f3e5a2",
+      "choice": 0,
+      "input": 12969,
+      "output": 348
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_jianyu_xu/Multinomial_4.json",
+      "sha": "5dc9c9a54fc8aeeb6bfef8292aa9e1c7c8aa3a6d3708dd93c6715c1e275535cf",
+      "choice": 2,
+      "input": 11082,
+      "output": 410
+    },
+    {
+      "key": "aops:aops_2023_AIME_II_Problems/Problem_9",
+      "sha": "34d3a3e26ae54a147ffe4dcdca6c2aeaaca8938eb1f3e0acf1ac599b379e6156",
+      "choice": 1,
+      "input": 11602,
+      "output": 477
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_jianyu_xu/pigeonhole_4.json",
+      "sha": "35b9498ea95681739675f6f9760b687685db9d01cff442290870d01faab75b0f",
+      "choice": 13,
+      "input": 9644,
+      "output": 3737
+    },
+    {
+      "key": "economics:15",
+      "sha": "0fd530a39750a6064603de741886443b3569879d60722b690d99a6e675a7ab4f",
+      "choice": 4,
+      "input": 7313,
+      "output": 1082
+    },
+    {
+      "key": "leetcode:66",
+      "sha": "d5578ea9e1abd85d6d84ce995f33eb17b61cf89228cc0f0e632fb6498ab263d3",
+      "choice": 1,
+      "input": 8550,
+      "output": 483
+    },
+    {
+      "key": "leetcode:3",
+      "sha": "5bbdedb58319ab8d8448d11bdbce758b5b5af780c156dae5c31d4738aafbc3dd",
+      "choice": 1,
+      "input": 8881,
+      "output": 101
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_maxku/ipnetwork13-hammingdist.json",
+      "sha": "422c1bf78ceda9e0bb25d23d8f4ab39ebe7e47d33c5b837424b1fe3fdce0c129",
+      "choice": 0,
+      "input": 9329,
+      "output": 982
+    },
+    {
+      "key": "sustainable_living:84",
+      "sha": "dbe2974c4a0cd1b8b547b5196b33391ae1cf81c837c9a5e1d4aab13970f0295f",
+      "choice": 2,
+      "input": 6659,
+      "output": 410
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_wenhuchen/Liouville\u2019s_theorem2.json",
+      "sha": "657a8ff143114e79e95793083641449248e2e07943453d8af4898e431d592223",
+      "choice": 0,
+      "input": 9269,
+      "output": 600
+    },
+    {
+      "key": "leetcode:82",
+      "sha": "b03501a53a4aaa9a81dc6fe3fe1f788c3259bec6be17367c26ee30765bdc6a7e",
+      "choice": 0,
+      "input": 7591,
+      "output": 271
+    },
+    {
+      "key": "stackoverflow:104",
+      "sha": "7a26cf440b9e33eaa9c6fa743301b548961e9008498028419b79ed8651c2eea5",
+      "choice": 0,
+      "input": 7857,
+      "output": 680
+    },
+    {
+      "key": "psychology:62",
+      "sha": "eff49cb3a777137b1c3655d90d18e9648d79f8c4a215f3d9dea177ca78db4d5c",
+      "choice": 7,
+      "input": 7446,
+      "output": 2360
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_panlu/rigid-body3.json",
+      "sha": "db726c6b15d48724b151b76d4580e4a92b5680c5ffa00c09aae6681fea9f0f4e",
+      "choice": 0,
+      "input": 9126,
+      "output": 224
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_mingyin/Fundamental-Theorem-of-Calculus3.json",
+      "sha": "c4ec6524f5633e98b495e51a2267b02922be1faadfb799e2b51c3e3af86f5906",
+      "choice": 0,
+      "input": 8957,
+      "output": 774
+    },
+    {
+      "key": "leetcode:8",
+      "sha": "e787b2739b89442b562d407c66e47aafdaed47a09c369a9b024b117b4aa23131",
+      "choice": 1,
+      "input": 7552,
+      "output": 4289
+    },
+    {
+      "key": "sustainable_living:19",
+      "sha": "c69b9cf3b17009a577ed0820032c63904794d443bc61ae564d1a564f4352f718",
+      "choice": 12,
+      "input": 6246,
+      "output": 6645
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_jianyu_xu/Multinomial_1.json",
+      "sha": "ddd0a79e6e1790d805011c025bc32f3aa1e33c708b99adf782469f86e69f5915",
+      "choice": 0,
+      "input": 9059,
+      "output": 232
+    },
+    {
+      "key": "stackoverflow:61",
+      "sha": "8efdddc9925b36b23e9664d55e38d2ba7ed9f19dd99eaf94099158f0bef525bb",
+      "choice": 14,
+      "input": 7469,
+      "output": 4477
+    },
+    {
+      "key": "psychology:14",
+      "sha": "fcc4963d1274f407f3487b80fa1d84a5c28534787087d63937bf4d4fde7719ca",
+      "choice": 1,
+      "input": 6026,
+      "output": 1848
+    },
+    {
+      "key": "stackoverflow:109",
+      "sha": "7a8e41f9d4afd2f9d6d35b201c4545a2dbc56493fffb28182a1fb7c836974cb1",
+      "choice": 9,
+      "input": 7895,
+      "output": 4880
+    },
+    {
+      "key": "economics:24",
+      "sha": "da04d903fedbbf7ed1f738525c499d9888b33496fb1e4978b3e30760e6d51f73",
+      "choice": 6,
+      "input": 6769,
+      "output": 1562
+    },
+    {
+      "key": "aops:math_train_geometry_317",
+      "sha": "69a6983b18b6663a4f7d7fe0c92a64b0b7290c2099190f5ce0c3810e8f3b5912",
+      "choice": 0,
+      "input": 9483,
+      "output": 8315
+    },
+    {
+      "key": "psychology:59",
+      "sha": "598d2a31efe2e8077dc6509218bb7c69f50c5c4d01a21271ff8300445a6c5831",
+      "choice": 3,
+      "input": 5348,
+      "output": 552
+    },
+    {
+      "key": "aops:aops_2007_AIME_I_Problems/Problem_10",
+      "sha": "68d8b19eafbc823654db75861104f7439c7e0d3bd9c6436af1961843b3810d71",
+      "choice": 0,
+      "input": 9465,
+      "output": 774
+    },
+    {
+      "key": "psychology:17",
+      "sha": "80345515ba5966567b44d2539089d5d4d2d3d3ba89425d14d541532bcb1f43ba",
+      "choice": 1,
+      "input": 6754,
+      "output": 246
+    },
+    {
+      "key": "biology:11",
+      "sha": "8fcabf0cdd0d9949f76f51217774ab5487565bc3d2c55edcc855edd14cfe4e74",
+      "choice": 1,
+      "input": 5581,
+      "output": 662
+    },
+    {
+      "key": "stackoverflow:105",
+      "sha": "9753ca2805cf449220b669d9ab3015b0165421c5d932f6cf2a99218bd947398b",
+      "choice": 2,
+      "input": 6153,
+      "output": 279
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_jianyu_xu/pigeonhole_3.json",
+      "sha": "64b6f25d876d101f157257134e98d3db1b7b8e869cba51dd02e543fb8de50c53",
+      "choice": 5,
+      "input": 7874,
+      "output": 1228
+    },
+    {
+      "key": "stackoverflow:102",
+      "sha": "d140295bd7dc24dc259c518135914bd966b72f30fb5fb3a422078b30b3082022",
+      "choice": 6,
+      "input": 6185,
+      "output": 790
+    },
+    {
+      "key": "psychology:15",
+      "sha": "d739ac46e85b1e34c2f93fda1b7a919a26cd2b425e40968a09d4de8859f6b7a5",
+      "choice": 18,
+      "input": 6565,
+      "output": 287
+    },
+    {
+      "key": "leetcode:107",
+      "sha": "4f71e32a6156ffdad37610fdf85315cf9dd3226ba1355d6a26173572889cd2f8",
+      "choice": 10,
+      "input": 6737,
+      "output": 3314
+    },
+    {
+      "key": "robotics:58",
+      "sha": "ac4f5f8c3910cf134eb379b5658d392733b3a42428f5780ea253a833aff9038f",
+      "choice": 9,
+      "input": 6223,
+      "output": 7912
+    },
+    {
+      "key": "biology:30",
+      "sha": "67e5f90be429b199e5a7bf1417908668c1f457f1f0a21947803538c470f8fc6d",
+      "choice": 5,
+      "input": 4557,
+      "output": 736
+    },
+    {
+      "key": "theoremqa_theorems:TheoremQA_tonyxia/maxplanar3.json",
+      "sha": "c2b2cadec53ff3db36255d5ffa0ad6d094b19d7c7d33e7f539592ad276967559",
+      "choice": 0,
+      "input": 6521,
+      "output": 496
+    },
+    {
+      "key": "economics:100",
+      "sha": "6361f90387dafae8834133beac2d828e40531be48c800071a562a12fab9a6f2d",
+      "choice": 2,
+      "input": 4493,
+      "output": 3175
+    },
+    {
+      "key": "robotics:12",
+      "sha": "d9ff5b0f61bb029e53d5f622a000c66b2f499659a51f257b963ab078832e6b72",
+      "choice": 8,
+      "input": 5121,
+      "output": 7566
+    },
+    {
+      "key": "leetcode:17",
+      "sha": "d37f171453fb3e2068e71a4934a480936a6f266f1a8947f20c06f4e7ef61b4bb",
+      "choice": 2,
+      "input": 5935,
+      "output": 996
+    },
+    {
+      "key": "robotics:90",
+      "sha": "1dd1772d6e6f916c51ae76729959cf72899879a5c022ba4c516b2ea9291d8211",
+      "choice": 13,
+      "input": 5351,
+      "output": 3827
+    },
+    {
+      "key": "earth_science:110",
+      "sha": "ad6b86a76f9fa55b0004e83c1028919268bdc2227e363d33b1fe2312a44687d4",
+      "choice": 0,
+      "input": 5372,
+      "output": 192
+    },
+    {
+      "key": "sustainable_living:74",
+      "sha": "92419e7b2e96fb12a912d2c6ddc88077fa748fdfce61e2d2241b915644e4a4d3",
+      "choice": 8,
+      "input": 5772,
+      "output": 2293
+    },
+    {
+      "key": "economics:72",
+      "sha": "5bdfe3ab0a462104d496d41e230f82221195c52e3b3f9ea1225b50d810ab6276",
+      "choice": 12,
+      "input": 6972,
+      "output": 6866
+    },
+    {
+      "key": "aops:aops_1971_AHSME_Problems/Problem_26",
+      "sha": "b825a0c6f8cd2da2a408aaa29395377b1948fd59a9158c17a1c7a762fd03c317",
+      "choice": 0,
+      "input": 7305,
+      "output": 1138
+    },
+    {
+      "key": "robotics:64",
+      "sha": "ad81ff4fef06422e883b232c910efcd2c301d46af61af7dee4a36d7437a16fd7",
+      "choice": 2,
+      "input": 5034,
+      "output": 352
+    },
+    {
+      "key": "biology:49",
+      "sha": "cbbbe35a70e88c5ac53b6436a5b79ba84541c2f0ccb799a3bd0917e1a1ee9546",
+      "choice": 2,
+      "input": 4021,
+      "output": 1569
+    },
+    {
+      "key": "aops:aops_2017_AMC_10B_Problems/Problem_14",
+      "sha": "3ba7e709730efdc3f968acf1a7cda4dba02519008cb5e940aa8407608b4c2cbf",
+      "choice": 0,
+      "input": 6528,
+      "output": 269
+    },
+    {
+      "key": "robotics:8",
+      "sha": "36e04bb10666c82f8b0269faa939b8ca3cad532ffb8fdb4dc8f23eb38bf93f29",
+      "choice": 2,
+      "input": 4539,
+      "output": 1327
+    },
+    {
+      "key": "earth_science:28",
+      "sha": "c2460d1fb9bc2d809ace2e679e210c505f9542c62bbf030896d407e63c777f8f",
+      "choice": 1,
+      "input": 4323,
+      "output": 2392
+    },
+    {
+      "key": "sustainable_living:82",
+      "sha": "5650a17b8c14184012ce6e72bfc970904b32265db855b3c78461f81c6344ae1e",
+      "choice": 11,
+      "input": 4290,
+      "output": 1848
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_wenhuchen/gauss_lemma2.json",
+      "sha": "b80e95c28615f85c28914d54eadd8ea959089600f2c3ea99a0cb0b001dc3d2f5",
+      "choice": 0,
+      "input": 5732,
+      "output": 489
+    },
+    {
+      "key": "aops:aops_1981_IMO_Problems/Problem_3",
+      "sha": "a167600504131f5719cae223205208c8bfffc1374c9c0ded3d3364b31d4e0b2c",
+      "choice": 0,
+      "input": 6580,
+      "output": 781
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_elainewan/math_calculus_2_11.json",
+      "sha": "28b6b0f384232e08212bd0f174822793c0ff7a2f6b74132743f2274abbf425b9",
+      "choice": 0,
+      "input": 5944,
+      "output": 266
+    },
+    {
+      "key": "sustainable_living:83",
+      "sha": "4064bfe15fdb12eeef540cba0638963afc315f0b5c2d3efc0e17d0110df0bdd8",
+      "choice": 13,
+      "input": 3413,
+      "output": 1047
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_tonyxia/particle6.json",
+      "sha": "094d575618600d822dcba1dcb0168b736a85dff0626950f967d84a1b9c144f3b",
+      "choice": 0,
+      "input": 5764,
+      "output": 815
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_mingyin/convexity1.json",
+      "sha": "9506c632f1fe45df6636f0a041f164b788dded548926330bbeaae4faaca62e53",
+      "choice": 0,
+      "input": 5255,
+      "output": 438
+    },
+    {
+      "key": "biology:22",
+      "sha": "f71304b48ff07904e349106f5f7186ae7a197b3995c429cc5a73f6fa45b59653",
+      "choice": 1,
+      "input": 3724,
+      "output": 216
+    },
+    {
+      "key": "sustainable_living:85",
+      "sha": "ab23ac63a0bc0039ad473aca9c55e0bc3c39a8346ad7404d6025dbb8aeef8f58",
+      "choice": 2,
+      "input": 4042,
+      "output": 1790
+    },
+    {
+      "key": "robotics:93",
+      "sha": "00fb18cb0212a6afb96aecd4946acc3abec25d4d7e72c873792e6bbb93cd8251",
+      "choice": 3,
+      "input": 4463,
+      "output": 383
+    },
+    {
+      "key": "economics:2",
+      "sha": "5520fc71024a445015222ecf6095ae719c53a7a941587dfa8e52fb33e294571e",
+      "choice": 19,
+      "input": 3383,
+      "output": 1422
+    },
+    {
+      "key": "aops:aops_2020_AMC_10A_Problems/Problem_24",
+      "sha": "4fa20432f641b37b9409d6a4285b508c53dc1ed572b22398008d2b256ed488c4",
+      "choice": 2,
+      "input": 5133,
+      "output": 13422
+    },
+    {
+      "key": "leetcode:75",
+      "sha": "2d6eff4e86cd9176e08464998ee0a06979a7a9521e1c051e845c90b73b6d8d53",
+      "choice": 20,
+      "input": 4968,
+      "output": 1393
+    },
+    {
+      "key": "psychology:28",
+      "sha": "cb94b999bafd26747778e82c8ceae494386651e3d9cc1f8f3635a05b05c5a585",
+      "choice": 0,
+      "input": 3740,
+      "output": 615
+    },
+    {
+      "key": "aops:aops_2011_AMC_8_Problems/Problem_6",
+      "sha": "228e1042077eb3eec5af17a06403d2df2fa3604adc4f484e4cf6d0aeb9f6df17",
+      "choice": 0,
+      "input": 4110,
+      "output": 3650
+    },
+    {
+      "key": "pony:76",
+      "sha": "1bf90f9427705468a3a98060e8f5e8ca7ff8d5317fd0017f015421c299467507",
+      "choice": 0,
+      "input": 3796,
+      "output": 3053
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_panlu/similarity3.json",
+      "sha": "b6bb7a8cebe5773855d957019a08daa4ac1df188a9568ca6cd9685b01dab5c36",
+      "choice": 0,
+      "input": 3874,
+      "output": 354
+    },
+    {
+      "key": "pony:14",
+      "sha": "2cf35447ff5280b9df8ae9ff9ed846f9dc5a1a0056856a95f41a9a36be6e6df4",
+      "choice": 0,
+      "input": 3754,
+      "output": 1093
+    },
+    {
+      "key": "leetcode:26",
+      "sha": "3cd1cd61ec5619ecec98b66b6d8530ba0c4196acfa215d67d7105a900fe31d97",
+      "choice": 0,
+      "input": 4217,
+      "output": 1494
+    },
+    {
+      "key": "pony:63",
+      "sha": "1e4cb3ed6e494b9f741a37d8c195b67d14d11fe48801994055357b76544f91d2",
+      "choice": 0,
+      "input": 3660,
+      "output": 275
+    },
+    {
+      "key": "pony:17",
+      "sha": "a9fe29eb4de7531ca425ad5be31832c62eae7a198e82d2e9f11818a82de854d5",
+      "choice": 0,
+      "input": 3959,
+      "output": 325
+    },
+    {
+      "key": "pony:2",
+      "sha": "ea87d41ab21bc5340a360da078eb1a10292ac3725dcc191367ca8af8b6b2e413",
+      "choice": 2,
+      "input": 3743,
+      "output": 10378
+    },
+    {
+      "key": "biology:69",
+      "sha": "4bc8081a28a51ae5e3fe1646394350640ce39a1e066d49848ca4665da4b62953",
+      "choice": 2,
+      "input": 2985,
+      "output": 902
+    },
+    {
+      "key": "pony:1",
+      "sha": "c3fa21ce8ed3cea153e9ad9a960e7292bda3cf028fa04b86413e5d8037303d27",
+      "choice": 0,
+      "input": 3708,
+      "output": 284
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_xueguangma/binomial_model_2.json",
+      "sha": "699f106a0de281a713518702c9cb8162831b1152b9b64a0f5db8dfa505a3dcd5",
+      "choice": 0,
+      "input": 3433,
+      "output": 346
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_xueguangma/dividend_discount_model_4.json",
+      "sha": "a98a52ea6ed9517b01e19cf252bd5f6119d1c32680748f24ad0e1cc5c17cd1ae",
+      "choice": 2,
+      "input": 3941,
+      "output": 3560
+    },
+    {
+      "key": "biology:77",
+      "sha": "fb16acccdcf2f68ee81e327d3fe5e2a03403feea1dc0f7769270f2094d39bb71",
+      "choice": 2,
+      "input": 2466,
+      "output": 202
+    },
+    {
+      "key": "economics:63",
+      "sha": "6536d8297f184a621db4e253a9fd933ac3c011bef17e8c5a9e0d7d210f1f3fa3",
+      "choice": 8,
+      "input": 2799,
+      "output": 7490
+    },
+    {
+      "key": "robotics:92",
+      "sha": "25a0259e0be3bb0ae79471a771dc6c8f4fda77de31f26ec0bce613658f2e0de4",
+      "choice": 1,
+      "input": 3099,
+      "output": 279
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_wenhuchen/p_value2.json",
+      "sha": "ce411e21e5ea5f9b07625f30b8c0aa552b560ab9d5a2ae98dc2f1526fd071560",
+      "choice": 3,
+      "input": 3482,
+      "output": 4130
+    },
+    {
+      "key": "earth_science:102",
+      "sha": "eb79aee867527f05218ed0a58753979d2db179e4208b4d664bdc2dd897449def",
+      "choice": 10,
+      "input": 2671,
+      "output": 3395
+    },
+    {
+      "key": "earth_science:6",
+      "sha": "c54cb7a834201cf0c0be47a15b7d6a78e2d95c9e9eb5bc10158b8811024fc3cb",
+      "choice": 20,
+      "input": 2683,
+      "output": 4601
+    },
+    {
+      "key": "pony:74",
+      "sha": "d87666102e1d5174c9e962f1e956ad10dd55498a03c196b868da941b867d5458",
+      "choice": 0,
+      "input": 3388,
+      "output": 758
+    },
+    {
+      "key": "sustainable_living:71",
+      "sha": "4ffc9889cd91d8053a4947489cad6f84cef866c117326ec37646e9940ba59dd8",
+      "choice": 1,
+      "input": 2293,
+      "output": 6035
+    },
+    {
+      "key": "biology:1",
+      "sha": "dfeb7d02e1a8afca509d95f592dfb402e8379704d10bdbfab2ce4c3ed3819556",
+      "choice": 2,
+      "input": 2280,
+      "output": 169
+    },
+    {
+      "key": "aops:aops_2008_AMC_12B_Problems/Problem_16",
+      "sha": "8469cd08ca7e2680369782e0f63045d5bfdf35143e7c8334c71f3308e70785e3",
+      "choice": 0,
+      "input": 3092,
+      "output": 772
+    },
+    {
+      "key": "theoremqa_questions:TheoremQA_wenhuchen/Poisson_process3.json",
+      "sha": "fabcb5990b095b5c754514ee43d916a0b300eb576e6f5f8eea5900b1a0880db4",
+      "choice": 0,
+      "input": 2785,
+      "output": 202
+    },
+    {
+      "key": "economics:66",
+      "sha": "a6e47099d4a33e4d90e4eefab1ed734e217650f7c05d2587336f686df12515b0",
+      "choice": 1,
+      "input": 2242,
+      "output": 719
+    },
+    {
+      "key": "economics:54",
+      "sha": "92d2c5bef5e9db7069dc2e5f7dbff4f1115eda89cd1fea7e1fdcfaafc42afc9f",
+      "choice": 2,
+      "input": 2616,
+      "output": 1561
+    },
+    {
+      "key": "robotics:65",
+      "sha": "1558177c88dfbbedbc69285404c5a45fe5d71fd45750a0bcee6a57bf50e61bdb",
+      "choice": 15,
+      "input": 2296,
+      "output": 1789
+    },
+    {
+      "key": "robotics:15",
+      "sha": "1d7c2127b2fb08894a99e3beef02468c6ddb3ff8f6400805fdb141c8da402465",
+      "choice": 3,
+      "input": 2284,
+      "output": 471
+    },
+    {
+      "key": "earth_science:69",
+      "sha": "59dada820970ff0043183b3505a44aff4ed5355ce31c9704e6fc2bd9b497c13c",
+      "choice": 0,
+      "input": 2668,
+      "output": 646
+    },
+    {
+      "key": "pony:25",
+      "sha": "b9b462032ff75f73554ded39a8e169aee7db139d248d1e5ed4554429eeead6a7",
+      "choice": 8,
+      "input": 2409,
+      "output": 4955
+    },
+    {
+      "key": "pony:18",
+      "sha": "fe395d2f1e5d4340f36ffd1f22b9a763216ace06c2c0fe53f8e37b82ff12c42d",
+      "choice": 0,
+      "input": 2488,
+      "output": 984
+    },
+    {
+      "key": "biology:50",
+      "sha": "bf20cfe7b008bfa50e1e4081029f39d26afbec0f42b6e727ad16a645de2624d2",
+      "choice": 2,
+      "input": 1713,
+      "output": 2501
+    },
+    {
+      "key": "earth_science:32",
+      "sha": "48f7ec6ab16c338dff9a4184459ab41162c6a5512b939ecbec59c089a4c6fe19",
+      "choice": 8,
+      "input": 2842,
+      "output": 4420
+    },
+    {
+      "key": "sustainable_living:97",
+      "sha": "742518f3c575a40206cdbc16efc403dfd36ee618e7a3698d1a4d4ed428e8984d",
+      "choice": 6,
+      "input": 1343,
+      "output": 725
+    },
+    {
+      "key": "sustainable_living:20",
+      "sha": "481b2180a3ceac993e9a0b3ece3734bc34916050c0172179d84880ce9e9c4f00",
+      "choice": 3,
+      "input": 1562,
+      "output": 2825
+    },
+    {
+      "key": "robotics:72",
+      "sha": "bf2a5852f076c92ef1ff21c96a8d322252a7a7e6f60f97caf9327c5304b86f10",
+      "choice": 1,
+      "input": 1445,
+      "output": 2761
+    },
+    {
+      "key": "pony:108",
+      "sha": "a905a74bc17ccb4d9f8914090ece5d3be73d5224517b6dafb73190535f5af67c",
+      "choice": 0,
+      "input": 1580,
+      "output": 190
+    }
+  ]
+}

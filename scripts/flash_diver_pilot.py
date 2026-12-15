@@ -80,6 +80,10 @@ def send(job,work=WORK,model=MODEL,input_rate=INPUT,output_rate=OUTPUT):
                 message = ""
             raise RuntimeError((r.status_code,ascii(message.replace(token,"[redacted]")[:360])))
         obj = r.json()
+        if not obj.get("choices"):
+            err = obj.get("error",{})
+            msg = str(err.get("message","")) if isinstance(err,dict) else ""
+            raise RuntimeError(("No choices",ascii(msg.replace(token,"[redacted]")[:240])))
         c = obj["choices"][0]
         usage = obj["usage"]
         save(target,dict(sha=p["sha"],model=obj["model"],finish=c["finish_reason"],
