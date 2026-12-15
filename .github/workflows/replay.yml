@@ -58,3 +58,4 @@ jobs:
       - run: python scripts/experience_answers.py --check
       - run: python scripts/discovery.py --check
       - run: python scripts/review_controls.py --check
+      - run: python scripts/bypass_validate.py --check

@@ -1,5 +1,7 @@
 # LLM Librarian
 
+The [230-question GroupRank-7B validation](results/bypass-validation/README.md) found that the top-ten rule could skip 35.22% of reranking calls but narrowly missed the quality target. In a separate exploratory comparison, promotion after fusion improved nDCG@10 from 43.02 to 43.93.
+
 The [review-order and bypass controls](results/review-controls-v1/README.md) compare all five-review subsets, test confirmation of the first choice, and measure how often raw rank can justify skipping GroupRank-7B.
 
 The [missing evidence experiment](results/discovery-v1/README.md) checks whether varied historical requests uncover relevant passages outside the current DIVER top 100. Five BM25 searches and one deeper search could each help eight of 239 questions with no listed positive in that ranking.
