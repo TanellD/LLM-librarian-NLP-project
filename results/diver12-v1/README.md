@@ -1,5 +1,7 @@
 # Independent historical DIVER retrieval across twelve BRIGHT tasks
 
+The [feedback precision study](precision.md) estimates the break-even point for simulated review and compares it with observed selections.
+
 The primary comparison in the [analysis plan](protocol.md) was shortened requests with E5-small-v2 matching. With 50% recurrence it reduced task-macro nDCG@10 by 0.27 points. A secondary full-repeat comparison improved the baseline by 0.30 points, but exact matching performed better. The data do not establish state of the art.
 
 ![Paired gains by task](../figures/paired12.svg)
