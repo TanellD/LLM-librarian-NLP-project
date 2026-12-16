@@ -6,8 +6,12 @@ Use Python 3.11 with the pinned NumPy version. Run from the repository root. The
 python -m pip install -r requirements.txt
 python scripts/prepare_dataset.py
 python scripts/reproduce_results.py --check
+python scripts/group9.py --check
+python scripts/para_score.py --check
 python -m unittest discover -s tests -v
 ```
+
+The [nine-task replay](../results/group9/README.md) verifies the additional GroupRank outputs and recomputes the nine-task and descriptive twelve-task comparisons. The [paraphrase replay](../results/paraphrase-check/README.md) checks all three wording conditions with archived decisions. Both run offline. To rebuild Figure 1, install Matplotlib and run `python scripts/plot_recurring.py`. The PDF figure is already included for LaTeX builds.
 
 The dataset check regenerates all histories in memory and compares their order with the committed manifest. The second command after installation recomputes the 27 comparisons in [summary.json](../results/summary.json), including percentile intervals. The expected snapshot is read only after scoring. To save a separate report use `python scripts/reproduce_results.py --output runs.json`.
 

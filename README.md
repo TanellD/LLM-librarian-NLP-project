@@ -4,21 +4,29 @@
 
 When a question returns in different words, can a retriever reuse evidence from the first encounter?
 
-I extend [BRIGHT](https://brightbenchmark.github.io/) with **1,384 shortened/full pairs across 12 tasks**, plus a reworded variant for 77 issues. Librarian matches an incoming query to an earlier issue and moves one accepted passage to the front when the match is confident. The experiment varies both how often issues recur and how reliably earlier evidence is selected.
+I paired each of 1,384 [BRIGHT](https://brightbenchmark.github.io/) questions across twelve tasks with a shortened request and a synthetic paraphrase. A separate set of 77 development issues has earlier rewordings. Librarian matches an incoming question to an earlier request and can move one previously accepted passage to first place.
 
 ## Results at 50% simulated recurrence
 
-Across 100 simulated histories, the choice of offline reviewer changed the direction of the effect. On the same twenty historical candidates, MiniLM reduced nDCG@10 from 32.58 to 32.09. DeepSeek V4.1 Flash raised it to 32.99.
+The same twenty historical candidates led to different outcomes depending on who reviewed them. With reasoning-query DIVER-Retriever-4B, MiniLM reduced nDCG@10 from 32.58 to 32.09. DeepSeek V4.1 Flash raised it to 32.99 ([review comparison](results/flash-diver-full/README.md)).
 
-| Baseline and evaluation set | Baseline | With Librarian | Paired change in nDCG@10 (95% interval) |
-| --- | ---: | ---: | ---: |
-| [DIVER-Retriever-4B, reasoning queries, 12 tasks, 1,384 questions](results/flash-diver-full/README.md) | 32.58 | 32.99 | +0.41 [+0.10, +0.74] |
-| [DIVER-GroupRank-7B, 3 tasks, 230 questions](results/bypass-validation/README.md) | 40.09 | 41.43 | +1.34 [+0.46, +2.26] |
-| DIVER-GroupRank-7B fused with DIVER-Retriever-4B-1020, same 230 questions | 43.02 | 43.93 | +0.91 [+0.15, +1.70] |
+The following experiments start with DIVER-Retriever-4B-1020, rerank with DIVER-GroupRank-7B and combine both rankings. Every row retains all reranking calls.
 
-The last two rows promote a passage **after** reranking. Both comparisons were exploratory and used every reranking call. Their intervals are unadjusted for multiple comparisons. These experiments do not establish a leaderboard result or superiority over the full DIVER-v3 pipeline.
+| History and policy | Questions | Baseline | Librarian | Paired gain [interval] |
+| --- | ---: | ---: | ---: | ---: |
+| Shortened, frozen rule on nine new tasks | 1,077 | 31.55 | 31.83 | +0.285 [-0.027, +0.602] |
+| Shortened, exploratory top-ten restriction on nine tasks | 1,077 | 31.55 | 31.98 | +0.433 [+0.009, +0.856] |
+| Earlier paraphrases, DIVER search and Flash review | 77 | 50.56 | 50.80 | +0.241 [-0.388, +0.902] |
+| New paraphrases used for matching, cached DIVER reviews | 1,384 | 34.89 | 35.35 | +0.464 [+0.134, +0.814] |
+| New paraphrases, fresh BM25 search and Flash review | 1,384 | 34.89 | 35.10 | +0.214 [-0.049, +0.494] |
 
-The [prespecified bypass test](results/bypass-validation/protocol.md) skipped 35.22% of GroupRank calls in replay. The paired change was +0.37 points (95% interval from -1.047 to +1.779). The lower bound fell below the required -1 point, so the test could not establish that quality stayed within tolerance.
+![Paired changes in nDCG@10 for nine-task confirmation and paraphrase tests](results/figures/recurring.svg)
+
+The [nine-task primary test](results/group9/README.md) was inconclusive at the nominal 95% level. The starred exploratory rule promotes a passage after fusion only if the raw retriever ranked it in the top ten. Its interval adjusts for 17 alternatives chosen after inspection. Across all twelve tasks, including development data, that rule scored **35.45 versus 34.89** on shortened histories.
+
+The [three paraphrase tests](results/paraphrase-check/README.md) use the top-ten restriction and Bonferroni intervals with 95% family coverage. The clearest gain came from changing only the matching text while retaining earlier feedback. These studies reuse the same issues and cannot establish a standard BRIGHT record or superiority over the complete DIVER-v3 pipeline.
+
+The separate [230-question bypass study](results/bypass-validation/README.md) saved 35.22% of reranking calls in replay but missed its quality target. The subsequent [top-three bypass test](results/group9/efficiency-plan.md) saved 10.51% on the nine additional tasks, below the 20% target.
 
 ## Experiment guide
 
@@ -68,6 +76,8 @@ python scripts/diver_group_results.py --check
 python scripts/score_diver.py --check
 python scripts/score_flash_full.py --check
 python scripts/bypass_validate.py --check
+python scripts/group9.py --check
+python scripts/para_score.py --check
 python -m unittest discover -s tests
 ```
 

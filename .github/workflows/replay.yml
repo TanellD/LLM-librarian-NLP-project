@@ -59,3 +59,5 @@ jobs:
       - run: python scripts/discovery.py --check
       - run: python scripts/review_controls.py --check
       - run: python scripts/bypass_validate.py --check
+      - run: python scripts/group9.py --check
+      - run: python scripts/para_score.py --check

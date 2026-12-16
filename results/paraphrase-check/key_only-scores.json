@@ -1,0 +1,317 @@
+{
+  "0": {
+    "means": {
+      "base": 34.9933245,
+      "gated": 34.99094415,
+      "unrestricted": 34.99094415,
+      "first": 34.95296771,
+      "matched": 0.41344419,
+      "correct": 0.0,
+      "wrong": 0.41344419,
+      "acted": 0.04167362,
+      "helped": 0.0,
+      "hurt": 0.02862181
+    },
+    "gain": -0.00238035,
+    "ci": [
+      -0.00600214,
+      0.0
+    ]
+  },
+  "10": {
+    "means": {
+      "base": 34.97226674,
+      "gated": 35.06307372,
+      "unrestricted": 35.03479607,
+      "first": 34.77439918,
+      "matched": 7.95207998,
+      "correct": 7.57998021,
+      "wrong": 0.37209977,
+      "acted": 2.95870296,
+      "helped": 0.77447165,
+      "hurt": 0.85787597
+    },
+    "gain": 0.09080698,
+    "ci": [
+      0.03660617,
+      0.14868461
+    ]
+  },
+  "25": {
+    "means": {
+      "base": 34.94068009,
+      "gated": 35.17126808,
+      "unrestricted": 35.10057394,
+      "first": 34.50654638,
+      "matched": 19.26003367,
+      "correct": 18.94995053,
+      "wrong": 0.31008314,
+      "acted": 7.33424698,
+      "helped": 1.93617912,
+      "hurt": 2.1017572
+    },
+    "gain": 0.23058799,
+    "ci": [
+      0.09558167,
+      0.37466913
+    ]
+  },
+  "50": {
+    "means": {
+      "base": 34.88803567,
+      "gated": 35.351592,
+      "unrestricted": 35.21020372,
+      "first": 34.06012506,
+      "matched": 38.10662315,
+      "correct": 37.89990106,
+      "wrong": 0.20672209,
+      "acted": 14.62682033,
+      "helped": 3.87235825,
+      "hurt": 4.17489259
+    },
+    "gain": 0.46355633,
+    "ci": [
+      0.19337189,
+      0.75176217
+    ],
+    "adjusted_ci": [
+      0.13350272,
+      0.81375288
+    ],
+    "by_task": {
+      "biology": {
+        "base": 54.41370853,
+        "gated": 54.71868094,
+        "unrestricted": 54.44908706,
+        "first": 52.77462418,
+        "matched": 43.09370287,
+        "correct": 42.87254902,
+        "wrong": 0.22115385,
+        "acted": 22.89102564,
+        "helped": 6.71568627,
+        "hurt": 6.94117647
+      },
+      "economics": {
+        "base": 34.54766675,
+        "gated": 35.19793215,
+        "unrestricted": 35.19419225,
+        "first": 34.18802035,
+        "matched": 43.03921569,
+        "correct": 43.03921569,
+        "wrong": 0.0,
+        "acted": 25.31372549,
+        "helped": 5.21568627,
+        "hurt": 6.89215686
+      },
+      "psychology": {
+        "base": 45.77531507,
+        "gated": 47.16673887,
+        "unrestricted": 47.09469512,
+        "first": 44.30276158,
+        "matched": 41.7,
+        "correct": 41.7,
+        "wrong": 0.0,
+        "acted": 19.36,
+        "helped": 7.2,
+        "hurt": 3.0
+      },
+      "earth_science": {
+        "base": 48.4957893,
+        "gated": 48.90743392,
+        "unrestricted": 48.28488757,
+        "first": 48.0124182,
+        "matched": 45.0862069,
+        "correct": 45.04310345,
+        "wrong": 0.04310345,
+        "acted": 20.25,
+        "helped": 7.10344828,
+        "hurt": 8.3362069
+      },
+      "robotics": {
+        "base": 28.48306202,
+        "gated": 29.90174689,
+        "unrestricted": 29.63732542,
+        "first": 28.09488979,
+        "matched": 41.05901961,
+        "correct": 41.01,
+        "wrong": 0.04901961,
+        "acted": 23.2,
+        "helped": 6.64,
+        "hurt": 5.34
+      },
+      "stackoverflow": {
+        "base": 34.17245497,
+        "gated": 35.37499099,
+        "unrestricted": 35.39009732,
+        "first": 32.87520378,
+        "matched": 45.31034483,
+        "correct": 45.31034483,
+        "wrong": 0.0,
+        "acted": 22.86206897,
+        "helped": 5.29310345,
+        "hurt": 7.81896552
+      },
+      "sustainable_living": {
+        "base": 42.82167198,
+        "gated": 43.32272578,
+        "unrestricted": 43.13227705,
+        "first": 41.13012385,
+        "matched": 45.42592593,
+        "correct": 45.42592593,
+        "wrong": 0.0,
+        "acted": 21.26851852,
+        "helped": 5.66666667,
+        "hurt": 5.63888889
+      },
+      "leetcode": {
+        "base": 13.38996706,
+        "gated": 13.65203706,
+        "unrestricted": 13.7633417,
+        "first": 13.39139915,
+        "matched": 24.22535211,
+        "correct": 24.14084507,
+        "wrong": 0.08450704,
+        "acted": 4.90140845,
+        "helped": 1.18309859,
+        "hurt": 0.94366197
+      },
+      "pony": {
+        "base": 17.48684421,
+        "gated": 17.48999993,
+        "unrestricted": 17.5740699,
+        "first": 17.42486774,
+        "matched": 15.83928571,
+        "correct": 15.83928571,
+        "wrong": 0.0,
+        "acted": 2.58928571,
+        "helped": 0.45535714,
+        "hurt": 0.66964286
+      },
+      "aops": {
+        "base": 12.18456481,
+        "gated": 12.09790448,
+        "unrestricted": 12.10818037,
+        "first": 11.93456316,
+        "matched": 31.06363636,
+        "correct": 31.06363636,
+        "wrong": 0.0,
+        "acted": 3.1,
+        "helped": 0.0,
+        "hurt": 0.89090909
+      },
+      "theoremqa_questions": {
+        "base": 40.22092364,
+        "gated": 40.23598706,
+        "unrestricted": 40.13764907,
+        "first": 39.33480846,
+        "matched": 40.25257732,
+        "correct": 39.31443299,
+        "wrong": 0.93814433,
+        "acted": 4.29896907,
+        "helped": 0.85051546,
+        "hurt": 1.08762887
+      },
+      "theoremqa_theorems": {
+        "base": 46.66445972,
+        "gated": 46.15292594,
+        "unrestricted": 45.75664187,
+        "first": 45.25782044,
+        "matched": 41.18421053,
+        "correct": 40.03947368,
+        "wrong": 1.14473684,
+        "acted": 5.48684211,
+        "helped": 0.14473684,
+        "hurt": 2.53947368
+      }
+    },
+    "vs_first_ci": [
+      0.96969697,
+      1.61925639
+    ],
+    "vs_unrestricted_ci": [
+      0.05602458,
+      0.23293191
+    ]
+  },
+  "75": {
+    "means": {
+      "base": 34.83539125,
+      "gated": 35.53191593,
+      "unrestricted": 35.31983351,
+      "first": 33.61370373,
+      "matched": 56.95321264,
+      "correct": 56.84985159,
+      "wrong": 0.10336105,
+      "acted": 21.91939368,
+      "helped": 5.80853737,
+      "hurt": 6.24802798
+    },
+    "gain": 0.69652467,
+    "ci": [
+      0.29106704,
+      1.12953363
+    ]
+  },
+  "100": {
+    "means": {
+      "base": 34.78274684,
+      "gated": 35.71223985,
+      "unrestricted": 35.4294633,
+      "first": 33.16728241,
+      "matched": 75.79980212,
+      "correct": 75.79980212,
+      "wrong": 0.0,
+      "acted": 29.21196704,
+      "helped": 7.7447165,
+      "hurt": 8.32116337
+    },
+    "gain": 0.92949301,
+    "ci": [
+      0.38809888,
+      1.50682467
+    ]
+  },
+  "sensitivity": {
+    "numeric": {
+      "counts": {
+        "biology": 93,
+        "economics": 72,
+        "psychology": 86,
+        "earth_science": 102,
+        "robotics": 51,
+        "stackoverflow": 54,
+        "sustainable_living": 88,
+        "pony": 98,
+        "aops": 82,
+        "theoremqa_questions": 180,
+        "theoremqa_theorems": 71
+      },
+      "gain": 0.54932801,
+      "ci": [
+        0.16107373,
+        0.9773529
+      ]
+    },
+    "low_overlap": {
+      "counts": {
+        "biology": 74,
+        "economics": 77,
+        "psychology": 74,
+        "earth_science": 69,
+        "robotics": 68,
+        "stackoverflow": 99,
+        "sustainable_living": 81,
+        "leetcode": 113,
+        "pony": 48,
+        "aops": 25,
+        "theoremqa_questions": 114,
+        "theoremqa_theorems": 45
+      },
+      "gain": 0.46019889,
+      "ci": [
+        0.15412084,
+        0.77234299
+      ]
+    }
+  }
+}

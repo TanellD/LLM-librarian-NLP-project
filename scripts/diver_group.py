@@ -83,7 +83,7 @@ def main():
         return pq.read_table(f,columns=columns).to_pylist()
 
     texts = {}
-    for domain in ("biology","economics","psychology"):
+    for domain in sorted({k.split(":",1)[0] for k in data}):
         docs = read("documents",domain,["content"])
         for q in read("examples",domain,["id","query"]):
             k = domain+":"+q["id"]
@@ -138,7 +138,7 @@ def main():
         Path("next.json").replace("group.json")
         print("finished batch",index,stats,flush=True)
         if index==0:
-            if stats["invalid"]>6:
+            if stats["invalid"]>len(batch):
                 raise ValueError("More than 5% of pilot groups failed validation")
             print("AWAIT CONTINUE",flush=True)
             deadline = time.monotonic()+900

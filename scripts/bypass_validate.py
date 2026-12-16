@@ -12,7 +12,7 @@ from librarian.routing import route
 from librarian.memory import promote
 
 
-def validate(pools,record,partial=False):
+def validate(pools,record,partial=False,expected=230):
     payload = json.dumps(pools,separators=(",",":")).encode()
     assert record["inputs"]==hashlib.sha256(payload).hexdigest()
     assert (record["model"],record["revision"],record["source"])==(MODEL,REV,CODE_SHA)
@@ -23,7 +23,7 @@ def validate(pools,record,partial=False):
     assert len(rec)==sum(b["n"] for b in record["batches"])
     assert list(rec)==(pilot+other)[:len(rec)]
     if not partial:
-        assert set(rec)==set(pools) and len(rec)==230
+        assert set(rec)==set(pools) and len(rec)==expected
     for key,r in rec.items():
         assert len(r["groups"])==20
         assert r["invalid"]==sum(v is None for _,v in r["groups"])

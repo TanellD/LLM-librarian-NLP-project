@@ -1,0 +1,31 @@
+{
+  "existing": {
+    "sent": 77,
+    "responses": 77,
+    "input": 592932,
+    "output": 151,
+    "peak_charge": 0.3561216
+  },
+  "rewrite": {
+    "sent": 1384,
+    "responses": 1384,
+    "input": 423327,
+    "output": 85768,
+    "peak_charge": 0.4598394
+  },
+  "lexical": {
+    "sent": 1384,
+    "responses": 1372,
+    "input": 10709811,
+    "output": 2646,
+    "peak_charge": 6.432237
+  },
+  "lexical-retry": {
+    "sent": 12,
+    "responses": 12,
+    "input": 36779,
+    "output": 13,
+    "peak_charge": 0.0220986
+  },
+  "total_with_unresolved_reservations": 7.3692426
+}

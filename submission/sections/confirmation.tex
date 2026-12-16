@@ -1,0 +1,49 @@
+\subsection{Does reviewed evidence help after reranking?}
+\label{sec:confirmation}
+I used biology, economics and psychology to develop the ranking rules. I then fixed the primary comparison before running DIVER-GroupRank-7B on the other nine tasks. The 1,077 questions already had retrieval and offline review results, so this test evaluates transfer to new reranker outputs on previously studied issues. The twelve-task summary includes the three development domains.
+
+For each original question, DIVER-Retriever-4B-1020 supplied 100 candidates. DIVER-GroupRank-7B scored them in groups of ten in two shuffled passes \cite{diver,diver7}. I added a reciprocal-rank bonus for the retriever's first twenty passages. A document ranked $g$ by GroupRank and $r$ by the retriever received $1/(60+g)+0.1\,\mathbf{1}[r\leq20]/(60+r)$. An invalid group contributed zero on that pass. This occurred in 31 of 21,540 groups and affected 29 questions.
+
+The primary rule promoted the earlier DeepSeek V4.1 Flash choice to first after fusion if it appeared in the current pool and the E5-small-v2 cosine margin was at least 0.06 \cite{e5,e5model}. At 50\% recurrence, mean nDCG@10 rose from 31.55 to 31.83 on the nine tasks. The paired gain of 0.285 points fell short of the prespecified criterion because its 95\% interval included zero ($[-0.027,0.602]$). Excluding all 29 affected questions gave $+0.235$ $[-0.085,0.555]$. Across all twelve tasks, the descriptive gain was $+0.429$ $[0.140,0.728]$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrr}
+\hline
+Method & Nine tasks & All twelve\\
+\hline
+Original DIVER-Retriever-4B-1020 & 29.03 & 32.09\\
+DIVER-GroupRank-7B & 30.75 & 33.50\\
+GroupRank with rank fusion & 31.55 & 34.89\\
+\quad Reuse matched historical top twenty & 27.32 & 29.88\\
+\quad Fuse earlier reciprocal ranks & 31.15 & 34.57\\
+\quad Promote MiniLM choice & 31.12 & 34.32\\
+\quad Promote Flash choice by prefix match & 31.78 & 35.28\\
+\quad Promote Flash choice by E5 match & 31.83 & 35.32\\
+\quad Require raw top-ten support as well & 31.98 & 35.45\\
+\hline
+\end{tabular}
+\caption{Task-macro nDCG@10 at 50\% recurrence with shortened earlier requests. Each indented row modifies the same fused ranking. The final row is exploratory.}
+\label{tab:grouptransfer}
+\end{table}
+
+The most promising exploratory rule required the reviewed passage to appear in the original retriever's top ten before promoting it after fusion. The nine-task gain was $+0.433$ with a nominal interval of $[0.133,0.739]$. I used 50,000 paired bootstrap draws to estimate simultaneous intervals across 17 alternatives to the fused baseline. For each draw I took the largest absolute centered change divided by its bootstrap standard deviation. Using the 95th percentile as the common multiplier gave $[0.009,0.856]$ for this rule. I defined the family after inspection. This adjustment covers the 17 alternatives at 50\% recurrence and leaves earlier selection decisions outside its scope.
+
+All ranking gains above used both reranking passes. A separate efficiency test skipped both passes if the accepted passage already ranked in the retriever's top three. This saved 10.51\% of calls in replay, below the 20\% target. The score changed by $+0.108$ $[-0.300,0.510]$. The distinction matters because a passage can benefit from promotion even when the remaining candidates still need reranking.
+
+\subsection{Does the result survive a change in wording?}
+\label{sec:paratransfer}
+On shortened requests, semantic matching gained only 0.049 points over literal prefix matching on the nine tasks ($[-0.097,0.191]$). I therefore tested the top-ten restriction on three paraphrase conditions. All used the same later rankings, the 0.06 margin and 100 histories per task. I resampled questions within tasks, retaining each question's observations across histories. The intervals for these three comparisons use 30,000 paired bootstrap draws with a Bonferroni adjustment for 95\% family coverage.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/recurring.pdf}
+\caption{Changes relative to GroupRank with fusion at 50\% recurrence. The frozen rule uses a nominal 95\% interval. The starred exploratory rule uses the simultaneous interval across 17 policies. The lower three intervals adjust for three paraphrase comparisons. The two sections use overlapping issues.}
+\label{fig:recurring}
+\end{figure}
+
+On the 77 earlier paraphrases, Flash reviewed the twenty passages retrieved by DIVER for each paraphrase. Matching identified 28.69\% of returning issues. The score rose from 50.56 to 50.80, a change of $+0.241$ $[-0.388,0.902]$.
+
+For the new paraphrases, I first changed only the stored text used for matching. The accepted passages still came from the shortened-query DIVER searches. Matching recognized 75.80\% of recurring issues. The score rose from 34.89 to 35.35 ($+0.464$, $[0.134,0.814]$). Restricting both memory and evaluation to pairs with token-set Jaccard similarity below 0.4 gave $+0.460$ with a nominal interval of $[0.154,0.772]$. This analysis isolates changes to the matching text while keeping historical feedback fixed.
+
+I then used BM25 \cite{bm25} to search the corpus with each new paraphrase while respecting document exclusions. Flash reviewed all 1,384 lists of twenty passages, selecting 594 passages and abstaining 790 times. The score reached 35.10 ($+0.214$, $[-0.049,0.494]$). The nominal 95\% interval barely excluded zero ($[0.002,0.439]$). Changing both historical search and review makes it impossible to attribute the smaller gain to either component alone.

@@ -1,0 +1,310 @@
+{
+  "biology:14": {
+    "value": 1,
+    "sha": "e76392306cbb7985760cce2e9fa43b12b78e9136a44ae03a0ad5c733b42d6c5a"
+  },
+  "biology:17": {
+    "value": 14,
+    "sha": "1ef5bbe4a200416fda10437602facd74ec063aefb0aeba306afdc43243add940"
+  },
+  "biology:18": {
+    "value": 4,
+    "sha": "586d63c0d116ed79b1f21ea536021722027bfc090ffe1d9150e481674ee87c0d"
+  },
+  "biology:20": {
+    "value": 7,
+    "sha": "bba9c4acb937bdf3cabae88274704a71aa9132b69f766e70a7cf0eefa67378fc"
+  },
+  "biology:21": {
+    "value": 1,
+    "sha": "8b2cb3f3ff8cd9826eab4604015c772f671f6cb57f03dae1f9b90f2fbc3c522f"
+  },
+  "biology:24": {
+    "value": 1,
+    "sha": "70cbcb4b7e97e6ce210f523550f395a365cddbba25223e2bbc669879607517b6"
+  },
+  "biology:26": {
+    "value": 2,
+    "sha": "a8c9576281cdd0710269ac2e52a76087ea541b572dfc9205ff8d8eb4610fe938"
+  },
+  "biology:30": {
+    "value": 1,
+    "sha": "7d5bd6eaa2677cdfbe462d5450e142524e087919da55833ef984c32772464f06"
+  },
+  "biology:32": {
+    "value": 6,
+    "sha": "742aaffd074503a66ce59aae3e7bd89fa2bd5e8de4f91da81f7ae29f3485b688"
+  },
+  "biology:36": {
+    "value": 3,
+    "sha": "271a9c765e6f853d33223583b131d9ff2f8eac9c7d982a64aabffbfe00694dfc"
+  },
+  "biology:39": {
+    "value": 1,
+    "sha": "d1b46734432f48e99ad52be2d327ece5648f998f516ab4769703c2cc8e3cbde7"
+  },
+  "biology:41": {
+    "value": 8,
+    "sha": "eb32bbf9079256841b51840dd51305321ee6e858611a3d7051075474a933cd17"
+  },
+  "biology:43": {
+    "value": 3,
+    "sha": "c7b2b0107e276b298d9d00451c05394065ba3841c0d57b2690a792623edd7272"
+  },
+  "biology:44": {
+    "value": 14,
+    "sha": "95d94f1b6f3bf446a38c2c8a3eea9b2dc21b4ed89e7d9d4328e33ab3d90c480b"
+  },
+  "biology:48": {
+    "value": 2,
+    "sha": "32d24bba8349dc7a26bac7c977a0ff11a964419b23e96266d1f5f1a596f9b681"
+  },
+  "biology:50": {
+    "value": 1,
+    "sha": "cd339638c94a35c5ccdeff3d3eb20e482b8881b818410e784729b5aaf8d81839"
+  },
+  "biology:52": {
+    "value": 18,
+    "sha": "6b3061444838c7dfabb341fd6437e1b9a12d3949866874b65cf269e6798e26a3"
+  },
+  "biology:63": {
+    "value": 12,
+    "sha": "a15f49f6eda54d0ea1173ab23b8987b08666f2f2f90f13ab4f06b75e032a35be"
+  },
+  "biology:65": {
+    "value": 1,
+    "sha": "88bb9592b16539f7fd5dac0469ef631d9f23a39166a986b4e2f670554d1476a6"
+  },
+  "biology:68": {
+    "value": 6,
+    "sha": "bcd8b0c844c27ac502ee4abc63491ae440179ae8f027898f8b74bfd7f7a8ca1b"
+  },
+  "biology:75": {
+    "value": 1,
+    "sha": "e7b375f0f00962584915668de802a89ee25486a9cd9344a0f7516728b4c06857"
+  },
+  "biology:77": {
+    "value": 10,
+    "sha": "ae103e024648178d54b38b87036779049a21201d705fe3139353120680bd0a4a"
+  },
+  "biology:78": {
+    "value": 2,
+    "sha": "1b8c823f74c9e9b2d1aaa646651636c1d40dda17e4bda3191a523f96200d6d93"
+  },
+  "biology:82": {
+    "value": 0,
+    "sha": "2f23ff57b7db25b3c91d5e2a37f743be73f195cbd65c682eb1c0d4a9404b4e55"
+  },
+  "biology:93": {
+    "value": 0,
+    "sha": "ef53ccbc4f00577da3bffcf58f24562a2bbc6a2448513eeae8a8c3f45436e03e"
+  },
+  "biology:94": {
+    "value": 4,
+    "sha": "144f08f4adb10aa06b99fac516a68b6112a61dc6637eb918c96876526a8e8a47"
+  },
+  "economics:15": {
+    "value": 3,
+    "sha": "aaf13c7e1a3068c2d2d0675ea8cb52e83fef79ab32b94d6868fbe9876d7527d0"
+  },
+  "economics:22": {
+    "value": 3,
+    "sha": "54727e556001b84f4b6410e9309ece069a9e596c81528ce3897ca01bb2902c1a"
+  },
+  "economics:29": {
+    "value": 1,
+    "sha": "a5db7bfa90096f7e7cf0097601ed5ca3a0fffca46b80ea25e7b6ad51ad3c36df"
+  },
+  "economics:32": {
+    "value": 2,
+    "sha": "f5f8d25b903f1165165ba6a8a5552ea23747e6b5298dc3cfa08248fee5bdddb3"
+  },
+  "economics:33": {
+    "value": 0,
+    "sha": "1256be2f278fb27061d20a36ef03c28c15c7f74c67df921df465e6d475d08bd7"
+  },
+  "economics:35": {
+    "value": 17,
+    "sha": "460539f2d73b41c1ae62f19730b02f61e7e544a27372e7b342b85fe7b664fc0b"
+  },
+  "economics:36": {
+    "value": 2,
+    "sha": "87c2c5bc17c7658953915901256b093d67e6558a39304afc211ba63e227f95e0"
+  },
+  "economics:38": {
+    "value": 2,
+    "sha": "176edab10cbd89cf103d48b200ae90827c486d9661664a276ce7ac808c6633f4"
+  },
+  "economics:42": {
+    "value": 13,
+    "sha": "aadfb1db287567773388eb1acbc8393edee425f29fd80c6c6f00e34a6c3c2e5d"
+  },
+  "economics:43": {
+    "value": 0,
+    "sha": "8bc8143286e7489395e09bb25ee8559717b2557f431e44060c54ad61f8a61dc5"
+  },
+  "economics:52": {
+    "value": 3,
+    "sha": "acab22312801f803a733b39c713d417282f494a4b5d9a23428bc3d22111c9ae2"
+  },
+  "economics:53": {
+    "value": 0,
+    "sha": "90cecc68764c2252c68db88a72c2344bca6ba8127ebe4abf2e35844cdd0f7c7c"
+  },
+  "economics:59": {
+    "value": 4,
+    "sha": "46cd36cd20bfb0f4e9abddcd8f36414b38b2d724814d7d7fdcef9b4baaee859a"
+  },
+  "economics:61": {
+    "value": 6,
+    "sha": "134d5fc817016b945d7fdb0e11e0ba1c43b9114576b9a1579af52570e5f452ce"
+  },
+  "economics:65": {
+    "value": 1,
+    "sha": "b6bdc96aaaeddc587e1cc7d3823c190a21900a06546c7de89ff60baa2a43919e"
+  },
+  "economics:73": {
+    "value": 10,
+    "sha": "1410734002e82f4e47b578085053fabe09bb103aac228598d0772d144ad9549c"
+  },
+  "economics:74": {
+    "value": 0,
+    "sha": "34ff738eb46fecb0f6dd4b6218f72bb4dc1aa45aa545484298aa9f2590521f38"
+  },
+  "economics:78": {
+    "value": 1,
+    "sha": "19d6a1f2422187519102d4eecc3628630e84bf199923cc23d21ad4247db3a161"
+  },
+  "economics:79": {
+    "value": 1,
+    "sha": "f8e181a1a91b7e8b52129bafddd50429d22efad669c10d31855659722515ad08"
+  },
+  "economics:89": {
+    "value": 8,
+    "sha": "06fc1a742bae0bb3cbb4ff60291d205f4e410bc588c36f0d9b5ce4fbede1baad"
+  },
+  "economics:93": {
+    "value": 9,
+    "sha": "bf2222f0dcfe37c6c6dc1908e7207771cd50a3ff6f6783bbbcdd601122443b89"
+  },
+  "economics:94": {
+    "value": 19,
+    "sha": "dea096d7d30313043ad8baef0d5d2b3583f7ea0c24ab86ec55a6c9ac5d76ebef"
+  },
+  "economics:97": {
+    "value": 2,
+    "sha": "7937cb4a97368289cd0402ff80272bd246104892c71256500d5d23f00a83e025"
+  },
+  "economics:98": {
+    "value": 6,
+    "sha": "52caf10f7dca28e8d502a8427a6b4fdee3990d3213be942af180fab58d61a035"
+  },
+  "economics:100": {
+    "value": 1,
+    "sha": "e9c3e64166a0e17cdafe4a7853782c9325feeca0b8def4964d8731b946d4500a"
+  },
+  "economics:102": {
+    "value": 0,
+    "sha": "cdf523295103f6f5fde4ccf5e2ff90ccb1852838183f7fb00e3249f8b2464e55"
+  },
+  "psychology:1": {
+    "value": 0,
+    "sha": "ea52f7cbab2303ab7130953d16209589c94181b0c9de1cf7316edbfce5ab6304"
+  },
+  "psychology:2": {
+    "value": 1,
+    "sha": "99fb0fc23135f90c01c3b83cefa2453841f9f5efec1f411d852bf2ee6ac8da0b"
+  },
+  "psychology:5": {
+    "value": 10,
+    "sha": "7fc5eabcb590a977d2ddfdfa84d99e1d30a1ef5b9db53cb2884663fafd4feb9f"
+  },
+  "psychology:8": {
+    "value": 3,
+    "sha": "c726c8d1b5f5b85fe787d2646c92433a7aa2b4e322728a909c044721f7997aa1"
+  },
+  "psychology:12": {
+    "value": 1,
+    "sha": "bc3786a4d300a9940bc535eb01b30113785d9d4b580fbd3491bdd5f919a0df46"
+  },
+  "psychology:14": {
+    "value": 0,
+    "sha": "4d7a1e884bf1b413d123d8012865f46f9e7b2bbad86e5b1ba29f23ff4aada6a4"
+  },
+  "psychology:22": {
+    "value": 4,
+    "sha": "0b31350c11291230fff361e4f2e8c72d1a66ca4de68a8a070aa89f7904333e8b"
+  },
+  "psychology:23": {
+    "value": 2,
+    "sha": "db200bf577ac8b9fed7f1e64d934d16e31fd53d727cc4ae6490550d8aecf8e2c"
+  },
+  "psychology:27": {
+    "value": 1,
+    "sha": "a0dc64cdf049369b3b87fe3ddc47ac6d9424e256086588d113923352a9bb45fc"
+  },
+  "psychology:31": {
+    "value": 1,
+    "sha": "4cbfaad342a72acf65b6b67a4ff6bd5e7799af1a5f7d68196d0f3a2e21105aa8"
+  },
+  "psychology:41": {
+    "value": 4,
+    "sha": "2f9c864ef57bdcde3713718aafc8bd96c01b13a3e0149c6f0bd72a4ae64be320"
+  },
+  "psychology:46": {
+    "value": 1,
+    "sha": "fb1a629e0bf579fe3e31ea2518e87fffbf298a2b1146a4ffc787f2e9d22d74fa"
+  },
+  "psychology:51": {
+    "value": 1,
+    "sha": "b25ba17034f9102d2202a67f39195d1d888fb924fe73cc2f68c3e052b47f1f62"
+  },
+  "psychology:57": {
+    "value": 4,
+    "sha": "e070ab7603a5ac70951aed8eee671a41f93f9048fce28e172eaac01cc64ffdb8"
+  },
+  "psychology:60": {
+    "value": 1,
+    "sha": "d816232f730f498e1d71e302377ddd5c17f6f162001a2e79f2af8aea4e768df6"
+  },
+  "psychology:61": {
+    "value": 1,
+    "sha": "ecda6deafa8e6492c266bbb678c023b1d5b1c263773f84d0358b33de35775818"
+  },
+  "psychology:62": {
+    "value": 10,
+    "sha": "5b734707a412e4df19afc9195df9c3127c57e9be88c8c992bcabc60156c8fd85"
+  },
+  "psychology:70": {
+    "value": 1,
+    "sha": "2135fe26d6e9ab41e651efb22dd3fd7f498ddd1ff26d19e253bf87b5379ec7d2"
+  },
+  "psychology:72": {
+    "value": 3,
+    "sha": "a0de720a93c846207b3dfe6c5cb5621cc68fee49e71a5e7d1602b45942ee5366"
+  },
+  "psychology:74": {
+    "value": 1,
+    "sha": "0ce6ed3bcf4ec4d451af45ff64e0e1092df35a9b70c2bb136015c03c14ebeb5e"
+  },
+  "psychology:75": {
+    "value": 3,
+    "sha": "034551ac0132a858b34f65e61ddbd1bd9cd784e2c845a4adcb01be968f57666e"
+  },
+  "psychology:77": {
+    "value": 4,
+    "sha": "a460a957670187cbf72fbd8052cb022ecdaef3c2029dbe2b7efca44c1f6d32fc"
+  },
+  "psychology:87": {
+    "value": 1,
+    "sha": "2754261a3144bab670285d9c4c6be946121aa64c92419f8024f6061730906185"
+  },
+  "psychology:94": {
+    "value": 4,
+    "sha": "d0af13efbcb30f399ef4f6eebce26646ced5a6d544911bebae59419c54ae9f0f"
+  },
+  "psychology:98": {
+    "value": 2,
+    "sha": "c4d61997132225309c4cefbcded06a3a95b50202bdee5314de7d1382b2882ec7"
+  }
+}
