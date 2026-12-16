@@ -6,6 +6,8 @@ recurrence. The paired gain was +0.252 [0.074, 0.461], meeting the
 0.06 matching margin and scored 19.847. The results support reuse on this
 derived workload. They do not establish that the fixed rule is optimal.
 
+The [follow-up comparison](../cqa-memory/README.md) applies two published memory rules to these histories. It is separate from the original test.
+
 ## Construction
 
 The [BEIR release](https://huggingface.co/datasets/BeIR/cqadupstack) of
@@ -72,7 +74,7 @@ The [case archive](cases.json) records each forum, probe and matched key
 for which selective promotion changed nDCG@10 in at least one of the 100
 sampled histories. Each of the 26 affected questions had just one such key.
 Of the 16 gains and 10 losses, all gains and nine losses followed a match
-to the correct issue. Page 14 of the [primary report](../../submission/main.pdf)
+to the correct issue. Page 15 of the [primary report](../../submission/main.pdf)
 traces four examples.
 
 The archive records post IDs, ranks, scores and history counts. The first

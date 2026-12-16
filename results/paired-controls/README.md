@@ -1,6 +1,6 @@
 # Two exploratory comparisons on archived rankings
 
-These checks follow the results on pages 12–13 of the [primary paper](../../submission/main.pdf). Both were specified after inspecting the data. The [proposed extensions](../../experiments/README.md#possible-extensions) describe independent follow-up tests.
+These checks follow the results on pages 12 and 14 of the [primary paper](../../submission/main.pdf). Both were specified after inspecting the data. The [proposed extensions](../../experiments/README.md#possible-extensions) describe independent follow-up tests.
 
 All changes are **nDCG@10 points** at 50% simulated recurrence. Each task or forum has equal weight. Intervals use 10,000 paired question bootstrap samples within tasks, seed 20261213, with histories and model outputs fixed. The 95% intervals are nominal, without adjustment for multiple comparisons.
 
@@ -10,7 +10,7 @@ The earlier comparison changed both reranking and the rule for moving a remember
 
 - **A** always runs GroupRank and fusion. Only a remembered passage in the raw top ten may move to first place.
 - **B** skips both GroupRank passes when the remembered passage is in the raw top ten and moves it to first in the raw list. On every other request it returns the same fused list as A.
-- **C** skips on exactly the same requests as B. When reranking runs, it also permits promotion from raw ranks 11–100. This is the top-ten bypass policy in Table 7.
+- **C** skips on exactly the same requests as B. When reranking runs, it also permits promotion from raw ranks 11–100. This is the top-ten bypass policy in Table 8.
 
 | Paired change | Nine evaluation tasks, 1,077 issues | All twelve tasks, 1,384 issues |
 |---|---:|---:|
@@ -18,7 +18,7 @@ The earlier comparison changed both reranking and the rule for moving a remember
 | C − B, allow promotion from ranks 11–100 after reranking | −0.147 [−0.251, −0.052] | −0.137 [−0.223, −0.056] |
 | C − A, both changes | −0.628 [−0.932, −0.323] | −0.830 [−1.118, −0.541] |
 
-The nine-task replay attributes most of the loss to bypass itself. Table 7 compares C with memory-free fusion, so its baseline differs from A. The twelve-task column includes development issues. Each interval comes from the paired difference for that row. All model calls ran in the original study.
+The nine-task replay attributes most of the loss to bypass itself. Table 8 compares C with memory-free fusion, so its baseline differs from A. The twelve-task column includes development issues. Each interval comes from the paired difference for that row. All model calls ran in the original study.
 
 ## Review and matching on CQADupStack
 

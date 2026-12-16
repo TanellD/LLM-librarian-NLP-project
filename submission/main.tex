@@ -17,7 +17,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-When a question returns, should a search engine promote the passage chosen last time? I construct recurring requests for 1,384 BRIGHT issues and test Librarian, a memory that can move one passage to first place. At 50\% simulated recurrence, changing the reviewer from MiniLM to DeepSeek V4.1 Flash improved reasoning-query DIVER by 0.90 \nd{} points $[0.58,1.23]$. A separate nine-task test after reranking gave an inconclusive gain over fusion ($+0.285$ $[-0.027,0.602]$). I then restricted promotion to the retriever's top ten. On 914 CQADupStack issues with user-written questions, the fixed policy gained 0.252 points $[0.074,0.461]$ over BM25--E5 fusion. Removing the match margin gained a further 0.404 points. Skipping reranking saved tokens in replay but reduced quality relative to always reranking with selective promotion.
+When a question returns, should a search engine promote the passage chosen last time? I construct recurring requests for 1,384 BRIGHT issues and test Librarian, a memory that can move one passage to first place. At 50\% simulated recurrence, changing the reviewer from MiniLM to DeepSeek V4.1 Flash improved reasoning-query DIVER by 0.90 \nd{} points $[0.58,1.23]$. A separate nine-task test after reranking gave an inconclusive gain over fusion ($+0.285$ $[-0.027,0.602]$). I then restricted promotion to the retriever's top ten. On 914 CQADupStack issues with user-written questions, the fixed policy gained 0.252 points $[0.074,0.461]$ over BM25--E5 fusion. Removing the match margin gained a further 0.404 points. In a follow-up, the fixed policy trailed an adapted ERM index update by 0.483 points. Its difference from Proximity cache lookup was inconclusive. Skipping reranking saved tokens in replay but reduced quality relative to always reranking with selective promotion.
 
 \par\noindent\href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{Project code, data construction and offline replay on GitHub}}
 \end{abstract}
@@ -37,11 +37,12 @@ A technical question often describes symptoms without naming the underlying conc
 BRIGHT \cite{bright} tests this gap across questions that require reasoning to connect the request to a document. One response is to reformulate the query before retrieval. Hypothetical Document Embeddings (HyDE) uses a generated document to guide dense search \cite{hyde}. DIVER \cite{diver} combines expansion, retrieval and reranking. These approaches motivate two different tests here. I first ask how feedback changes a fixed reasoning-query ranking. I then ask how much room remains for promotion when a reranker has already examined the original-query candidates.
 
 \subsection{What should persist between requests?}
-A semantic cache such as GPTCache \cite{gptcache} can reuse a previous model response when a new prompt is sufficiently similar. For a search engine, the reusable object could instead be the entire result list. That choice carries a risk. Even when two requests describe the same issue, a later constraint can make much of the old ranking irrelevant.
+GPTCache \cite{gptcache} can return a previous answer to a similar prompt. Proximity \cite{proximity} instead caches the retrieved document list. A close match avoids another database lookup. Its authors study latency and answer accuracy on MMLU and MedRAG. A list that saves time may still miss a new constraint.
 
-Evolving Retrieval Memory (ERM) \cite{hu26erm} retains experience by updating document keys with useful parts of query expansions after checking correctness. A revised document key can influence multiple future requests without an explicit cache hit. The intervention is consequently harder to attribute to one historical match.
+Evolving Retrieval Memory (ERM) \cite{hu26erm} changes the index. After a successful search or answer, expansion units that make a document more similar to the earlier query can update its key. This can change which documents enter future rankings. The paper reports retrieval quality at rank one on BRIGHT and BEIR.
 
-Librarian stores an earlier request and an optional passage identifier outside the index. A match authorizes at most one move within a fresh candidate list. This makes it possible to replay the same decision with another reviewer or matching rule. It also imposes a strict limit on what memory can repair. A missing document stays missing.
+Librarian performs a fresh search and can promote one previously selected passage already among the candidates. It cannot recover a missing document. To compare these choices, I evaluate the cache lookup and key update on the same forum histories as Librarian, using \nd{} throughout (Section~\ref{sec:memory-comparison}).
+
 
 \subsection{A control for the construction itself}
 An exact text cache misses shortened requests. A more informative control knows how I shortened them and applies the same operation to the full query. Giving this prefix lookup and the semantic matcher identical feedback separates the contribution of matching from the value of the passage itself.
@@ -222,7 +223,7 @@ The primary control is the same current ranking without memory. I also test lite
 
 Paired intervals resample questions within tasks, retaining all observations of a question together. I use 10,000 draws and the 2.5th and 97.5th percentiles of the task-mean difference. The default bootstrap seed is 20261213. Intervals condition on these tasks, histories, rankings and decisions. They do not include new model calls or variation from training the adaptive control again.
 
-For both primary ranking tests I required a positive lower 95\% endpoint. I used 30,000 paired draws for Bonferroni intervals on the three paraphrase contrasts. For 17 BRIGHT alternatives, 50,000 draws gave the 95th percentile of the maximum absolute centered and standardized change. This common multiplier gives simultaneous intervals for the specified family. Other secondary intervals are nominal.
+For both primary ranking tests I required a positive lower 95\% endpoint. I used 30,000 paired draws for Bonferroni intervals on the three paraphrase contrasts. For 17 BRIGHT alternatives, 50,000 draws gave the 95th percentile of the maximum absolute centered and standardized change. This common multiplier gives simultaneous intervals for the specified family. Section~\ref{sec:memory-comparison} adjusts two further contrasts. Other intervals are nominal.
 
 \clearpage
 \section{Results on BRIGHT}
@@ -348,7 +349,8 @@ Total / mean & 914 & 19.191 & 19.321 & 19.443 & 19.847\\
 $\Delta$ vs. fusion & --- & --- & $+0.129$ & $+0.252$ & $+0.656$\\
 \hline
 \end{tabular}
-\caption{CQADupStack at 50\% recurrence. Forum means of \nd{} have equal weight. First result stores the top hit of the earlier BM25 search. MiniLM selects from the same 20 candidates. Both use a 0.06 margin. The last column removes only that margin from MiniLM. All memory policies require two keys and raw top-ten support.}
+\caption{CQADupStack at 50\% recurrence. Forum means of \nd{} have equal weight. First result stores the top hit of the earlier BM25 search. MiniLM selects from the same 20 candidates. Both use a 0.06 margin. The last column removes only that margin from MiniLM. All memory policies in this table require two keys and raw top-ten support.}
+\label{tab:forum}
 \end{table}
 
 BM25 alone scored 15.539. The fixed MiniLM policy changed 2.05\% of rankings and gained $0.252$ points $[0.074,0.461]$ over fusion. Five forums improved, one tied and two declined. Omitting each forum in turn left gains of 0.163 to 0.295. The positive lower endpoint meets the primary criterion on this workload.
@@ -363,6 +365,43 @@ Allowing all 100 candidates at the same margin scored 19.502. Selective minus un
 Removing the margin raised correct matches among recurring probes from 13.43\% to 54.84\%. The gain over the fixed rule was $+0.404$ $[0.169,0.700]$. Promotions from other issues rose from 0.12\% to 0.64\% of all weighted probes. These secondary intervals are nominal.
 
 Without the margin, 72.14\% of probes matched a different issue, yet only 0.64\% changed order through such a match. A match alone cannot move a document.
+
+\clearpage
+\section{Three ways to reuse past searches}
+\label{sec:memory-comparison}
+I tested two adaptations of published methods on the same 914 questions and 100 histories per forum as in Table~\ref{tab:forum}. All methods share ID cutoffs, relevance judgments and the BM25--E5 baseline.
+
+\paragraph{Reusing a list.}
+Following Proximity \cite{proximity}, I returned the nearest earlier list if E5 cosine reached a threshold, otherwise the current list. A hit can return documents outside the current pool. I chose the cutoff on the other seven forums (0.70 to 1.00 in steps of 0.01, or off). A second cache first promotes MiniLM's choice within the stored list. Both caches read fixed histories without eviction.
+
+\paragraph{Updating the index.}
+I adapted ERM \cite{hu26erm} to use MiniLM's earlier choice as feedback. FLAN-T5-base generated a paraphrase and a possible answer from the earlier title alone. I weighted positive cosine gains by softmax, summed them per document and added up to two top units to its E5 key. I normalized the keys and reranked the same 100 BM25 candidates before fusion. This single batch omits iterative expansion and independent verification. A control adds the mean past query vector to the document key.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\hline
+Method & \nd{} & Change vs.\ fusion [95\% CI]\\
+\hline
+Fusion without memory & $19.191$ & ---\\
+Proximity lookup & $19.441$ & $+0.250\;[-0.451,\,+0.525]$\\
+Proximity with MiniLM review & $18.996$ & $-0.195\;[-0.513,\,+0.467]$\\
+ERM, one update batch & $19.926$ & $+0.735\;[+0.366,\,+1.125]$\\
+Key + mean query vector & $20.189$ & $+0.998\;[+0.550,\,+1.497]$\\
+Librarian, fixed margin & $19.443$ & $+0.252\;[+0.074,\,+0.461]$\\
+Librarian, no margin & $19.847$ & $+0.656\;[+0.332,\,+1.031]$\\
+\hline
+\end{tabular}
+\caption{Equal forum weights, 50\% recurrence. Intervals are pointwise and paired. The \repo{results/cqa-memory/README.md}{replay archive} includes thresholds, hit rates and controls.}
+\label{tab:memory-comparison}
+\end{table}
+
+\paragraph{Direct comparisons.}
+\begingroup\emergencystretch=2em
+I subtracted each alternative's score from that of fixed Librarian. The difference from Proximity was $+0.002$ $[-0.360,\,+0.822]$. This interval includes zero. The difference from ERM was $-0.483$ $[-0.891,\,-0.106]$. ERM scored higher in seven of eight forums.
+I used paired 97.5\% intervals with a Bonferroni correction for two contrasts. I resampled questions within forums 10,000 times and refit cache cutoffs each time. A post hoc check without the margin gave $-0.080$ vs.\ ERM (nominal 95\% CI $[-0.396,0.215]$). This exploratory test on known data evaluates ranking only. It cannot establish latency gains or compare the full systems.\par\endgroup
+
 
 \clearpage
 \section{Recurrence and the cost of reranking}
@@ -442,7 +481,7 @@ The \href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{repos
 I used GPT-6.1 Sol via Codex and DeepSeek to find sources, GPT-6.1 Sol for programming, GPT-6.3 Astra for writing and reproducibility checks, and Codex for analysis, diagrams and editing.
 
 \section{Conclusion}
-On shortened BRIGHT requests, changing the reviewer reversed the effect of memory. Prefix and semantic lookup performed similarly with the same evidence. The planned test found no clear gain after reranking. Bypass would have saved 10.51\% of calls, short of the 20\% target. On user-written duplicates, memory improved fusion. Removing the margin raised the mean further but led to more promotions from other issues.
+On shortened BRIGHT requests, changing the reviewer reversed the effect of memory. Prefix and semantic lookup performed similarly with the same evidence. The planned test found no clear gain after reranking. Bypass would have saved 10.51\% of calls, short of the 20\% target. On user-written duplicates, memory improved fusion. Removing the margin raised the mean further but led to more promotions from other issues. In the exploratory forum comparison, fixed Librarian trailed the ERM adaptation. The simple mean query update scored highest in Table~\ref{tab:memory-comparison}.
 
 \paragraph{Possible extensions.}
 At 50\% recurrence, how does recognition change as memory grows? I would vary the number of past issues and, separately, store one or several phrasings per issue. Pairs differing in one constraint, such as a software version, could reveal when a looser margin promotes the wrong passage.

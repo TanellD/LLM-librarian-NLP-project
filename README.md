@@ -1,6 +1,6 @@
 # LLM Librarian
 
-[Primary report · 16 pages](submission/main.pdf) | [LaTeX](submission/main.tex) | [Six-page summary](submission/short.pdf) | [Detailed report](submission/detailed.pdf) | [Full source](submission/detailed.tex) | [Recurring BRIGHT dataset](datasets/recurring-bright/README.md)
+[Primary report · 17 pages](submission/main.pdf) | [LaTeX](submission/main.tex) | [Six-page summary](submission/short.pdf) | [Detailed report](submission/detailed.pdf) | [Full source](submission/detailed.tex) | [Recurring BRIGHT dataset](datasets/recurring-bright/README.md)
 
 When a question returns in different words, can a retriever reuse evidence from the first encounter?
 
@@ -12,7 +12,9 @@ The [top-ten bypass replay](results/group9/cost.md) avoided **18.69% of reranker
 
 The [external CQADupStack test](results/cqa/README.md) uses 914 naturally worded issues across eight technical forums, with simulated histories. On a separate BM25 and E5 pipeline, selective reuse raised nDCG@10 from 19.19 to 19.44 (paired gain +0.252, 95% interval +0.074 to +0.461). A secondary control without the matching margin reached 19.85 but promoted evidence from other issues more frequently. Keeping the margin and allowing all 100 candidates scored 19.502. Selective minus unrestricted promotion was −0.059 [−0.217, +0.088]. The evidence supports reuse on this workload while leaving the value of the top-ten restriction uncertain.
 
-Page 14 of the primary report examines four examples from the [case archive](results/cqa/README.md#error-analysis). Of 914 CQADupStack questions, 16 improved and 10 declined in at least one simulated history. Nine of the ten losses occurred even when the earlier question matched the correct issue.
+Page 13 compares [adaptations of Proximity and Evolving Retrieval Memory](results/cqa-memory/README.md) on those same histories. Fixed Librarian scored 19.443, Proximity lookup 19.441 and the ERM update 19.926. The paired differences, subtracting each alternative from fixed Librarian, were +0.002 [−0.360, +0.822] and −0.483 [−0.891, −0.106] respectively. These 97.5% intervals account for two comparisons. The first is inconclusive and the second favors ERM. Adding the mean historical query vector to the document key scored 20.189. This exploratory comparison measures ranking on previously examined data.
+
+Page 15 of the primary report examines four examples from the [case archive](results/cqa/README.md#error-analysis). Of 914 CQADupStack questions, 16 improved and 10 declined in at least one simulated history. Nine of the ten losses occurred even when the earlier question matched the correct issue.
 
 The [adaptive promotion study](results/adaptive/README.md) trained on three domains and evaluated on nine others. The fixed top-ten rule scored 31.98 and the learned rule scored 31.80. A prefix lookup given the same feedback and restriction also scored 31.98 on shortened questions.
 
@@ -38,7 +40,7 @@ The separate [230-question bypass study](results/bypass-validation/README.md) sa
 
 ## Experiment guide
 
-Page 15 of the paper outlines [ten possible extensions](experiments/README.md#possible-extensions), including memory size, multiple phrasings per issue, changing constraints and stale evidence. The study designs specify what to vary, what to hold fixed and how to measure the outcome.
+Page 16 of the paper outlines [ten possible extensions](experiments/README.md#possible-extensions), including memory size, multiple phrasings per issue, changing constraints and stale evidence. The study designs specify what to vary, what to hold fixed and how to measure the outcome.
 
 Two [completed exploratory comparisons](results/paired-controls/README.md) separate the effect of skipping GroupRank from changing the promotion rule and compare MiniLM with storing the first BM25 result under both matching rules. Both use archived rankings at 50% simulated recurrence.
 
@@ -101,6 +103,7 @@ python scripts/cqa_replay.py --check
 python scripts/cqa_cases.py --check
 python scripts/practical_effects.py --check
 python scripts/paired_controls.py --check
+python scripts/cqa_memory.py --check
 python -m unittest discover -s tests
 ```
 

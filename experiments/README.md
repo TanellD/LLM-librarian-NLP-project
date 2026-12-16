@@ -1,6 +1,8 @@
 # Experiment index
 
-The [primary paper](../submission/main.pdf) ends with possible extensions on page 15. The [study designs below](#possible-extensions) describe what to test next. Two [completed exploratory comparisons](../results/paired-controls/README.md) use archived rankings and provide starting points for independent replication.
+The [primary paper](../submission/main.pdf) ends with possible extensions on page 16. The [study designs below](#possible-extensions) describe what to test next. Two [completed exploratory comparisons](../results/paired-controls/README.md) use archived rankings and provide starting points for independent replication.
+
+Page 13 compares Librarian with [Proximity lookup and an ERM key update](../results/cqa-memory/README.md) on the same 914 forum questions. That comparison used existing test data and is exploratory.
 
 ## Earlier experiments
 
@@ -23,7 +25,7 @@ These are proposed follow-ups. Some build on existing pilots. For each study, sp
 
 ### 1. How does memory size affect recognition?
 
-[Figure 3](../submission/main.pdf#page=13) varies the weight of recurring requests while holding memory fixed. To vary memory size at 50% recurrence, retain the same probes and pin the correct earlier entry for repeats. Exclude it for new issues. Add progressively larger, nested samples of other eligible entries from the same task. Target 10%, 25%, 50%, 75% and 90% of the eligible pool. Keep at least two distinct entries, respect the forum ID cutoff and report any exclusions and actual counts.
+[Figure 3](../submission/main.pdf#page=14) varies the weight of recurring requests while holding memory fixed. To vary memory size at 50% recurrence, retain the same probes and pin the correct earlier entry for repeats. Exclude it for new issues. Add progressively larger, nested samples of other eligible entries from the same task. Target 10%, 25%, 50%, 75% and 90% of the eligible pool. Keep at least two distinct entries, respect the forum ID cutoff and report any exclusions and actual counts.
 
 Freeze past selections and current rankings. Measure repeat recognition, promotions from other issues, lookup latency and storage. Compare randomly added entries with equally many close alternatives to test whether confusing neighbors drive the effect.
 
