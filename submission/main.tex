@@ -1,108 +1,320 @@
 \documentclass{article}
-\usepackage{amsmath,amsthm,amssymb}
+\usepackage{amsmath,amssymb}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{10pt}
+\setlength{\abovecaptionskip}{6pt}
+\renewcommand{\arraystretch}{1.10}
+\newcommand{\repo}[2]{\href{https://github.com/TanellD/LLM-librarian-NLP-project/blob/main/#1}{\underline{#2}}}
+\newcommand{\nd}{nDCG@10}
 \title{When Does Retrieval Memory Help?\\[3pt]{\large Selective Evidence Reuse for Recurring Questions}}
-\author{Davydov Danil}
+\author{Davydov Danil\\[2pt]\small NLP Course, Autumn 2026}
 \date{December 2026}
-
 \begin{document}
 \maketitle
 \begin{abstract}
-When a question returns, can a search system trust a passage selected last time? I extend BRIGHT with recurring requests for 1,384 issues. Librarian matches a request to its history and can move one reviewed passage to first place. At 50\% simulated recurrence, replacing MiniLM with DeepSeek V4.1 Flash on the same candidates improved reasoning-query DIVER by 0.90 nDCG@10 points $[0.58,1.23]$. In a separate nine-task test with reranking, the prespecified gain over fusion was inconclusive ($+0.285$ $[-0.027,0.602]$). After inspecting BRIGHT, I required the passage to rank in the retriever's top ten. On 914 CQADupStack issues, this policy improved BM25--E5 fusion by 0.252 points $[0.074,0.461]$. Allowing the entire candidate pool gave a similar score.
+When a question returns, should a search engine promote the passage chosen last time? I construct recurring requests for 1,384 BRIGHT issues and test Librarian, a memory that can move one passage to first place. At 50\% simulated recurrence, changing the reviewer from MiniLM to DeepSeek V4.1 Flash improved reasoning-query DIVER by 0.90 \nd{} points $[0.58,1.23]$. A separate nine-task test after reranking gave an inconclusive gain over fusion ($+0.285$ $[-0.027,0.602]$). I then restricted promotion to the retriever's top ten. On 914 CQADupStack issues with user-written questions, the fixed policy gained 0.252 points $[0.074,0.461]$ over BM25--E5 fusion. Removing the match margin gained a further 0.404 points. Skipping reranking saved tokens in replay but reduced quality relative to always reranking with selective promotion.
 
-\par\noindent\href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{Project code and data construction on GitHub}}
+\par\noindent\href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{Project code, data construction and offline replay on GitHub}}
 \end{abstract}
 
 \section{Introduction}
-In one synthetic request a user asks why colors appear behind closed eyelids. The original question also asks whether this counts as vision and why the colors appear outside complete darkness. An earlier explanation may answer the first question while missing a condition in the second. This example from the biology workload illustrates two decisions a retrieval system must make. Has the issue returned? Does the earlier passage deserve first place?
+A user asks where Android stores downloaded applications. The current search ranks a previously selected target first, but fusion drops it to 37th. Should the system restore it? In another request, the retriever ranks a general post about finding apps second, yet the user wants a release date. Promoting that post displaces a better result. Both cases occur in the evaluation on page~\pageref{sec:errors}.
 
-I vary the share of recurring requests while keeping the questions and corpora fixed. By counting unresolved issues as well as successful searches, I can measure the cost of reusing poor evidence. I compare reviewers on identical candidates, test how much semantic matching adds over a literal lookup, and examine whether a confident match can justify skipping reranking.
+I ask when a match justifies reusing a passage. I vary the share of returning issues, including unresolved ones, and test the policy on a second collection with different wording and retrieval models.
 
-\paragraph{Team.} I am the sole author. I designed the workload and experiments, checked the sources and results, and wrote the report with AI assistance disclosed on page~6.
+\paragraph{Team.} I am the sole author. I designed the study, checked the sources and results, and prepared the report. Section~\ref{sec:limits} describes AI assistance.
 
 \clearpage
 \section{Related work}
-BRIGHT tests retrieval when the link between a question and a passage requires reasoning \cite{bright}. DIVER expands the query, retrieves candidates and combines several rerankers \cite{diver}. Its full pipeline scores 46.8 nDCG@10 on standard BRIGHT. Here I use individual components with simulated histories. I compare memory policies against the same current ranking within each experiment.
+\subsection{Finding evidence beyond lexical overlap}
+A technical question often describes symptoms without naming the underlying concept. BM25 \cite{bm25} rewards matching terms and is particularly useful when a specific name or error message appears in both texts. Dense encoders such as E5 \cite{e5} can match different expressions of the same idea. Both approaches can retrieve a topically similar passage that fails to address a decisive constraint.
 
-Evolving Retrieval Memory updates document keys with information from query expansions after checking answer correctness \cite{hu26erm}. Librarian leaves the index fixed. It stores the earlier text and a selected passage ID, so a later query can retrieve that decision by meaning. A literal cache offers a simpler alternative when the earlier wording can be reconstructed. I give both matchers the same reviewed passages to isolate the value of semantic matching.
+BRIGHT \cite{bright} tests this gap across questions that require reasoning to connect the request to a document. One response is to reformulate the query before retrieval. Hypothetical Document Embeddings (HyDE) uses a generated document to guide dense search \cite{hyde}. DIVER \cite{diver} combines expansion, retrieval and reranking. These approaches motivate two different tests here. I first ask how feedback changes a fixed reasoning-query ranking. I then ask how much room remains for promotion when a reranker has already examined the original-query candidates.
 
+\subsection{What should persist between requests?}
+A semantic cache such as GPTCache \cite{gptcache} can reuse a previous model response when a new prompt is sufficiently similar. For a search engine, the reusable object could instead be the entire result list. That choice carries a risk. Even when two requests describe the same issue, a later constraint can make much of the old ranking irrelevant.
+
+Evolving Retrieval Memory (ERM) \cite{hu26erm} retains experience by updating document keys with useful parts of query expansions after checking correctness. A revised document key can influence multiple future requests without an explicit cache hit. The intervention is consequently harder to attribute to one historical match.
+
+Librarian stores an earlier request and an optional passage identifier outside the index. A match authorizes at most one move within a fresh candidate list. This makes it possible to replay the same decision with another reviewer or matching rule. It also imposes a strict limit on what memory can repair. A missing document stays missing.
+
+\subsection{A control for the construction itself}
+An exact text cache misses shortened requests. A more informative control knows how I shortened them and applies the same operation to the full query. Giving this prefix lookup and the semantic matcher identical feedback separates the contribution of matching from the value of the passage itself.
+
+\clearpage
+\subsection{Published results and comparable baselines}
+Table~\ref{tab:literature} shows how much the query and the stages of a retrieval system matter even before memory enters the picture. In the same DIVER study, changing only the reported query condition for BM25 moves the mean from 14.5 to 27.0. A claim about memory therefore needs a baseline with the same current input.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrr}
+\hline
+System & Input or pipeline & \nd & Source\\
+\hline
+BM25 & Original & 14.5 & A\\
+ReasonIR-8B & Original & 24.4 & A\\
+DIVER-Retriever v1 & Original & 28.9 & A\\
+DIVER-Retriever v2 & Original & 31.9 & A\\
+BM25 & GPT-4 reasoning & 27.0 & A\\
+DIVER-Retriever v1 & GPT-4 reasoning & 32.1 & A\\
+DIVER-Retriever v1 & DIVER-QExpand & 33.9 & A\\
+\hline
+DIVER v2 & Full pipeline & 45.8 & B\\
+DIVER v3 & Full pipeline & 46.8 & B\\
+NeMo Retriever & Agentic search & 50.9 & C\\
+\hline
+\end{tabular}
+\caption{Published twelve-task BRIGHT scores in points. A and B refer to Tables 3 and 2 of \cite{diver}, respectively. C is NVIDIA's short-document submission \cite{agent}. These rows provide context. I did not rerun these complete systems.}
+\label{tab:literature}
+\end{table}
+
+\paragraph{Three comparisons in this study.}
+For the reviewer test, I keep each current reasoning-query list fixed and change the decision on the same twenty earlier candidates. For the reranker test, I compare promotion with an unchanged fused ranking on nine tasks. For the external test, I compare the policy with BM25 and E5 fusion on the same lower-ID documents. Only differences within each comparison estimate that policy's contribution.
+
+\paragraph{Why the numbers differ.}
+My reasoning-query baseline of 32.58 uses distributed top-100 lists \cite{diverpools} before QRRanker. The question IDs and texts matched BRIGHT, but the supplied relevance sets differed on 24 questions. I used the original BRIGHT labels for both arms. The 32.58 score is specific to this replay. I cannot attribute its difference from the published 32.1 to any single factor.
+
+The full DIVER v3 system also uses a different retriever and reranking configuration. My component tests cannot determine whether adding memory improves its published result. The same limitation applies to the agentic system, for which I have no per-request traces.
+
+\clearpage
 \section{Constructing recurring requests}
-\paragraph{BRIGHT.}
-I retain the original collections, exclusions and labels for 1,384 issues in twelve tasks. Each full question is the later request. Its earlier version uses the first half of its whitespace-delimited words, rounded up and capped at 24 words. The prefix control applies this rule to the later question and requires a unique match.
+\subsection{BRIGHT}
+I use the short-document collections, official positive identifiers and query-specific exclusions from \href{https://huggingface.co/datasets/xlangai/BRIGHT}{\underline{BRIGHT} (CC BY 4.0)} \cite{bright}. An issue is a task and question ID. The later request is always the original question. A stored request represents a possible earlier encounter with that issue.
 
-DeepSeek V4.1 Flash also rewrote each question without answers, passages or labels. No rewrite was a literal prefix, but 407 lost a numeric string, sometimes a possible constraint. These synthetic pairs may differ in meaning.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrl}
+\hline
+Task & Issues & Keys & Use in reranker study\\
+\hline
+Biology & 103 & 51 & Development\\
+Economics & 103 & 51 & Development\\
+Psychology & 101 & 50 & Development\\
+\hline
+Earth science & 116 & 58 & Evaluation\\
+Robotics & 101 & 50 & Evaluation\\
+Stack Overflow & 117 & 58 & Evaluation\\
+Sustainable living & 108 & 54 & Evaluation\\
+LeetCode & 142 & 71 & Evaluation\\
+Pony & 112 & 56 & Evaluation\\
+AoPS & 111 & 55 & Evaluation\\
+TheoremQA questions & 194 & 97 & Evaluation\\
+TheoremQA theorems & 76 & 38 & Evaluation\\
+\hline
+\end{tabular}
+\caption{All 1,384 scored issues. Keys count earlier requests sampled per history within each task. The 307 development-domain issues also contribute to the descriptive twelve-task results.}
+\label{tab:bright}
+\end{table}
 
-\paragraph{Development and evaluation.}
-Of 307 issues in biology, economics and psychology, 77 had earlier synthetic rewordings prepared from the originals. I initially reserved the other 230, then used all 307 for policy development. For the remaining nine tasks (1,077 issues), retrieval results and reviews were known when I fixed the primary test, but reranker outputs were new. All twelve-task means include development data.
+\paragraph{Two historical versions.}
+The first takes half the whitespace-delimited words, rounded up and capped at 24 words. The second is a rewrite by DeepSeek V4.1 Flash, which receives only the question. Median length falls from 89.5 word tokens to 43. None of the rewrites is a literal prefix. In 407 pairs a numeric string disappears, including every LeetCode pair. Losing an example and losing a constraint have different implications, so I test sensitivity to excluding these pairs.
 
-\paragraph{CQADupStack.}
-I use user-written duplicates \cite{cqa} from the BEIR release \cite{beir}. Across eight technical forums I retained all 914 queries with at least two linked lower-ID posts. The second-lowest linked ID supplies the earlier title. I remove all reserved posts from search and score the later query against its remaining lower-ID targets. This favors frequent duplicates. IDs approximate posting order but cannot date the links.
+\paragraph{What was known.}
+The earliest study used 77 synthetic rewordings prepared from the originals in the first three domains. For instance, an earlier biology request asks about colors behind closed eyelids, while the full question also asks whether this counts as vision. I initially reserved the remaining 230 issues. Later policy development used all 307. For the other 1,077 questions I knew retrieval outputs and reviews before fixing the primary reranking comparison. Only the GroupRank outputs were new.
 
-\noindent\small Source data and licenses are available from \href{https://huggingface.co/datasets/xlangai/BRIGHT}{\underline{BRIGHT} (CC BY 4.0)} and \href{https://huggingface.co/datasets/BeIR/cqadupstack}{\underline{CQADupStack} (CC BY-SA 4.0)}.\normalsize
+\clearpage
+\subsection{User-written duplicates in CQADupStack}
+Each BRIGHT rewrite was prepared with access to the full question. For a test on user-written duplicates, I use CQADupStack \cite{cqa} from the \href{https://huggingface.co/datasets/BeIR/cqadupstack}{\underline{BEIR release}} \cite{beir}. Its dataset card lists CC BY-SA 4.0. I retain eight technical forums and simulate the earlier searches and review decisions.
+
+\paragraph{Constructing an issue.}
+I keep every query in these forums with at least two linked posts of lower numeric ID. I reserve the second-lowest linked ID as the earlier request, using its title. This leaves at least one target older than the earlier request. I remove all reserved posts from the searchable corpus and score each later query against its remaining lower-ID linked posts. Distinct retained queries within a forum have disjoint target sets.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\hline
+Forum & Issues & Available & Chosen & Linked & Top ten\\
+\hline
+Android & 103 & 63 & 84 & 30 & 21\\
+GIS & 47 & 24 & 43 & 10 & 9\\
+Mathematica & 101 & 33 & 73 & 10 & 16\\
+Programmers & 119 & 47 & 92 & 25 & 13\\
+TeX & 329 & 106 & 286 & 39 & 17\\
+Unix & 113 & 41 & 90 & 16 & 9\\
+Webmasters & 63 & 32 & 51 & 8 & 6\\
+WordPress & 39 & 10 & 38 & 4 & 2\\
+\hline
+Total & 914 & 356 & 757 & 142 & 93\\
+\hline
+\end{tabular}
+\caption{Evidence before sampling histories. Available counts earlier top-20 lists containing a target. Chosen counts MiniLM selections. Linked and Top ten count selections in the gold set and in the later raw top ten, respectively. These two subsets can overlap.}
+\label{tab:availability}
+\end{table}
+
+\paragraph{Time and leakage.}
+Both searches admit only documents with lower IDs than the corresponding request. A later probe can match only historical keys with lower IDs. BM25 statistics still use the full remaining forum. The reviewer sees the earlier title and candidate text. It never sees the links used for scoring.
+
+The construction favors frequently duplicated problems. IDs approximate posting order but cannot establish when links were added or whether any earlier user resolved the issue. The resulting scores apply to a constructed workload. Live recurrence rates are unknown.
 
 \clearpage
 \section{Librarian}
-\paragraph{Offline review.}
-DIVER retrieves twenty passages per shortened request. I ask DeepSeek V4.1 Flash to choose a direct answer or essential reasoning step, allowing abstention. The MS MARCO MiniLM-L6-v2 cross-encoder \cite{mini} accepts the highest positive logit, if any. Neither sees the later query or its labels. Fresh paraphrase searches and CQADupStack use BM25 \cite{bm25} for the earlier search.
+\subsection{Writing and reading memory}
+An entry $(h_i,p_i)$ stores the earlier request and either a passage identifier or an abstention. Keeping an unresolved key matters. A close match to a failed search should prevent the system from silently falling through to a less similar issue with a stored passage.
 
-\paragraph{Matching and promotion.}
-Within a task, E5-small-v2 \cite{e5} embeds both requests. I require two available history keys and a gap of at least $\tau$ between the two highest cosine similarities. The best match must have a reviewed passage in the current top 100. Otherwise the ranking stays unchanged. Promotion moves that passage to first, preserving all other relative positions.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{figures/librarian-policy.pdf}
+\caption{Selective promotion. The current request supplies both the search query and the text used to match the earlier key. Failure at any check leaves the fused order intact. This version always reranks.}
+\label{fig:policy}
+\end{figure}
 
-The primary reranking test permits the full pool. After inspecting BRIGHT results, I also required the passage to rank in the raw top ten. I fixed this selective rule before scoring CQADupStack. Both policies retain all reranking calls. An adaptive control fits ridge regression on the 307 development issues using match and rank features. It promotes any in-pool choice with positive predicted nDCG change.
+Let $q$ be the new question. I encode $q$ and all available keys within its task using E5-small-v2 \cite{e5}, with the query prefix on both sides. Let $s_1$ and $s_2$ denote the two highest cosine similarities and let $p^*$ be the choice associated with the highest. The match passes when at least two keys are available and $s_1-s_2\geq\tau$. The gap measures ambiguity among available keys. Even an unrelated key can win by a wide margin.
 
-\section{Experimental setup}
-\paragraph{Rankings.}
-The reviewer comparison uses published reasoning-query DIVER rankings \cite{diverpools} and $\tau=0.03$. Subsequent tests use $\tau=0.06$. For BRIGHT, DIVER-GroupRank-7B \cite{diver7} scores the original-query DIVER-Retriever-4B-1020 top 100 in two shuffled passes of ten groups of ten. For CQADupStack, BM25 searches lower-ID titles and bodies, then E5 reranks 100 titles. Both tests fuse reranker rank $g$ and raw rank $r$ with the following weighted reciprocal rank fusion score \cite{rrf}.
-\[
+Write $R$ for the current ranking and $r(p)$ for a document's raw retrieval rank, infinite if absent. For a passing match with a stored choice I use the following rule.
+\begin{equation}
+ R'=\begin{cases}
+ [p^*]\mathbin{\Vert}(R\setminus\{p^*\}) & p^*\in R,\ r(p^*)\leq k,\\
+ R & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Here $\Vert$ concatenates lists. The remaining documents preserve their relative order. If matching fails or the reviewer abstained, I return $R$. The pool has 100 documents, so $k=100$ permits every in-pool choice. The selective version uses $k=10$. Both preserve recall at 100 even if they change the first ten.
+
+\clearpage
+\subsection{Which passage should be stored?}
+For shortened BRIGHT requests I retrieve twenty historical candidates with DIVER-Retriever-4B-1020. I compare two reviewers on the same candidates. The MS MARCO MiniLM-L6-v2 cross-encoder \cite{mini} scores each pair separately and accepts the largest positive logit. DeepSeek V4.1 Flash \cite{router} receives the list and is asked to select the strongest direct answer or essential reasoning step, returning zero if none qualifies. Neither sees the full later question or relevance labels.
+
+I fixed the Flash prompt after a 120-question pilot and reused those decisions alongside 1,264 further reviews. Fresh searches for the new BRIGHT paraphrases use BM25 followed by Flash. For CQADupStack I use BM25 and MiniLM throughout. This changes the reviewer as well as the retrieval system when moving to the external workload.
+
+\subsection{Current rankings and fusion}
+The first reviewer test uses the published reasoning-query DIVER top 100 and $\tau=0.03$. The following tests use $\tau=0.06$ and newly constructed rankings.
+
+\paragraph{BRIGHT.}
+I retrieve 100 candidates with DIVER-Retriever-4B-1020 using the unmodified query. DIVER-GroupRank-7B \cite{diver7} scores them in two shuffled passes with ten groups of ten per pass. I sum the scores. An invalid group contributes zero on that pass. On the nine evaluation tasks this affected 31 of 21,540 groups and 29 questions.
+
+\paragraph{CQADupStack.}
+BM25 searches titles and bodies with $k_1=1.2$ and $b=0.75$. E5 reranks the top 100 by cosine similarity between the query and document titles. MiniLM sees the title and body of each historical candidate with its earlier query, truncated together at 192 tokens.
+
+\paragraph{Combining ranks.}
+Both reranking experiments use weighted reciprocal rank fusion \cite{rrf}. A document with reranker rank $g$ and raw rank $r$ receives
+\begin{equation}
  S(g,r)=\frac{1}{60+g}+\frac{0.1\,\mathbf{1}[r\leq20]}{60+r}.
-\]
-\paragraph{Evaluation.}
-Each of 100 histories per task samples half the issues, rounded down. A probe recurs if its key is present, even after abstention. CQADupStack hides keys with IDs at or above the probe's. At 50\% recurrence, recurring and unfamiliar groups receive equal weight within each history. I average histories and then tasks equally.
+\end{equation}
+I sort by decreasing score before promotion. The bonus for a high raw rank can be outweighed by a low reranker score. The top-ten test uses the raw rank even if the document subsequently falls below the fused top ten.
 
-For nDCG@10 I sum $1/\log_2(k+1)$ for listed positives at ranks $k\leq10$, divide by the ideal sum and multiply by 100. Paired 95\% intervals use 10,000 question bootstrap draws within tasks, holding histories and reviews fixed, unless adjusted.
+\clearpage
+\section{Experiments}
+\subsection{Metrics and simulated recurrence}
+Let $G_q$ be the official positives for question $q$, or the retained linked targets for CQADupStack. With document $d_j$ at rank $j$, I report binary-relevance normalized discounted cumulative gain in points,
+\begin{equation}
+ N(q)=100\,
+ \frac{\sum_{j=1}^{10}\mathbf{1}[d_j\in G_q]/\log_2(j+1)}
+ {\sum_{j=1}^{\min(10,|G_q|)}1/\log_2(j+1)} .
+\end{equation}
+Unlisted documents earn zero gain. An issue counts as recurring whenever its key is present, including after an unsuccessful review. I sample 100 histories per task, each containing half its issues rounded down, without replacement. Each probe uses the same sampled history in a draw, subject to the ID cutoff on CQADupStack. I add no entries during evaluation.
+
+For $D$ tasks, let $K_{dt}$ and $U_{dt}$ be mean scores on recurring and unfamiliar probes in task $d$ and history $t$. At recurrence weight $\rho$ the score is
+\begin{equation}
+ \label{eq:weight}
+ S_\rho=\frac{1}{100D}\sum_{d=1}^D\sum_{t=1}^{100}
+  \big[\rho K_{dt}+(1-\rho)U_{dt}\big].
+\end{equation}
+I use $\rho=0.5$ unless stated otherwise. Each task has equal weight regardless of size. A change in $\rho$ reweights existing predictions. It does not increase the number of earlier issues stored.
+
+\subsection{Baselines and uncertainty}
+The primary control is the same current ranking without memory. I also test literal prefix lookup, reusing a historical list inside the current pool, fusing historical ranks, and taking the first historical result without review. I compare these policies on the same probes and histories within each test.
+
+Paired intervals resample questions within tasks, retaining all observations of a question together. I use 10,000 draws and the 2.5th and 97.5th percentiles of the task-mean difference. The default bootstrap seed is 20261213. Intervals condition on these tasks, histories, rankings and decisions. They do not include new model calls or variation from training the adaptive control again.
+
+For both primary ranking tests I required a positive lower 95\% endpoint. I used 30,000 paired draws for Bonferroni intervals on the three paraphrase contrasts. For 17 BRIGHT alternatives, 50,000 draws gave the 95th percentile of the maximum absolute centered and standardized change. This common multiplier gives simultaneous intervals for the specified family. Other secondary intervals are nominal.
 
 \clearpage
 \section{Results on BRIGHT}
-\paragraph{Reviewer choice.}
-Across twelve tasks with shortened requests, reasoning-query DIVER scored 32.58. MiniLM scored 32.09 ($-0.49$ $[-0.71,-0.27]$). Flash raised it to 32.99 ($+0.41$ $[0.10,0.74]$). Listed positives accounted for 127 of 661 MiniLM selections and 271 of 833 Flash selections. Flash gained 0.91 on recurring probes and lost 0.08 on unfamiliar ones. Omitting Sustainable Living reduced its overall gain to $+0.15$ $[-0.15,0.46]$.
+\subsection{Changing the reviewer reverses the effect}
+With the same shortened histories and reasoning-query rankings, MiniLM lost 0.49 points relative to retrieval alone. Flash gained 0.41. The direct paired difference between reviewers was $+0.90$ $[0.58,1.23]$.
 
-\paragraph{Original-query rankings.}
-On the nine evaluation tasks, raw retrieval scored 29.03, GroupRank 30.75 and fusion 31.55. With Flash feedback, the prespecified top-100 rule reached 31.83. Its interval included zero (Table~\ref{tab:paired}). The exploratory top-ten rule and literal prefix matching under the same restriction both scored 31.98 to two decimals. The adaptive control scored 31.80, a difference of $-0.179$ $[-0.392,0.009]$ from the selective rule.
-
-\setlength{\intextsep}{7pt}
 \begin{table}[ht]
 \centering\small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
 \hline
-Historical input and policy & Issues & Gain & 95\% interval\\
+Reviewer & Listed / selected & Score & Change [95\% interval]\\
 \hline
-Shortened, top 100 & 1,077 & $+0.285$ & $[-0.027,0.602]$\\
-Shortened, top ten & 1,077 & $+0.433$ & $[0.009,0.856]$\\
-\hline
-Earlier paraphrases, DIVER & 77 & $+0.241$ & $[-0.388,0.902]$\\
-New keys, cached reviews & 1,384 & $+0.464$ & $[0.134,0.814]$\\
-New BM25 search and review & 1,384 & $+0.214$ & $[-0.049,0.494]$\\
+None & --- & 32.58 & ---\\
+MiniLM & 127 / 661 & 32.09 & $-0.49$ $[-0.71,-0.27]$\\
+Flash & 271 / 833 & 32.99 & $+0.41$ $[0.10,0.74]$\\
 \hline
 \end{tabular}
-\caption{Paired nDCG@10 gains over fusion at 50\% recurrence. The first interval is nominal. The second covers a family of 17 policies defined after inspection (50,000 draws). The last three use top-ten promotion and a Bonferroni adjustment (30,000 draws). Samples overlap.}
-\label{tab:paired}
+\caption{Twelve-task reviewer comparison on 1,384 shortened requests. Selection counts pool issues, while scores average tasks equally. Both reviewers saw the same 27,680 candidate pairs.}
+\label{tab:review}
 \end{table}
 
-\paragraph{Paraphrases.}
-On twelve tasks, fusion scored 34.89 and selective promotion on shortened histories scored 35.45. Changing only the matching text retained the earlier DIVER reviews and scored 35.35. Fresh BM25 retrieval and Flash review scored 35.10. The direct exploratory difference was inconclusive ($+0.250$ $[-0.021,0.529]$).
+\paragraph{Why listed share alone is insufficient.}
+Flash selected a listed positive in 32.5\% of its choices, compared with 19.2\% for MiniLM. Of the 271 listed Flash selections, 126 already ranked first for the full question and eight were absent from the current pool. Only 137 could move up on a correct match. For MiniLM, only 60 of the 127 listed selections could do so.
 
-\paragraph{Skipping reranking.}
-For raw top-ten choices I skipped GroupRank and promoted in the raw list. Otherwise I fused and promoted any in-pool choice. Across twelve tasks this avoided 19.84\% of calls and 18.69\% of reranker tokens in replay. Paired changes were $-0.264$ $[-0.689,0.175]$ versus fusion and $-0.830$ $[-1.118,-0.541]$ versus selective promotion. Token savings fell to 14.09\% on the nine evaluation tasks. The planned top-three bypass saved 10.51\% of calls, below the 20\% target.
+For Flash, promotions of listed passages from correctly matched issues contributed $+1.17$ points. Unlisted choices on correct matches cost 0.72 points and other-issue matches cost 0.04. Averaging over histories, 108 questions improved and 168 declined. The larger gains outweighed the more frequent losses. Recurring probes gained 0.91 points and unfamiliar ones lost 0.08.
+
+\paragraph{How robust is the mean?}
+Seven of twelve tasks improved. Sustainable Living gained 3.28 points while Earth Science lost 1.98. Omitting Sustainable Living reduced the gain to $+0.15$ $[-0.15,0.46]$. Resampling whole tasks instead of questions gave $[-0.29,1.16]$. Excluding all 120 pilot issues from both memory and evaluation gave $+0.45$ $[0.13,0.82]$.
+
+A stronger memory-free control combined the reasoning-query ranking with the original-query top twenty. It scored 33.39. Adding Flash to that control yielded 33.64 ($+0.25$ $[-0.03,0.55]$). The gain over the single ranking therefore does not establish an advantage over all memory-free systems.
+
+\clearpage
+\subsection{Promotion after reranking}
+The primary nine-task test used Flash and the full top-100 pool. The gain over fusion was $+0.285$ $[-0.027,0.602]$, short of the prespecified criterion. Excluding all 29 questions affected by invalid responses gave $+0.235$ $[-0.085,0.555]$. These are original-query rankings. The previous page used a different retrieval run and matching margin.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\hline
+Method & Nine tasks & All twelve\\
+\hline
+Original-query DIVER & 29.03 & 32.09\\
+GroupRank & 30.75 & 33.50\\
+GroupRank with fusion & 31.55 & 34.89\\
+\hline
+Reuse matched historical top twenty & 27.32 & 29.88\\
+Fuse earlier reciprocal ranks & 31.15 & 34.57\\
+Promote MiniLM choice & 31.12 & 34.32\\
+Promote Flash choice by prefix match & 31.78 & 35.28\\
+Promote Flash choice by E5 match & 31.83 & 35.32\\
+Require raw top-ten support as well & 31.98 & 35.45\\
+\hline
+\end{tabular}
+\caption{Task-mean \nd{} at 50\% recurrence using shortened requests. Each row below the divider modifies the same fused ranking. The final row is exploratory. The twelve-task mean includes development data.}
+\label{tab:stages}
+\end{table}
+
+\paragraph{Which component helps?}
+Requiring a raw top-ten choice gained 0.433 points over fusion on nine tasks. With that restriction and the same feedback, the prefix control scored 31.981 and E5 scored 31.979. E5 minus prefix was $-0.002$ $[-0.129,0.114]$. Keeping E5 but taking the first historical result scored 30.964. Flash gained $1.015$ $[0.660,1.367]$ over this unchecked choice. Promoting choices at ranks 11--100 as well cost 0.147 points relative to selective promotion (nominal interval $[-0.251,-0.052]$).
+
+\paragraph{Would a learned rule help?}
+I fit ridge regression on the 307 development issues to predict the change in \nd{} from promotion. Features include match similarity and margin, log ranks in the three lists, GroupRank mean and disagreement, the gap to the fused leader and a top-ten indicator. I standardized training features and fixed the penalty at 0.1. A positive prediction permits promotion anywhere in the pool.
+
+On nine tasks the learned policy scored 31.801. It gained $0.254$ $[0.026,0.488]$ over fusion in a secondary comparison. Against the fixed selective rule the difference was $-0.179$ $[-0.392,0.009]$. It acted on 7.13\% of requests versus 10.42\%, reducing both useful and harmful interventions.
+
+\clearpage
+\subsection{Does the result survive different wording?}
+I held the later rankings fixed and changed the earlier wording, first for matching alone and then for retrieval and review as well.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/recurring.pdf}
+\caption{Paired gains over GroupRank with fusion. The top row is nominal. The second adjusts for 17 policies. The three lower rows use top-ten promotion and a Bonferroni adjustment. Samples overlap.}
+\label{fig:paired}
+\end{figure}
+
+\paragraph{Earlier rewordings.}
+On the 77 development issues, DIVER retrieved twenty candidates for each earlier rewording and Flash reviewed them. The matcher recognized 28.69\% of recurring probes. Fusion scored 50.56 and promotion 50.80 ($+0.241$ $[-0.388,0.902]$).
+
+\paragraph{New keys, same evidence.}
+Across 1,384 issues I replaced only the matching text, retaining reviews from shortened DIVER searches. Recognition reached 75.80\%. The score rose from 34.89 to 35.35 ($+0.464$ $[0.134,0.814]$). Excluding the 407 pairs with numeric omissions from matching and scoring left eleven tasks and a nominal gain of $+0.549$ $[0.161,0.977]$.
+
+\paragraph{New searches.}
+BM25 retrieved fresh candidates for each rewrite. Flash selected 594 passages and abstained 790 times. The score reached 35.10 ($+0.214$ $[-0.049,0.494]$). Cached minus fresh review was $+0.250$ $[-0.021,0.529]$ in a direct exploratory test. Changing search and review together prevents attributing the difference to either component.
+
+\paragraph{Selection uncertainty.}
+The top-ten interval widened from $[0.133,0.739]$ to $[0.009,0.856]$ after adjustment. I chose the 17 policies after inspection. The interval excludes uncertainty from earlier design choices.
 
 \clearpage
 \section{External validation}
-On CQADupStack, 356 of 914 earlier BM25 searches returned a linked target in the top twenty. MiniLM selected 757 passages, including 142 linked targets. Before history sampling, 93 selections appeared in the later BM25 top ten.
+The BRIGHT results informed the top-ten rule. I fixed that rule and the 0.06 margin before evaluating CQADupStack. I changed the underlying retriever, reranker and reviewer. The primary comparison asks whether the complete policy helps on these new issues, relative to the same BM25--E5 pipeline without memory.
 
 \begin{table}[ht]
 \centering\small
@@ -125,22 +337,100 @@ Total / mean & 914 & 19.191 & 19.443 & 19.847\\
 \caption{Derived CQADupStack workload at 50\% recurrence. The last row totals issues and averages nDCG@10 equally across forums. The no-margin control retains the two-key and raw top-ten requirements.}
 \end{table}
 
-The fixed policy changed 2.05\% of rankings and gained $0.252$ points $[0.074,0.461]$ over fusion. Five forums improved, one tied and two declined. Omitting each forum in turn left gains of 0.163 to 0.295. Reweighting the same histories to 0\% and 100\% recurrence gave $-0.003$ and $+0.506$, respectively.
+BM25 alone scored 15.539. The fixed policy changed 2.05\% of fused rankings and gained $0.252$ points $[0.074,0.461]$ over fusion. Five forums improved, one tied and two declined. Omitting each forum in turn left gains of 0.163 to 0.295. The positive lower endpoint meets the primary criterion for this derived workload.
 
-\paragraph{Secondary controls.}
-Allowing any top-100 passage scored 19.502. Selective minus unrestricted promotion was $-0.059$ $[-0.217,0.088]$. Removing the margin while keeping the top-ten rule gained $0.404$ $[0.169,0.700]$ over selective promotion. These intervals are unadjusted.
+\paragraph{Does the top-ten requirement help?}
+Allowing all 100 candidates under the same margin scored 19.502. Selective minus unrestricted promotion was $-0.059$ $[-0.217,0.088]$. Taking the first historical result instead of the MiniLM choice under the top-ten rule scored 19.321. MiniLM gained $0.122$ $[0.020,0.250]$ over that control.
 
-Among recurring probes, removing the margin raised correct issue matches from 13.43\% to 54.84\%. Across all probes, promotions from a different issue rose from 0.12\% to 0.64\%. Such a passage can still be relevant.
+\paragraph{Is the margin necessary?}
+Choosing the nearest key regardless of the gap raised correct matches among recurring probes from 13.43\% to 54.84\%. Both rules still require two available keys. The additional gain was $+0.404$ $[0.169,0.700]$ over selective promotion, or $+0.656$ over fusion alone. Promotions from other issues rose from 0.12\% to 0.64\% of all weighted probes. These secondary intervals are nominal.
 
-\section{Conclusion}
-Reviewer choice reversed the effect of memory on shortened BRIGHT requests. On CQADupStack, reuse improved retrieval, but the top-ten restriction had no clear advantage over the full pool. The simpler nearest-key rule scored highest among the automatic policies tested here. Both workloads simulate recurrence and cannot establish a BRIGHT leaderboard rank. Establishing real savings or better answers requires time-stamped requests, measured costs and independent answer judgments.
+Without the margin, 72.14\% of all probes matched a different issue. Yet only 0.64\% of probes had their order changed by such a match. The distinction matters because a key match alone cannot move a document.
 
 \clearpage
-\section*{Reproducibility and AI assistance}
-The \href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{repository}} provides frozen rankings, reviewer decisions and CPU replay scripts. The \href{https://github.com/TanellD/LLM-librarian-NLP-project/blob/main/submission/detailed.pdf}{\underline{detailed report}} covers development, controls and cost assumptions. Replay holds model outputs fixed.
+\section{Recurrence and the cost of reranking}
+What happens as more users return? On CQADupStack, selective promotion changed \nd{} by $-0.003$ points at zero recurrence, $+0.125$ at 25\% and $+0.506$ at 100\%. The straight lines follow from Equation~\eqref{eq:weight}. Memory size stays fixed.
 
-I used GPT-6.1 Sol via Codex and DeepSeek for source discovery, GPT-6.1 Sol for programming, GPT-6.3 Astra for writing and reproducibility checks, and Codex for further editing and statistical checks.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/recurrence-weights.pdf}
+\caption{Changes relative to the corresponding fusion baseline. Each panel reweights the same histories at six recurrence levels. BRIGHT uses shortened requests. Bypass uses $k=10$. Only the margin varies on CQADupStack.}
+\label{fig:rates}
+\end{figure}
 
+\paragraph{Bypass.}
+When a matched Flash choice ranks within the first $k$ raw results, I skip both GroupRank passes and promote it in the raw list. Otherwise I rerank, fuse and promote any in-pool choice. The planned $k=3$ test on nine tasks saved 10.51\% of calls, below the 20\% target. The score changed by $+0.108$ $[-0.300,0.510]$.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\hline
+Bypass policy & Calls saved & Tokens saved & Change vs.\ fusion\\
+\hline
+Top ten, nine tasks & 14.87\% & 14.09\% & $-0.195$ $[-0.657,0.265]$\\
+Top three, all twelve & 13.96\% & 13.02\% & $+0.089$ $[-0.287,0.470]$\\
+Top ten, all twelve & 19.84\% & 18.69\% & $-0.264$ $[-0.689,0.175]$\\
+\hline
+\end{tabular}
+\caption{Exploratory replay at 50\% recurrence. Token savings cover GroupRank input and output. Score intervals are nominal.}
+\end{table}
+
+Across twelve tasks, top-ten bypass versus always reranking with selective promotion gave $-0.830$ $[-1.118,-0.541]$. Fallback promotion also differed. A \repo{results/group9/cost.md}{pricing scenario} using Qwen3.5-9B rates for reranking and Flash for 500 reviews and 1,000 short answers per 1,000 requests gives \$8.71 before and \$7.27 after bypass. Retrieval and infrastructure are excluded. All GPU calls ran, so actual savings remain unknown.
+
+\clearpage
+\section{Error analysis}
+\label{sec:errors}
+The fixed CQADupStack policy changed the order on 2.05\% of weighted requests. Only 0.85\% improved in \nd{} and 0.46\% declined. The remainder changed order without changing the score. For example, moving an unlisted passage above other unlisted passages can leave every listed rank unchanged.
+
+Across the 914 distinct queries, only 26 experienced a score change in any of the 100 histories. Sixteen improved and ten declined. Each of these 26 had a single historical key responsible for all its nonzero changes. In 25 cases that key belonged to the correct issue, including nine of the ten losses.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\hline
+Forum and query & Earlier ID & Choice & Raw & Fused & Score before / after\\
+\hline
+Android 11333 & 4510 & 3002 & 1 & 37 & 0.00 / 100.00\\
+TeX 126036 & 74921 & 51488 & 4 & 34 & 0.00 / 100.00\\
+Android 77838 & 67724 & 21365 & 2 & 32 & 61.31 / 38.69\\
+TeX 120950 & 65432 & 60393 & 2 & 19 & 61.31 / 38.69\\
+\hline
+\end{tabular}
+\caption{Examples selected after replay. Raw and fused give the chosen post's ranks before promotion to first. Scores refer to a single intervention. IDs identify posts within each forum. The final row is an issue mismatch.}
+\label{tab:cases}
+\end{table}
+
+\paragraph{Recovering a target.}
+Android query 11333 concerns the location of downloaded applications. The earlier question asks where installed apps are stored. The only linked target ranked first under BM25 but 37th after fusion. Promoting it restored full credit in 18 histories. In the TeX package-option case, promotion similarly restored the only target from rank 34 in 33 histories. These gains concern the duplicate labels. The first case also illustrates a possible difference between downloading and installing an app.
+
+\paragraph{Displacing a target.}
+Android query 77838 asks for an app's release date. The matching key asks about the same need, but MiniLM chose a general post about searching for apps. Promotion moved a linked target from first to second in 43 histories. The TeX query asks how to keep a header in portrait position on a landscape page. A broader orientation question matched instead. The selected post displaced a linked target in 28 histories.
+
+The same score loss can therefore arise from a poor passage choice or a wrong key. Improving issue recognition alone would leave the first failure intact. The \repo{results/cqa/cases.json}{case archive} lists all 26 affected queries, their selected posts and the first history in which each score changed.
+
+\clearpage
+\section{Limitations and reproducibility}
+\label{sec:limits}
+\paragraph{What the labels measure.}
+A listed passage can be incomplete and an unlisted one can be useful. The BRIGHT reviewer comparison measures ranking against fixed judgments. CQADupStack uses duplicate links, which are an imperfect proxy for whether a post helps resolve another user's question. The historical review does not establish that anyone accepted an answer.
+
+\paragraph{What the intervals omit.}
+The same questions appear under multiple histories. Resampling questions preserves those repeated observations, but leaves the set of tasks, the generated text and the model calls fixed. In a separate 120-issue review-order pilot, only 41 issues retained the same Flash decision across all ten assessments. The original assessment ran earlier than the nine shuffled versions, so order and serving variation cannot be separated. The 17-policy adjustment cannot cover the full sequence of exploratory choices.
+
+\paragraph{Reproduction.}
+The \href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{repository}} supplies rankings, decisions, similarity matrices and seeded histories for CPU replay. With Python 3.11 and NumPy 1.26.4, run the commands in the README. The reviewer, reranking and paraphrase checks use \texttt{score\_flash\_full.py}, \texttt{group9.py} and \texttt{para\_score.py}. The external check uses \texttt{cqa\_replay.py}. Run \texttt{cqa\_cases.py --check} to verify the individual rank changes. The \repo{submission/detailed.pdf}{detailed report} documents earlier development, controls and cost assumptions. Replay uses frozen outputs and does not require an API key.
+
+\paragraph{AI assistance.}
+I used GPT-6.1 Sol via Codex and DeepSeek for source discovery, GPT-6.1 Sol for programming, GPT-6.3 Astra for writing and reproducibility checks, and Codex for further analysis, diagrams and editing. These activities are separate from the passage judgments used as experimental inputs.
+
+\section{Conclusion}
+On shortened BRIGHT requests, reviewer choice reversed the effect of memory. A literal prefix control matched semantic lookup when given the same evidence. The prespecified reranking gain remained uncertain. On user-written duplicates, the fixed policy improved fusion, and removing the matching margin improved the mean further at the cost of more cross-issue promotions.
+
+Bypass reduced reranker work but missed the planned call target. A prospective evaluation should compare both matching policies on time-stamped requests with independently judged answers, recording latency and billed cost per resolved issue.
+
+\clearpage
 \begingroup
 \small
 \bibliographystyle{apalike}

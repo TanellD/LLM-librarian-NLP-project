@@ -1,0 +1,627 @@
+[
+  {
+    "forum": "android",
+    "probe": 11333,
+    "key": 4510,
+    "same_issue": true,
+    "choice": 3002,
+    "gold": [
+      3002
+    ],
+    "raw_rank": 1,
+    "fused_rank": 37,
+    "gold_before": [
+      37
+    ],
+    "gold_after": [
+      1
+    ],
+    "first_history": 4,
+    "histories": 18,
+    "before": 0.0,
+    "after": 100.0
+  },
+  {
+    "forum": "android",
+    "probe": 21151,
+    "key": 18232,
+    "same_issue": true,
+    "choice": 17228,
+    "gold": [
+      17228,
+      18312
+    ],
+    "raw_rank": 4,
+    "fused_rank": 49,
+    "gold_before": [
+      49,
+      44
+    ],
+    "gold_after": [
+      1,
+      45
+    ],
+    "first_history": 2,
+    "histories": 23,
+    "before": 0.0,
+    "after": 61.314719
+  },
+  {
+    "forum": "android",
+    "probe": 25278,
+    "key": 7240,
+    "same_issue": true,
+    "choice": 3963,
+    "gold": [
+      3963
+    ],
+    "raw_rank": 6,
+    "fused_rank": 3,
+    "gold_before": [
+      3
+    ],
+    "gold_after": [
+      1
+    ],
+    "first_history": 4,
+    "histories": 47,
+    "before": 50.0,
+    "after": 100.0
+  },
+  {
+    "forum": "android",
+    "probe": 52498,
+    "key": 28217,
+    "same_issue": true,
+    "choice": 25359,
+    "gold": [
+      25359,
+      37185,
+      44080
+    ],
+    "raw_rank": 2,
+    "fused_rank": 55,
+    "gold_before": [
+      55,
+      1
+    ],
+    "gold_after": [
+      1,
+      2
+    ],
+    "first_history": 2,
+    "histories": 54,
+    "before": 46.927873,
+    "after": 76.536064
+  },
+  {
+    "forum": "android",
+    "probe": 73089,
+    "key": 6731,
+    "same_issue": true,
+    "choice": 2198,
+    "gold": [
+      2198,
+      13695
+    ],
+    "raw_rank": 8,
+    "fused_rank": 9,
+    "gold_before": [
+      9
+    ],
+    "gold_after": [
+      1
+    ],
+    "first_history": 9,
+    "histories": 5,
+    "before": 18.45757,
+    "after": 61.314719
+  },
+  {
+    "forum": "android",
+    "probe": 73197,
+    "key": 39892,
+    "same_issue": true,
+    "choice": 37015,
+    "gold": [
+      24039,
+      55387
+    ],
+    "raw_rank": 8,
+    "fused_rank": 42,
+    "gold_before": [
+      13,
+      2
+    ],
+    "gold_after": [
+      14,
+      3
+    ],
+    "first_history": 10,
+    "histories": 9,
+    "before": 38.685281,
+    "after": 30.65736
+  },
+  {
+    "forum": "android",
+    "probe": 77838,
+    "key": 67724,
+    "same_issue": true,
+    "choice": 21365,
+    "gold": [
+      63904,
+      73164
+    ],
+    "raw_rank": 2,
+    "fused_rank": 32,
+    "gold_before": [
+      1
+    ],
+    "gold_after": [
+      2
+    ],
+    "first_history": 2,
+    "histories": 43,
+    "before": 61.314719,
+    "after": 38.685281
+  },
+  {
+    "forum": "android",
+    "probe": 81023,
+    "key": 44128,
+    "same_issue": true,
+    "choice": 39548,
+    "gold": [
+      39548
+    ],
+    "raw_rank": 2,
+    "fused_rank": 3,
+    "gold_before": [
+      3
+    ],
+    "gold_after": [
+      1
+    ],
+    "first_history": 1,
+    "histories": 52,
+    "before": 50.0,
+    "after": 100.0
+  },
+  {
+    "forum": "gis",
+    "probe": 35624,
+    "key": 19098,
+    "same_issue": true,
+    "choice": 14323,
+    "gold": [
+      14323,
+      19135,
+      25727,
+      33423
+    ],
+    "raw_rank": 6,
+    "fused_rank": 3,
+    "gold_before": [
+      3,
+      2,
+      56,
+      27
+    ],
+    "gold_after": [
+      1,
+      3,
+      56,
+      27
+    ],
+    "first_history": 4,
+    "histories": 52,
+    "before": 44.149241,
+    "after": 58.557007
+  },
+  {
+    "forum": "gis",
+    "probe": 74301,
+    "key": 74179,
+    "same_issue": true,
+    "choice": 74071,
+    "gold": [
+      74071,
+      74284
+    ],
+    "raw_rank": 1,
+    "fused_rank": 2,
+    "gold_before": [
+      2,
+      28
+    ],
+    "gold_after": [
+      1,
+      28
+    ],
+    "first_history": 2,
+    "histories": 54,
+    "before": 38.685281,
+    "after": 61.314719
+  },
+  {
+    "forum": "gis",
+    "probe": 112933,
+    "key": 112897,
+    "same_issue": true,
+    "choice": 25498,
+    "gold": [
+      9380
+    ],
+    "raw_rank": 2,
+    "fused_rank": 14,
+    "gold_before": [
+      4
+    ],
+    "gold_after": [
+      5
+    ],
+    "first_history": 3,
+    "histories": 46,
+    "before": 43.067656,
+    "after": 38.685281
+  },
+  {
+    "forum": "programmers",
+    "probe": 110595,
+    "key": 74764,
+    "same_issue": true,
+    "choice": 52267,
+    "gold": [
+      10793,
+      83837
+    ],
+    "raw_rank": 3,
+    "fused_rank": 21,
+    "gold_before": [
+      3
+    ],
+    "gold_after": [
+      4
+    ],
+    "first_history": 1,
+    "histories": 48,
+    "before": 30.65736,
+    "after": 26.406812
+  },
+  {
+    "forum": "programmers",
+    "probe": 175583,
+    "key": 65179,
+    "same_issue": true,
+    "choice": 12439,
+    "gold": [
+      12439
+    ],
+    "raw_rank": 7,
+    "fused_rank": 22,
+    "gold_before": [
+      22
+    ],
+    "gold_after": [
+      1
+    ],
+    "first_history": 1,
+    "histories": 50,
+    "before": 0.0,
+    "after": 100.0
+  },
+  {
+    "forum": "tex",
+    "probe": 34063,
+    "key": 30985,
+    "same_issue": true,
+    "choice": 3173,
+    "gold": [
+      3173
+    ],
+    "raw_rank": 4,
+    "fused_rank": 3,
+    "gold_before": [
+      3
+    ],
+    "gold_after": [
+      1
+    ],
+    "first_history": 5,
+    "histories": 7,
+    "before": 50.0,
+    "after": 100.0
+  },
+  {
+    "forum": "tex",
+    "probe": 44448,
+    "key": 18987,
+    "same_issue": true,
+    "choice": 14429,
+    "gold": [
+      14429,
+      44437
+    ],
+    "raw_rank": 4,
+    "fused_rank": 2,
+    "gold_before": [
+      2,
+      6
+    ],
+    "gold_after": [
+      1,
+      6
+    ],
+    "first_history": 2,
+    "histories": 20,
+    "before": 60.526024,
+    "after": 83.155463
+  },
+  {
+    "forum": "tex",
+    "probe": 106304,
+    "key": 29664,
+    "same_issue": true,
+    "choice": 11600,
+    "gold": [
+      24831
+    ],
+    "raw_rank": 9,
+    "fused_rank": 74,
+    "gold_before": [
+      1
+    ],
+    "gold_after": [
+      2
+    ],
+    "first_history": 1,
+    "histories": 54,
+    "before": 100.0,
+    "after": 63.092975
+  },
+  {
+    "forum": "tex",
+    "probe": 120950,
+    "key": 65432,
+    "same_issue": false,
+    "choice": 60393,
+    "gold": [
+      9071,
+      37220
+    ],
+    "raw_rank": 2,
+    "fused_rank": 19,
+    "gold_before": [
+      1
+    ],
+    "gold_after": [
+      2
+    ],
+    "first_history": 3,
+    "histories": 28,
+    "before": 61.314719,
+    "after": 38.685281
+  },
+  {
+    "forum": "tex",
+    "probe": 126036,
+    "key": 74921,
+    "same_issue": true,
+    "choice": 51488,
+    "gold": [
+      51488
+    ],
+    "raw_rank": 4,
+    "fused_rank": 34,
+    "gold_before": [
+      34
+    ],
+    "gold_after": [
+      1
+    ],
+    "first_history": 2,
+    "histories": 33,
+    "before": 0.0,
+    "after": 100.0
+  },
+  {
+    "forum": "tex",
+    "probe": 159438,
+    "key": 53513,
+    "same_issue": true,
+    "choice": 10555,
+    "gold": [
+      10555,
+      130522
+    ],
+    "raw_rank": 1,
+    "fused_rank": 2,
+    "gold_before": [
+      2
+    ],
+    "gold_after": [
+      1
+    ],
+    "first_history": 1,
+    "histories": 21,
+    "before": 38.685281,
+    "after": 61.314719
+  },
+  {
+    "forum": "unix",
+    "probe": 25404,
+    "key": 11330,
+    "same_issue": true,
+    "choice": 7526,
+    "gold": [
+      4091
+    ],
+    "raw_rank": 3,
+    "fused_rank": 58,
+    "gold_before": [
+      3
+    ],
+    "gold_after": [
+      4
+    ],
+    "first_history": 1,
+    "histories": 19,
+    "before": 50.0,
+    "after": 43.067656
+  },
+  {
+    "forum": "unix",
+    "probe": 52845,
+    "key": 32753,
+    "same_issue": true,
+    "choice": 8424,
+    "gold": [
+      17286
+    ],
+    "raw_rank": 8,
+    "fused_rank": 48,
+    "gold_before": [
+      3
+    ],
+    "gold_after": [
+      4
+    ],
+    "first_history": 2,
+    "histories": 50,
+    "before": 50.0,
+    "after": 43.067656
+  },
+  {
+    "forum": "unix",
+    "probe": 122014,
+    "key": 16024,
+    "same_issue": true,
+    "choice": 4569,
+    "gold": [
+      4569,
+      25970,
+      70406,
+      82511,
+      111535
+    ],
+    "raw_rank": 7,
+    "fused_rank": 2,
+    "gold_before": [
+      2,
+      3,
+      4,
+      17
+    ],
+    "gold_after": [
+      1,
+      3,
+      4,
+      17
+    ],
+    "first_history": 71,
+    "histories": 1,
+    "before": 52.963472,
+    "after": 65.480866
+  },
+  {
+    "forum": "unix",
+    "probe": 132122,
+    "key": 88142,
+    "same_issue": true,
+    "choice": 83680,
+    "gold": [
+      79642
+    ],
+    "raw_rank": 4,
+    "fused_rank": 6,
+    "gold_before": [
+      3
+    ],
+    "gold_after": [
+      4
+    ],
+    "first_history": 1,
+    "histories": 55,
+    "before": 50.0,
+    "after": 43.067656
+  },
+  {
+    "forum": "unix",
+    "probe": 137520,
+    "key": 5528,
+    "same_issue": true,
+    "choice": 479,
+    "gold": [
+      479,
+      89483,
+      90446,
+      94385,
+      131897
+    ],
+    "raw_rank": 9,
+    "fused_rank": 3,
+    "gold_before": [
+      3,
+      38,
+      79,
+      32
+    ],
+    "gold_after": [
+      1,
+      38,
+      79,
+      32
+    ],
+    "first_history": 1,
+    "histories": 27,
+    "before": 16.95801,
+    "after": 33.916021
+  },
+  {
+    "forum": "webmasters",
+    "probe": 57273,
+    "key": 23847,
+    "same_issue": true,
+    "choice": 19950,
+    "gold": [
+      18287
+    ],
+    "raw_rank": 5,
+    "fused_rank": 58,
+    "gold_before": [
+      2
+    ],
+    "gold_after": [
+      3
+    ],
+    "first_history": 1,
+    "histories": 25,
+    "before": 63.092975,
+    "after": 50.0
+  },
+  {
+    "forum": "wordpress",
+    "probe": 50478,
+    "key": 49040,
+    "same_issue": true,
+    "choice": 45529,
+    "gold": [
+      45529,
+      50381
+    ],
+    "raw_rank": 1,
+    "fused_rank": 2,
+    "gold_before": [
+      2,
+      29
+    ],
+    "gold_after": [
+      1,
+      29
+    ],
+    "first_history": 3,
+    "histories": 63,
+    "before": 38.685281,
+    "after": 61.314719
+  }
+]

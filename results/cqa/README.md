@@ -66,9 +66,26 @@ unadjusted comparisons. Simulating perfect review among the historical top
 20 using linked targets yielded 19.76. This diagnostic uses labels and is
 excluded from automatic method claims.
 
+## Error analysis
+
+The [case archive](cases.json) records each forum, probe and matched key
+for which selective promotion changed nDCG@10 in at least one of the 100
+sampled histories. Each of the 26 affected questions had just one such key.
+Of the 16 gains and 10 losses, all gains and nine losses followed a match
+to the correct issue. Page 14 of the [primary report](../../submission/main.pdf)
+traces four examples.
+
+The archive records post IDs, ranks, scores and history counts. The first
+history and all ranks are numbered from one. The 527 improvements and 377
+declines count individual question–history pairs without weights. The
+reported rates of 0.85% improved and 0.46% declined give forums equal weight
+and assign half the weight to recurring questions. Use the source dataset
+to look up the text by forum and post ID.
+
 ## Reproduction
 
-Run `python scripts/cqa_replay.py --check` from the root. The [summary](summary.json)
+From the repository root, run `python scripts/cqa_replay.py --check` for the
+aggregate results and `python scripts/cqa_cases.py --check` for the case archive. The [summary](summary.json)
 includes scores by forum, recurrence rates and uncertainty. The frozen files
 contain IDs and model outputs. For a new inference run, use a separate checkout,
 download with `python scripts/cqa_download.py`, and run `python scripts/cqa_inputs.py`

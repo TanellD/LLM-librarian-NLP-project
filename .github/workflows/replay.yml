@@ -63,4 +63,5 @@ jobs:
       - run: python scripts/para_score.py --check
       - run: python scripts/adaptive.py --check
       - run: python scripts/cqa_replay.py --check
+      - run: python scripts/cqa_cases.py --check
       - run: python scripts/practical_effects.py --check

@@ -2,6 +2,8 @@
 /submission/*
 !/submission/main.tex
 !/submission/main.pdf
+!/submission/short.tex
+!/submission/short.pdf
 !/submission/detailed.tex
 !/submission/detailed.pdf
 !/submission/lit.bib

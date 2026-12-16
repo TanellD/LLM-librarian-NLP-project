@@ -35,3 +35,29 @@ class HistoryTest(unittest.TestCase):
                 self.assertTrue(sources.isdisjoint(old+raw+g))
                 self.assertLess(min(g),k)
         self.assertEqual(total,914)
+
+    def test_case_counts_and_directions(self):
+        rows = read(OUT / "cases.json")
+        self.assertEqual(len(rows), 26)
+        self.assertEqual(len({(r["forum"], r["probe"]) for r in rows}), 26)
+        gains = [r for r in rows if r["after"] > r["before"]]
+        losses = [r for r in rows if r["after"] < r["before"]]
+        self.assertEqual((len(gains), len(losses)), (16, 10))
+        self.assertTrue(all(r["same_issue"] for r in gains))
+        self.assertEqual(sum(r["same_issue"] for r in losses), 9)
+        self.assertEqual(sum(r["histories"] for r in gains), 527)
+        self.assertEqual(sum(r["histories"] for r in losses), 377)
+
+    def test_case_scores_from_target_ranks(self):
+        from math import log2
+        for row in read(OUT / "cases.json"):
+            with self.subTest(forum=row["forum"], probe=row["probe"]):
+                self.assertLess(row["key"], row["probe"])
+                self.assertTrue(1 <= row["raw_rank"] <= 10)
+                self.assertTrue(1 < row["fused_rank"] <= 100)
+                self.assertTrue(1 <= row["first_history"] <= 101 - row["histories"])
+                ideal = sum(1 / log2(r + 1) for r in range(1, min(10, len(row["gold"])) + 1))
+                for phase in ("before", "after"):
+                    ranks = row["gold_" + phase]
+                    score = sum(1 / log2(r + 1) for r in ranks if r <= 10)
+                    self.assertEqual(round(100 * score / ideal, 6), row[phase])
