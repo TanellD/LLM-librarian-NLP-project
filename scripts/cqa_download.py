@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 DOMAINS = ("android","gis","mathematica","programmers","tex","unix","webmasters","wordpress")
+HELD_OUT = ("english", "gaming", "physics", "stats")
 DATA = Path(__file__).resolve().parents[1]/"data/cqa"
 CORPUS = "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c"
 LABELS = "13595a9f221256a9a21e91c8b0fed3563382b6a7"
@@ -31,5 +32,6 @@ def fetch(job):
 
 if __name__=="__main__":
     kinds = ("test","queries") if "--metadata" in sys.argv else ("test","queries","corpus")
+    forums = HELD_OUT if "--holdout" in sys.argv else DOMAINS
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(fetch,[(d,k) for d in DOMAINS for k in kinds]))
+        list(pool.map(fetch,[(d,k) for d in forums for k in kinds]))

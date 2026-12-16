@@ -1,12 +1,19 @@
 """One-time local retrieval. Export only document IDs, ranks and scores."""
 import csv
 import json
+import sys
 from collections import defaultdict
 import numpy as np
-from cqa_download import DOMAINS, DATA
+from cqa_download import DOMAINS, DATA, HELD_OUT
 from bright12_inputs import lexical, pq, e
 
 OUT = e.ROOT/"results/cqa"
+
+
+def eligible_pools(ids, pools, cutoffs, limit):
+    """Discard masked -inf tail entries when fewer than limit posts predate a query."""
+    return [[i for i in row[:limit] if ids[i] < cutoff]
+            for row, cutoff in zip(pools, cutoffs, strict=True)]
 
 
 def inputs(d):
@@ -34,8 +41,8 @@ def inputs(d):
     print(d,n,"BM25",flush=True)
     # ID filtering restricts candidates. BM25 statistics use the static index.
     pools = lexical(texts+titles,docs,(ids>=q for q in probe+earlier),depth=100)
-    raw = pools[:n]
-    old = [r[:20] for r in pools[n:]]
+    raw = eligible_pools(ids, pools[:n], probe, 100)
+    old = eligible_pools(ids, pools[n:], earlier, 20)
     assert all(max(ids[p])<q for p,q in zip(raw+old,probe+earlier))
     print(d,"E5",flush=True)
     vectors = e.encode(texts+titles,192)
@@ -54,29 +61,34 @@ def inputs(d):
     print(d,"MiniLM",flush=True)
     pairs = [(i,j,titles[i],docs[k]) for i,p in enumerate(old) for j,k in enumerate(p)]
     pairs.sort(key=lambda r:len(r[3]))
-    logits = np.zeros((n,20))
+    logits = [[None] * len(pool) for pool in old]
     with e.torch.inference_mode():
         for start in range(0,len(pairs),12):
             batch = pairs[start:start+12]
             tok = e.mini_tokenizer([(q,x) for _,_,q,x in batch],padding=True,truncation=True,
                                    max_length=192,return_tensors="pt")
             for (i,j,_,_),v in zip(batch,e.verifier(**tok).logits.flatten().tolist(),strict=True):
-                logits[i,j] = v
+                logits[i][j] = v
+    assert all(all(x is not None for x in row) for row in logits)
     norm = lambda s:" ".join(s.lower().split())
     exact = [[j for j,t in enumerate(titles) if norm(q)==norm(t)] for q in texts]
     return dict(hashes={p.name:e.sha(p) for p in sorted(folder.iterdir()) if p.suffix in (".tsv",".parquet")},
-                probes=probe,earlier=earlier,gold=gold,raw=ids[raw].tolist(),old=ids[old].tolist(),
-                cosine=cosines,sim=sim.tolist(),exact=exact,logits=logits.tolist())
+                probes=probe,earlier=earlier,gold=gold,raw=[ids[row].tolist() for row in raw],
+                old=[ids[row].tolist() for row in old], cosine=cosines,sim=sim.tolist(),
+                exact=exact,logits=logits)
 
 
 if __name__=="__main__":
+    held_out = "--holdout" in sys.argv
+    dst = e.ROOT / "runs/cqa-holdout/base" if held_out else OUT
+    dst.mkdir(exist_ok=True, parents=True)
     e.torch.set_num_threads(4)
     e.tokenizer = e.AutoTokenizer.from_pretrained(e.E5,local_files_only=True)
     e.encoder = e.AutoModel.from_pretrained(e.E5,local_files_only=True).eval()
     e.mini_tokenizer = e.AutoTokenizer.from_pretrained(e.MINI,local_files_only=True)
     e.verifier = e.AutoModelForSequenceClassification.from_pretrained(e.MINI,local_files_only=True).eval()
-    for d in DOMAINS:
-        path = OUT/f"{d}.json"
+    for d in (HELD_OUT if held_out else DOMAINS):
+        path = dst/f"{d}.json"
         if not path.exists():
             path.write_bytes((json.dumps(inputs(d),allow_nan=False,separators=(",",":"))+"\n").encode())
             print(d,"saved",flush=True)

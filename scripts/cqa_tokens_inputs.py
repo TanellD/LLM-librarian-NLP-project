@@ -26,8 +26,8 @@ def pairs(model, tokenizer, rows):
 
 
 @e.torch.inference_mode()
-def build(d, path, mini, verifier, tokenizer, flan, encoder):
-    data, archive, hist, picks, sha = study.inputs(d)
+def build(d, path, mini, verifier, tokenizer, flan, encoder, *, root=None, generated_data=None):
+    data, archive, hist, picks, sha = study.inputs(d, root=root)
     folder = DATA / d
     for name, expected in data["hashes"].items():
         assert e.sha(folder / name) == expected
@@ -40,9 +40,13 @@ def build(d, path, mini, verifier, tokenizer, flan, encoder):
     old_queries = lengths(encoder, ["query: " + q for q in titles])
     new_queries = lengths(encoder, ["query: " + q for q in probes])
     accepted = [j for j, pick in enumerate(picks) if pick is not None]
-    usage = {}
-    texts = generate([titles[j] for j in accepted], tokenizer, flan, usage=usage)
-    keyed = dict(zip(accepted, texts, strict=True))
+    if generated_data is None:
+        usage = {}
+        texts = generate([titles[j] for j in accepted], tokenizer, flan, usage=usage)
+        keyed = dict(zip(accepted, texts, strict=True))
+    else:
+        keyed, usage = generated_data
+        assert sorted(keyed) == accepted
     generated = hashlib.sha256(json.dumps(keyed, sort_keys=True).encode()).hexdigest()
     if generated != archive["generated_sha256"]:
         raise ValueError(f"{d}: generated text does not reproduce the archived digest")
@@ -52,7 +56,7 @@ def build(d, path, mini, verifier, tokenizer, flan, encoder):
     for j, (title, pool) in enumerate(zip(titles, data["old"], strict=True)):
         # Match cqa_inputs.py, including both fields and truncation of the pair.
         lens = lengths(mini, [(title, "\n".join(corpus[k])) for k in pool])
-        assert len(lens) == 20
+        assert len(lens) == len(pool) and 0 < len(pool) <= 20
         ran = j in keyed
         tokens = [usage[k] for k in range(idx, idx+len(PROMPTS))] if ran else []
         idx += len(tokens)

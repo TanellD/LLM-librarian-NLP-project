@@ -1,6 +1,6 @@
 # LLM Librarian
 
-[Primary report · 18 pages](submission/main.pdf) | [LaTeX](submission/main.tex) | [Six-page summary](submission/short.pdf) | [Detailed report](submission/detailed.pdf) | [Full source](submission/detailed.tex) | [Recurring BRIGHT dataset](datasets/recurring-bright/README.md)
+[Primary report · 19 pages](submission/main.pdf) | [LaTeX](submission/main.tex) | [Six-page summary](submission/short.pdf) | [Detailed report](submission/detailed.pdf) | [Full source](submission/detailed.tex) | [Recurring BRIGHT dataset](datasets/recurring-bright/README.md)
 
 When a question returns in different words, can a retriever reuse evidence from the first encounter?
 
@@ -14,9 +14,14 @@ The [external CQADupStack test](results/cqa/README.md) uses 914 naturally worded
 
 Page 13 compares [adaptations of Proximity and Evolving Retrieval Memory](results/cqa-memory/README.md) on those same histories. Fixed Librarian scored 19.443, Proximity lookup 19.441 and the ERM update 19.926. The paired differences, subtracting each alternative from fixed Librarian, were +0.002 [−0.360, +0.822] and −0.483 [−0.891, −0.106] respectively. These 97.5% intervals account for two comparisons. The first is inconclusive and the second favors ERM. Adding the mean historical query vector to the document key scored 20.189. This exploratory comparison measures ranking on previously examined data.
 
-Page 15 adds a [common MiniLM reranker](results/cqa-tokens/README.md) to the forum comparison. Bypass would save 2.50% of MiniLM reranking tokens with the fixed margin and 5.64% without it. Against always reranking with the same promotion, the corresponding paired nDCG@10 changes were +0.053 [−0.009, +0.161] and +0.053 [−0.025, +0.173]. These are exploratory 95% intervals. No non-inferiority margin was set. Charging the full cost of new MiniLM reviews outweighs the avoided tokens over one sweep. The [archive](results/cqa-tokens/summary.json) separates preparation and reranking by model per 1,000 requests.
+Page 15 adds a [common MiniLM reranker](results/cqa-tokens/README.md) to the forum comparison. Bypass would save 2.50% of MiniLM reranking tokens with the fixed margin and 5.64% without it. Against always reranking with the same promotion, the corresponding paired nDCG@10 changes were +0.053 [−0.009, +0.161] and +0.053 [−0.025, +0.173]. These are exploratory 95% intervals. The exploratory study had no prespecified non-inferiority margin. Charging the full cost of new MiniLM reviews outweighs the avoided tokens over one sweep. The [archive](results/cqa-tokens/summary.json) separates preparation and reranking by model per 1,000 requests.
 
-Page 16 of the primary report examines four examples from the [case archive](results/cqa/README.md#error-analysis). Of 914 CQADupStack questions, 16 improved and 10 declined in at least one simulated history. Nine of the ten losses occurred even when the earlier question matched the correct issue.
+Page 16 reports a [prespecified test on 584 new questions](results/cqa-holdout/README.md) from English, Gaming, Physics and Stats at 50% simulated recurrence. The first 914 questions served only for development of this test. I froze Librarian without a similarity gap threshold, with bypass, and a tolerance of 0.10 nDCG@10 points [before scoring](results/cqa-holdout/protocol.md).
+
+- **H1 was inconclusive.** Librarian scored 23.811. Its lower confidence bounds relative to Proximity (+0.237), the ERM adaptation (−0.614) and the mean query update (−0.551) did not all exceed −0.10. The study cannot establish non-inferiority to all three.
+- **H2 passed.** Against identical promotion with every request reranked, bypass would save 6.90% [5.31%, 8.66%] of current MiniLM input tokens. The paired quality difference was −0.169 [−0.349, −0.022] points. Both intervals are paired 95% bootstrap intervals. Including new reviews for one sweep raised combined MiniLM input by 94.49% compared with no memory. The results do not establish a reduction in total system cost.
+
+Page 17 of the primary report examines four examples from the [case archive](results/cqa/README.md#error-analysis). Of 914 CQADupStack questions, 16 improved and 10 declined in at least one simulated history. Nine of the ten losses occurred even when the earlier question matched the correct issue.
 
 The [adaptive promotion study](results/adaptive/README.md) trained on three domains and evaluated on nine others. The fixed top-ten rule scored 31.98 and the learned rule scored 31.80. A prefix lookup given the same feedback and restriction also scored 31.98 on shortened questions.
 
@@ -42,7 +47,7 @@ The separate [230-question bypass study](results/bypass-validation/README.md) sa
 
 ## Experiment guide
 
-Page 17 of the paper outlines [ten possible extensions](experiments/README.md#possible-extensions), including memory size, multiple phrasings per issue, changing constraints and stale evidence. The study designs specify what to vary, what to hold fixed and how to measure the outcome.
+Page 18 of the paper outlines [ten possible extensions](experiments/README.md#possible-extensions), including memory size, multiple phrasings per issue, changing constraints and stale evidence. The study designs specify what to vary, what to hold fixed and how to measure the outcome.
 
 Two [completed exploratory comparisons](results/paired-controls/README.md) separate the effect of skipping GroupRank from changing the promotion rule and compare MiniLM with storing the first BM25 result under both matching rules. Both use archived rankings at 50% simulated recurrence.
 
@@ -107,6 +112,7 @@ python scripts/practical_effects.py --check
 python scripts/paired_controls.py --check
 python scripts/cqa_memory.py --check
 python scripts/cqa_tokens.py --check
+python scripts/cqa_holdout.py --check
 python -m unittest discover -s tests
 ```
 

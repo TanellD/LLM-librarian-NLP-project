@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 import cqa_memory as mem
+from cqa_download import HELD_OUT
 
 OUT = mem.OUT.parent / "cqa-tokens"
 CACHES = ("proximity", "reviewed_cache")
@@ -21,15 +22,21 @@ def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def inputs(d):
-    old = mem.BASE / f"{d}.json"
-    additions = mem.OUT / "inputs" / f"{d}.json"
+def inputs(d, *, root=None):
+    if root is None:
+        old = mem.BASE / f"{d}.json"
+        additions = mem.OUT / "inputs" / f"{d}.json"
+        j = mem.DOMAINS.index(d)
+    else:
+        old = root / "base" / f"{d}.json"
+        additions = root / "memory" / f"{d}.json"
+        j = len(mem.DOMAINS) + HELD_OUT.index(d)
     data = mem.read(old)
     archive = mem.read(additions)
     if archive["source"] != digest(old):
         raise ValueError(f"{d}: original archive changed")
     n = len(data["probes"])
-    rng = np.random.default_rng(mem.SEED + mem.DOMAINS.index(d))
+    rng = np.random.default_rng(mem.SEED + j)
     hist = np.array([rng.permutation(n)[:n//2] for _ in range(100)])
     picks = [mem.auto_select(r, s) for r, s in zip(data["old"], data["logits"], strict=True)]
     return data, archive, hist, picks, digest(additions)
@@ -88,19 +95,23 @@ def preparation(hist, records, picks):
                 output=per_probe([sum(y for _, y in r["flan"]) for r in records]))
 
 
-def forum(d, folder):
-    data, archive, hist, picks, sha = inputs(d)
+def forum(d, folder, *, root=None, cutoff=None):
+    data, archive, hist, picks, sha = inputs(d, root=root)
     tokens = mem.read(folder / f"{d}.json")
-    ref = mem.read(mem.OUT / "summary.json")["forums"][d]
+    ref = mem.read(mem.OUT / "summary.json")["forums"][d] if root is None else None
+    if (ref is None) != (cutoff is not None):
+        raise ValueError("Only held-out forums use the frozen cutoff")
     if tokens["source"] != sha or tokens["generated_sha256"] != archive["generated_sha256"]:
         raise ValueError(f"{d}: changed retrieval or generation inputs")
     n = len(picks)
-    assert len(tokens["queries"]) == len(tokens["pairs"]) == n == ref["n"]
+    assert len(tokens["queries"]) == len(tokens["pairs"]) == n
+    if ref is not None:
+        assert n == ref["n"]
     known, matched, nearest_two, _ = mem.match_prior(data, hist)
     winners, sim = mem.nearest_available(data, hist)
     hits = {}
     for arm in CACHES:
-        cut = ref["thresholds"][arm]
+        cut = ref["thresholds"][arm] if ref is not None else cutoff
         hits[arm] = sim >= (np.inf if cut == "off" else cut)
     shape = (len(hist), n, len(ARMS))
     quality, count, skipped = [np.zeros(shape) for _ in range(3)]
@@ -146,14 +157,17 @@ def forum(d, folder):
                     quality[mask, i, b] = originals[method][mask, i] = pair[1]
                     count[mask, i, b] = 0
                     skipped[mask, i, b] = 100
-    for k, v in originals.items():
-        np.testing.assert_allclose(mem.contributions(v, known, .5).mean(), ref["means"][k],
-                                   rtol=0, atol=6e-7)
+    if ref is not None:
+        for k, v in originals.items():
+            np.testing.assert_allclose(mem.contributions(v, known, .5).mean(), ref["means"][k],
+                                       rtol=0, atol=6e-7)
     combined = np.column_stack([mem.contributions(v[:, :, j], known, .5)
                                 for v in (quality, count, skipped) for j in range(len(ARMS))])
     for method in CACHES:
+        expected = (ref["means"][method+"_hit_pct"] if ref is not None else
+                    mem.contributions(100. * hits[method], known, .5).mean())
         np.testing.assert_allclose(combined[:, 2*len(ARMS)+ARMS.index(method)].mean(),
-                                   ref["means"][method+"_hit_pct"], atol=6e-7, rtol=0)
+                                   expected, atol=6e-7, rtol=0)
     prep = preparation(hist, tokens["history"], picks)
     prep["current"] = mem.contributions(np.broadcast_to(tokens["queries"], known.shape),
                                         known, .5).mean()
@@ -196,10 +210,16 @@ def price(work, rates, *, reuse_reviews=False):
 
 def report(folder):
     results = {d: forum(d, folder) for d in mem.DOMAINS}
-    first = results[mem.DOMAINS[0]]
+    result, _, _ = summarize(results)
+    assert result["archive"]["probes"] == 914 and result["archive"]["accepted"] == 757
+    return result
+
+
+def summarize(results):
+    """Use identical aggregation and paired resampling for either split, never pool them."""
+    first = next(iter(results.values()))
     prep = {k: np.mean([r[1][k] for r in results.values()]) for k in first[1]}
     totals = {k: sum(r[2][k] for r in results.values()) for k in first[2]}
-    assert totals["probes"] == 914 and totals["accepted"] == 757
     cube = mem.resample([r[0] for r in results.values()])
     point = cube[0].reshape(len(results), 3, len(ARMS))
     quality, count, skipped = cube.mean(axis=1).reshape(-1, 3, len(ARMS)).transpose(1, 0, 2)
@@ -223,7 +243,7 @@ def report(folder):
             arm: dict(ndcg=rounded(point[j, 0, k]), skipped_pct=rounded(point[j, 2, k]),
                       per_1000=volume(arm, point[j, 1, k], local))
             for k, arm in enumerate(ARMS)})
-    return result
+    return result, quality, count
 
 
 if __name__ == "__main__":

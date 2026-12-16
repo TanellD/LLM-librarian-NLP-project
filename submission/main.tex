@@ -17,7 +17,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-When a question returns, should a search engine promote the passage chosen last time? I construct recurring requests for 1,384 BRIGHT issues and test Librarian, a memory that can move one passage to first place. At 50\% simulated recurrence, changing the reviewer from MiniLM to DeepSeek V4.1 Flash improved reasoning-query DIVER by 0.90 \nd{} points $[0.58,1.23]$. A separate nine-task test after reranking gave an inconclusive gain over fusion ($+0.285$ $[-0.027,0.602]$). I then restricted promotion to the retriever's top ten. On 914 CQADupStack issues with user-written questions, the fixed policy gained 0.252 points $[0.074,0.461]$ over BM25--E5 fusion. Removing the match margin gained a further 0.404 points. In a follow-up, the fixed policy trailed an adapted ERM index update by 0.483 points. Its difference from Proximity cache lookup was inconclusive. On BRIGHT, skipping GroupRank lowered quality relative to always reranking with promotion. On the forums, bypass without a margin saved $5.64\%$ of MiniLM reranking tokens in replay. Fresh reviews outweighed that saving.
+When a question returns, should a search engine promote the passage chosen last time? I tested Librarian on 1,384 BRIGHT issues at 50\% simulated recurrence. Replacing MiniLM with Flash for historical review gained 0.90 \nd{} points $[0.58,1.23]$. The gain after reranking on nine tasks was inconclusive ($+0.285$ $[-0.027,0.602]$). On the first 914 CQADupStack questions, selective promotion improved fusion by 0.252 points $[0.074,0.461]$. I used these forums to select a policy without a match margin that can skip reranking when the remembered passage is in the BM25 top ten. On 584 held-out questions, I could not establish non-inferiority to all three alternatives within 0.10 points. Against identical promotion with every request reranked, bypass saved $6.90\%$ of current MiniLM input tokens in replay and cost 0.169 points. Fresh reviews outweighed the saving over one pass.
 
 \par\noindent\href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{Project code, data construction and offline replay on GitHub}}
 \end{abstract}
@@ -121,7 +121,7 @@ The earliest study used 77 synthetic rewordings prepared from the originals in t
 
 \clearpage
 \subsection{User-written duplicates in CQADupStack}
-Each BRIGHT rewrite was prepared with access to the full question. For a test on user-written duplicates, I use CQADupStack \cite{cqa} from the \href{https://huggingface.co/datasets/BeIR/cqadupstack}{\underline{BEIR release}} \cite{beir}. Its dataset card lists CC BY-SA 4.0. I retain eight technical forums and simulate the earlier searches and review decisions.
+Each BRIGHT rewrite was prepared with access to the full question. For a test on user-written duplicates, I use CQADupStack \cite{cqa} from the \href{https://huggingface.co/datasets/BeIR/cqadupstack}{\underline{BEIR release}} \cite{beir}. Its dataset card lists CC BY-SA 4.0. I simulated searches and reviews on eight forums. These later served as development data for a test on the four remaining forums (Section~\ref{sec:holdout}).
 
 \paragraph{Constructing an issue.}
 I keep every query in these forums with at least two linked posts of lower numeric ID. I reserve the second-lowest linked ID as the earlier request, using its title. This leaves at least one target older than the earlier request. I remove all reserved posts from the searchable corpus and score each later query against its remaining lower-ID linked posts. Distinct retained queries within a forum have disjoint target sets.
@@ -223,7 +223,7 @@ The primary control is the same current ranking without memory. I also test lite
 
 Paired intervals resample questions within tasks, retaining all observations of a question together. I use 10,000 draws and the 2.5th and 97.5th percentiles of the task-mean difference. The default bootstrap seed is 20261213. Intervals condition on these tasks, histories, rankings and decisions. They do not include new model calls or variation from training the adaptive control again.
 
-For both primary ranking tests I required a positive lower 95\% endpoint. I used 30,000 paired draws for Bonferroni intervals on the three paraphrase contrasts. For 17 BRIGHT alternatives, 50,000 draws gave the 95th percentile of the maximum absolute centered and standardized change. This common multiplier gives simultaneous intervals for the specified family. Section~\ref{sec:memory-comparison} adjusts two further contrasts. Other intervals are nominal.
+For the two original ranking tests I required a positive lower 95\% endpoint. I used 30,000 paired draws for Bonferroni intervals on the three paraphrase contrasts. For 17 BRIGHT alternatives, 50,000 draws gave the 95th percentile of the maximum absolute centered and standardized change. This common multiplier gives simultaneous intervals for the specified family. Section~\ref{sec:memory-comparison} adjusts two further contrasts. Section~\ref{sec:holdout} tests two prespecified claims separately. Other intervals are nominal.
 
 \clearpage
 \section{Results on BRIGHT}
@@ -466,15 +466,50 @@ No margin, bypass & $20.148$ & 1\,516 & 1\,425 & $5.64$\\
 Against always reranking with identical promotion, fixed Librarian saved $2.50\%$ $[1.64,\,3.43]$ of tokens and changed \nd{} by $+0.053$ $[-0.009,\,+0.161]$. Without the margin these figures were $5.64\%$ $[4.46,\,6.86]$ and $+0.053$ $[-0.025,\,+0.173]$.
 
 Without the margin, bypass scored $+0.330$ $[-0.084,0.738]$ vs.\ Proximity and $+0.213$ $[-0.099,0.522]$ vs.\ ERM. Both quality intervals include zero. This policy would use $2.40\%$ $[1.11,3.71]$ fewer reranking tokens than Proximity and $5.74\%$ $[4.55,6.97]$ fewer than ERM.
-These pointwise 95\% intervals use 10,000 paired resamples within forums at fixed cutoffs. With no prespecified acceptable loss, these results cannot establish non-inferiority.
+These pointwise 95\% intervals use 10,000 paired resamples within forums at fixed cutoffs. I set no tolerance for these 914 questions. Section~\ref{sec:holdout} tests non-inferiority on new data.
 
 \paragraph{Preparation cost.}
 On one sweep per snapshot, reviewing 494 earlier questions per 1,000 requests outweighs the saving. Even without the margin, total MiniLM input rises by 94.75\% vs.\ no memory. ERM also uses 16\,313 input and 11\,370 output tokens from FLAN-T5. The \repo{results/cqa-tokens/README.md}{archive} separates E5 and provides a pricing calculator. I measured neither answer generation nor billed cost.
 
 \clearpage
+\section{A test on four new forums}
+\label{sec:holdout}
+The first 914 questions served only as development data for this test. Before scoring new questions I \href{https://github.com/TanellD/LLM-librarian-NLP-project/blob/308b0f9c3d4cf2c16ce6e78a766baec4ad80aa27/results/cqa-holdout/protocol.md}{\underline{fixed the protocol}} for Librarian with bypass and no similarity gap threshold. I kept the MiniLM pipeline in Table~\ref{tab:tokens} and froze the Proximity cutoff at 0.93. The 584 questions came from English (243), Gaming (160), Physics (141) and Stats (40). I drew 100 histories per forum. The ID cutoff left one Gaming review with 11 candidates and one current search with 43. I retained both.
+
+\paragraph{H1. Ranking quality.}
+I allowed a loss of 0.10 \nd{} points, less than half the smallest development gain over no memory among the three alternatives (0.238). On the 0--100 scale this corresponds to losing one perfect single-target result per 1,000 equally weighted requests. User tolerance is unknown. The lower bound for Librarian minus each competitor must exceed $-0.10$ for all three comparisons.
+
+\paragraph{H2. Reranking cost.}
+The lower bound on the percentage of MiniLM input tokens saved must exceed zero against the same promotion rule with every request reranked. The saving excludes preparation.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\hline
+Policy & \nd{} & Difference [95\% CI] & Tokens\\
+\hline
+Librarian, bypass & $23.811$ & --- & 1\,217\\
+Proximity & $23.110$ & $+0.702\;[+0.237,\,+1.219]$ & 1\,256\\
+ERM adaptation & $23.984$ & $-0.173\;[-0.614,\,+0.253]$ & 1\,310\\
+Mean query update & $23.910$ & $-0.099\;[-0.551,\,+0.354]$ & 1\,311\\
+Librarian, always & $23.980$ & $-0.169\;[-0.349,\,-0.022]$ & 1\,307\\
+No memory & $23.592$ & $+0.219\;[-0.143,\,+0.579]$ & 1\,307\\
+\hline
+\end{tabular}
+\caption{Held-out forums at 50\% recurrence. Differences subtract each row from Librarian with bypass. Tokens are mean MiniLM reranking inputs per request. The \repo{results/cqa-holdout/README.md}{archive} includes all controls and forum scores.}
+\label{tab:holdout}
+\end{table}
+
+I drew 10,000 paired bootstrap samples of questions within forums, keeping histories fixed and weighting forums equally. I recomputed the token ratio in each draw. I used the lower endpoints of the 95\% intervals for both tests, allocating a one-sided error rate of 2.5\% to each. The joint claim requires both H1 and H2.
+
+\paragraph{Results.}
+H1 was inconclusive. The lower bounds against ERM ($-0.614$) and the mean update ($-0.551$) fell below $-0.10$. H2 passed. Bypass saved $6.90\%$ $[5.31,\,8.66]$ of current reranking tokens. Against that same control, quality fell by 0.169 points (descriptive interval in Table~\ref{tab:holdout}). With fresh reviews charged to one pass, total MiniLM input rose by $94.49\%$ over no memory.
+
+\clearpage
 \section{Error analysis}
 \label{sec:errors}
-The fixed CQADupStack policy changed the order on 2.05\% of weighted requests. Only 0.85\% improved in \nd{} and 0.46\% declined. The remainder changed order without changing the score. For example, moving an unlisted passage above other unlisted passages can leave every listed rank unchanged.
+On the first eight forums, the fixed policy changed the order on 2.05\% of weighted requests. Only 0.85\% improved in \nd{} and 0.46\% declined. The remainder changed order without changing the score. For example, moving an unlisted passage above other unlisted passages can leave every listed rank unchanged.
 
 Across the 914 distinct queries, only 26 experienced a score change in any of the 100 histories. Sixteen improved and ten declined. Each of these 26 had a single historical key responsible for all its nonzero changes. In 25 cases that key belonged to the correct issue, including nine of the ten losses.
 
@@ -518,7 +553,7 @@ The \href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{repos
 I used GPT-6.1 Sol via Codex and DeepSeek to find sources, GPT-6.1 Sol for programming, GPT-6.3 Astra for writing and reproducibility checks, and Codex for analysis, diagrams and editing.
 
 \section{Conclusion}
-On shortened BRIGHT requests, changing the reviewer reversed the effect of memory. The planned bypass would have saved 10.51\% of calls, below the 20\% target. On forum duplicates, promotion improved fusion. Fixed Librarian trailed ERM in Table~\ref{tab:memory-comparison}. Removing the margin raised the mean but increased cross-issue promotions. With MiniLM reranking, bypass would save $2.50\%$ of its tokens with the margin and $5.64\%$ without it. This favors reusing existing reviews. Non-inferiority remains unproven.
+On shortened BRIGHT requests, the reviewer changed the sign of the effect. The planned bypass would have saved 10.51\% of calls, below the 20\% target. On the first eight forums, fixed Librarian trailed ERM. On four new forums, bypass without a gap saved 6.90\% of current MiniLM tokens but lost 0.169 points relative to always reranking with the same promotion. Non-inferiority to all three alternatives remains unproven. Preparing fresh reviews outweighed the saving over one pass.
 
 \paragraph{Possible extensions.}
 At 50\% recurrence, how does recognition change as memory grows? I would vary the number of past issues and, separately, store one or several phrasings per issue. Pairs differing in one constraint, such as a software version, could reveal when a looser margin promotes the wrong passage.

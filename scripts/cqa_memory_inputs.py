@@ -19,7 +19,8 @@ PROMPTS = ("Rephrase this technical question: ", "Answer this technical question
 
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf8")
+    path.write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False) + "\n",
+                    encoding="utf8", newline="\n")
 
 
 @e.torch.inference_mode()
@@ -62,8 +63,8 @@ def embed_docs(ids, corpus):
     return out
 
 
-def build(domain, dst, tok, flan, manifest):
-    record = read(BASE / f"{domain}.json")
+def build(domain, dst, tok, flan, manifest, *, base=BASE, usage=None):
+    record = read(base / f"{domain}.json")
     folder = DATA / domain
     for name, h in record["hashes"].items():
         assert e.sha(folder / name) == h
@@ -85,7 +86,7 @@ def build(domain, dst, tok, flan, manifest):
         if doc is not None:
             writes[doc].append(i)
     accepted = sorted(i for group in writes.values() for i in group)
-    expansions = generate([titles[j] for j in accepted], tok, flan)
+    expansions = generate([titles[j] for j in accepted], tok, flan, usage=usage)
     expansions = dict(zip(accepted, expansions, strict=True))
     terms = sorted({s for units in expansions.values() for s in units})
     print(domain, "generated", len(terms), "distinct units", flush=True)
@@ -116,9 +117,10 @@ def build(domain, dst, tok, flan, manifest):
                            gram=(mat @ mat.T).round(10).tolist(), rows=rows,
                            products=cross.round(10).tolist()))
     digest = hashlib.sha256(json.dumps(expansions, sort_keys=True).encode()).hexdigest()
-    write(dst / (domain + ".json"), dict(manifest=manifest, source=e.sha(BASE / f"{domain}.json"),
+    write(dst / (domain + ".json"), dict(manifest=manifest, source=e.sha(base / f"{domain}.json"),
                                         generated_sha256=digest, lists=lists, blocks=blocks))
     print(domain, "saved", len(blocks), "document blocks", flush=True)
+    return expansions
 
 
 if __name__ == "__main__":

@@ -6,6 +6,8 @@ I added a MiniLM reranker to the [914-question comparison](../cqa-memory/README.
 
 **With existing reviews**, fixed Librarian would avoid 2.50% of current MiniLM input tokens. Removing the matching margin would avoid 5.64%. **With new reviews**, MiniLM would process 97.89% and 94.75% more tokens than the memory-free system over one sweep. All model calls needed to score the policies were run offline. These are replay estimates of avoided work. No final answers or paid API calls enter this comparison.
 
+These 914 questions later became the development set for a [prespecified test on four new forums](../cqa-holdout/README.md). Its 584 questions enter a separate analysis.
+
 ## MiniLM per 1,000 incoming requests
 
 | Policy | nDCG@10 | Requests skipped | Rerank tokens | Review tokens | Combined MiniLM | Rerank tokens saved, % [95% CI] |

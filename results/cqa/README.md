@@ -74,7 +74,7 @@ The [case archive](cases.json) records each forum, probe and matched key
 for which selective promotion changed nDCG@10 in at least one of the 100
 sampled histories. Each of the 26 affected questions had just one such key.
 Of the 16 gains and 10 losses, all gains and nine losses followed a match
-to the correct issue. Page 16 of the [primary report](../../submission/main.pdf)
+to the correct issue. Page 17 of the [primary report](../../submission/main.pdf)
 traces four examples.
 
 The archive records post IDs, ranks, scores and history counts. The first
