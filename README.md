@@ -38,6 +38,10 @@ The separate [230-question bypass study](results/bypass-validation/README.md) sa
 
 ## Experiment guide
 
+Page 15 of the paper outlines [ten possible extensions](experiments/README.md#possible-extensions), including memory size, multiple phrasings per issue, changing constraints and stale evidence. The study designs specify what to vary, what to hold fixed and how to measure the outcome.
+
+Two [completed exploratory comparisons](results/paired-controls/README.md) separate the effect of skipping GroupRank from changing the promotion rule and compare MiniLM with storing the first BM25 result under both matching rules. Both use archived rankings at 50% simulated recurrence.
+
 The [review-order and bypass controls](results/review-controls-v1/README.md) compare all five-review subsets, test confirmation of the first choice, and measure how often raw rank can justify skipping GroupRank-7B.
 
 The [missing evidence experiment](results/discovery-v1/README.md) checks whether varied historical requests uncover relevant passages outside the current DIVER top 100. Five BM25 searches and one deeper search could each help eight of 239 questions with no listed positive in that ranking.
@@ -96,6 +100,7 @@ python scripts/adaptive.py --check
 python scripts/cqa_replay.py --check
 python scripts/cqa_cases.py --check
 python scripts/practical_effects.py --check
+python scripts/paired_controls.py --check
 python -m unittest discover -s tests
 ```
 

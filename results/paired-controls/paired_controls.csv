@@ -1,0 +1,16 @@
+dataset,tasks,questions,left,right,delta_ndcg10,lower95,upper95
+BRIGHT nine,9,1077,"skip on top 10, promote top 10","always rerank, promote top 10",-0.480724,-0.770724,-0.197822
+BRIGHT nine,9,1077,"skip on top 10, promote top 100","skip on top 10, promote top 10",-0.147151,-0.251044,-0.05233
+BRIGHT nine,9,1077,"skip on top 10, promote top 100","always rerank, promote top 10",-0.627875,-0.932468,-0.322515
+BRIGHT all12,12,1384,"skip on top 10, promote top 10","always rerank, promote top 10",-0.692806,-0.971705,-0.422057
+BRIGHT all12,12,1384,"skip on top 10, promote top 100","skip on top 10, promote top 10",-0.137231,-0.22326,-0.056498
+BRIGHT all12,12,1384,"skip on top 10, promote top 100","always rerank, promote top 10",-0.830037,-1.11812,-0.540515
+CQADupStack,8,914,"first, margin 0.06",no memory,0.12949,-0.084711,0.363598
+CQADupStack,8,914,"MiniLM, margin 0.06",no memory,0.251701,0.074321,0.460706
+CQADupStack,8,914,"first, no margin",no memory,0.405198,0.024024,0.82054
+CQADupStack,8,914,"MiniLM, no margin",no memory,0.655655,0.331796,1.031039
+CQADupStack,8,914,"MiniLM, no margin","first, no margin",0.250457,0.042784,0.476816
+CQADupStack,8,914,"MiniLM, margin 0.06","first, margin 0.06",0.122211,0.019682,0.250223
+CQADupStack,8,914,"first, no margin","first, margin 0.06",0.275708,0.002013,0.596905
+CQADupStack,8,914,"MiniLM, no margin","MiniLM, margin 0.06",0.403954,0.16886,0.700242
+CQADupStack,8,914,"MiniLM minus first, no margin","MiniLM minus first, margin 0.06",0.128246,-0.033746,0.284604

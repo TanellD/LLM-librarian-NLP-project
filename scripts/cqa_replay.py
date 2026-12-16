@@ -41,7 +41,7 @@ def match_prior(data,hist):
     return known,best,nearest,exact
 
 
-def evaluate(d):
+def evaluate(d, *, include_first_without_margin=False):
     data = read(OUT/f"{d}.json")
     keys = set(data["earlier"])
     n = len(data["probes"])
@@ -58,6 +58,8 @@ def evaluate(d):
     methods = dict(selective=(best,auto),unrestricted=(best,auto),first=(best,first),
                    literal=(exact,auto),nearest=(nearest,auto),assisted=(best,checked),
                    identity_auto=(identity,auto),identity_assisted=(identity,checked))
+    if include_first_without_margin:
+        methods["first_free"] = (nearest, first)
     for i,raw in enumerate(data["raw"]):
         g = truth[i]
         assert len(raw)==len(set(raw))==100 and len(old[i])==len(set(old[i]))==20

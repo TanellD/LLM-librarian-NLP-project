@@ -430,22 +430,26 @@ The same score loss can therefore arise from a poor passage choice or a wrong ke
 \clearpage
 \section{Limitations and reproducibility}
 \label{sec:limits}
-\paragraph{What the labels measure.}
-A listed passage can be incomplete and an unlisted one can be useful. The BRIGHT reviewer comparison measures ranking against fixed judgments. CQADupStack uses duplicate links, which are an imperfect proxy for whether a post helps resolve another user's question. The historical review does not establish that anyone accepted an answer.
+\paragraph{Labels and uncertainty.}
+BRIGHT can omit useful passages. CQADupStack links indicate duplicates, and neither a link nor a model choice proves that a user solved the problem. Resampling keeps each question's observations together and holds tasks, histories, texts and model calls fixed. Adjustment for 17 rules covers only part of the design process.
 
-\paragraph{What the intervals omit.}
-The same questions appear under multiple histories. Resampling questions preserves those repeated observations, but leaves the set of tasks, the generated text and the model calls fixed. In a separate 120-issue review-order pilot, only 41 issues retained the same Flash decision across all ten assessments. The original assessment ran earlier than the nine shuffled versions, so order and serving variation cannot be separated. The 17-policy adjustment cannot cover the full sequence of exploratory choices.
+In a pilot, Flash made the same choice in all ten assessments for only 41 of 120 questions. The original assessment preceded the nine shuffled trials, so changes in the service could also explain the variation.
 
 \paragraph{Reproduction.}
-The \href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{repository}} supplies rankings, decisions, similarity matrices and seeded histories for CPU replay. With Python 3.11 and NumPy 1.26.4, run the commands in the README. The reviewer, reranking and paraphrase checks use \texttt{score\_flash\_full.py}, \texttt{group9.py} and \texttt{para\_score.py}. The external check uses \texttt{cqa\_replay.py}. Run \texttt{cqa\_cases.py --check} to verify the individual rank changes. The \repo{submission/detailed.pdf}{detailed report} documents earlier development, controls and cost assumptions. Replay uses frozen outputs and does not require an API key.
+The \href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{repository}} provides rankings, decisions, similarity matrices and commands for CPU replay with Python 3.11 and NumPy 1.26.4. No API key is needed. The \repo{submission/detailed.pdf}{detailed report} covers development and cost assumptions. Two \repo{results/paired-controls/README.md}{exploratory checks} isolate bypass with promotion fixed and compare MiniLM with the first hit under both matching rules.
 
 \paragraph{AI assistance.}
-I used GPT-6.1 Sol via Codex and DeepSeek for source discovery, GPT-6.1 Sol for programming, GPT-6.3 Astra for writing and reproducibility checks, and Codex for further analysis, diagrams and editing. These activities are separate from the passage judgments used as experimental inputs.
+I used GPT-6.1 Sol via Codex and DeepSeek to find sources, GPT-6.1 Sol for programming, GPT-6.3 Astra for writing and reproducibility checks, and Codex for analysis, diagrams and editing.
 
 \section{Conclusion}
-On shortened BRIGHT requests, reviewer choice reversed the effect of memory. A literal prefix control matched semantic lookup when given the same evidence. The prespecified reranking gain remained uncertain. On user-written duplicates, the fixed policy improved fusion, and removing the matching margin improved the mean further at the cost of more cross-issue promotions.
+On shortened BRIGHT requests, changing the reviewer reversed the effect of memory. Prefix and semantic lookup performed similarly with the same evidence. The planned test found no clear gain after reranking. Bypass would have saved 10.51\% of calls, short of the 20\% target. On user-written duplicates, memory improved fusion. Removing the margin raised the mean further but led to more promotions from other issues.
 
-Bypass reduced reranker work but missed the planned call target. A prospective evaluation should compare both matching policies on time-stamped requests with independently judged answers, recording latency and billed cost per resolved issue.
+\paragraph{Possible extensions.}
+At 50\% recurrence, how does recognition change as memory grows? I would vary the number of past issues and, separately, store one or several phrasings per issue. Pairs differing in one constraint, such as a software version, could reveal when a looser margin promotes the wrong passage.
+
+Only 26 of 914 forum questions changed score under the fixed rule. I would vary their frequency, redraw histories and resample forums. To trace the effect of a rewrite, I would change the wording used for matching, retrieval and passage selection one stage at a time. Randomly interleaving original and shuffled lists would help isolate order effects.
+
+The \repo{experiments/README.md}{proposed studies} include testing both matching rules on time-stamped requests and checking whether expiring old entries prevents reuse of outdated advice. I would collect independent answer judgments and measure latency and billed cost per resolved issue.
 
 \clearpage
 \begingroup
