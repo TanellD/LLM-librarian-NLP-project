@@ -1,6 +1,6 @@
 # LLM Librarian
 
-[Paper (PDF)](submission/main.pdf) | [LaTeX](submission/main.tex) | [Recurring BRIGHT dataset](datasets/recurring-bright/README.md)
+[Six-page paper](submission/main.pdf) | [LaTeX](submission/main.tex) | [Detailed report](submission/detailed.pdf) | [Full source](submission/detailed.tex) | [Recurring BRIGHT dataset](datasets/recurring-bright/README.md)
 
 When a question returns in different words, can a retriever reuse evidence from the first encounter?
 
@@ -8,13 +8,19 @@ I paired each of 1,384 [BRIGHT](https://brightbenchmark.github.io/) questions ac
 
 ## Results at 50% simulated recurrence
 
+The [top-ten bypass replay](results/group9/cost.md) avoided **18.69% of reranker tokens** across twelve tasks, including development, and **14.09%** on the nine evaluation tasks alone. On all twelve, the nDCG@10 change was −0.264 [−0.689, +0.175] against memory-free fusion and −0.830 [−1.118, −0.541] against always-rerank selective promotion. The latter comparison also changes fallback promotion. All reranking calls ran in the original experiment. The 16.6% cost reduction is a proxy pricing scenario.
+
+The [external CQADupStack test](results/cqa/README.md) uses 914 naturally worded issues across eight technical forums, with simulated histories. On a separate BM25 and E5 pipeline, selective reuse raised nDCG@10 from 19.19 to 19.44 (paired gain +0.252, 95% interval +0.074 to +0.461). A secondary control without the matching margin reached 19.85 but promoted evidence from other issues more frequently. Keeping the margin and allowing all 100 candidates scored 19.502. Selective minus unrestricted promotion was −0.059 [−0.217, +0.088]. The evidence supports reuse on this workload while leaving the value of the top-ten restriction uncertain.
+
+The [adaptive promotion study](results/adaptive/README.md) trained on three domains and evaluated on nine others. The fixed top-ten rule scored 31.98 and the learned rule scored 31.80. A prefix lookup given the same feedback and restriction also scored 31.98 on shortened questions.
+
 The same twenty historical candidates led to different outcomes depending on who reviewed them. With reasoning-query DIVER-Retriever-4B, MiniLM reduced nDCG@10 from 32.58 to 32.09. DeepSeek V4.1 Flash raised it to 32.99 ([review comparison](results/flash-diver-full/README.md)).
 
 The following experiments start with DIVER-Retriever-4B-1020, rerank with DIVER-GroupRank-7B and combine both rankings. Every row retains all reranking calls.
 
 | History and policy | Questions | Baseline | Librarian | Paired gain [interval] |
 | --- | ---: | ---: | ---: | ---: |
-| Shortened, frozen rule on nine new tasks | 1,077 | 31.55 | 31.83 | +0.285 [-0.027, +0.602] |
+| Shortened, prespecified rule on nine evaluation tasks | 1,077 | 31.55 | 31.83 | +0.285 [-0.027, +0.602] |
 | Shortened, exploratory top-ten restriction on nine tasks | 1,077 | 31.55 | 31.98 | +0.433 [+0.009, +0.856] |
 | Earlier paraphrases, DIVER search and Flash review | 77 | 50.56 | 50.80 | +0.241 [-0.388, +0.902] |
 | New paraphrases used for matching, cached DIVER reviews | 1,384 | 34.89 | 35.35 | +0.464 [+0.134, +0.814] |
@@ -24,7 +30,7 @@ The following experiments start with DIVER-Retriever-4B-1020, rerank with DIVER-
 
 The [nine-task primary test](results/group9/README.md) was inconclusive at the nominal 95% level. The starred exploratory rule promotes a passage after fusion only if the raw retriever ranked it in the top ten. Its interval adjusts for 17 alternatives chosen after inspection. Across all twelve tasks, including development data, that rule scored **35.45 versus 34.89** on shortened histories.
 
-The [three paraphrase tests](results/paraphrase-check/README.md) use the top-ten restriction and Bonferroni intervals with 95% family coverage. The clearest gain came from changing only the matching text while retaining earlier feedback. These studies reuse the same issues and cannot establish a standard BRIGHT record or superiority over the complete DIVER-v3 pipeline.
+The [three paraphrase tests](results/paraphrase-check/README.md) use the top-ten restriction and Bonferroni intervals with 95% family coverage. Only the cached-review gain excluded zero after adjustment. The [direct exploratory contrast](results/group9/practical-effects.json) between cached and fresh reviews was +0.250 [−0.021, +0.529], using a nominal 95% interval. These studies reuse the same issues and cannot establish a standard BRIGHT record or superiority over the complete DIVER-v3 pipeline.
 
 The separate [230-question bypass study](results/bypass-validation/README.md) saved 35.22% of reranking calls in replay but missed its quality target. The subsequent [top-three bypass test](results/group9/efficiency-plan.md) saved 10.51% on the nine additional tasks, below the 20% target.
 
@@ -64,6 +70,12 @@ The [matching controls](results/prefix-v1/README.md) compare abbreviated request
 
 The [candidate-depth and full-repeat controls](results/history20-v1/README.md) separate feedback quality from the effect of combining two DIVER rankings.
 
+## Data and evaluation splits
+
+The [BRIGHT dataset card](https://huggingface.co/datasets/xlangai/BRIGHT) lists CC BY 4.0. The [development manifest](datasets/recurring-bright/README.md) covers 77 questions. These and 230 initially reserved questions make up the 307 issues used for later policy development. Nine other tasks add 1,077 questions, bringing the total to 1,384. Their retrieval scores and reviews were available when the primary reranking comparison was fixed. The [paraphrase replay](results/paraphrase-check/README.md) covers the twelve-task workload.
+
+The [BEIR CQADupStack card](https://huggingface.co/datasets/BeIR/cqadupstack) lists CC BY-SA 4.0. The [external protocol](results/cqa/protocol.md) describes filtering by linked post IDs and the eight forums. Duplicate labels define issues and scoring targets. The automatic reviewer uses only earlier text and candidate passages.
+
 ## Run the paper replay
 
 From a checkout with Python 3.11, run the following in a virtual environment.
@@ -78,12 +90,15 @@ python scripts/score_flash_full.py --check
 python scripts/bypass_validate.py --check
 python scripts/group9.py --check
 python scripts/para_score.py --check
+python scripts/adaptive.py --check
+python scripts/cqa_replay.py --check
+python scripts/practical_effects.py --check
 python -m unittest discover -s tests
 ```
 
 The replay runs offline on CPU after installation. It regenerates the history samples, recomputes the fixed-margin matches, selects evidence, reranks candidates and checks the scores and intervals. Model inference, retrieval and external AI judgments are frozen. No GPU, API keys or full corpus download are needed.
 
-## Results at 50% recurrence
+## Earlier development results at 50% recurrence
 
 Equal-domain nDCG@10 in points on the three-domain development set. The baseline encodes the original question with [NVIDIA Llama NV-Embed-Reasoning-3B](https://huggingface.co/nvidia/llama-nv-embed-reasoning-3b) and ranks documents by dot product. It scores **53.08**. The charts abbreviate this baseline as **Reasoning-3B**.
 
@@ -168,8 +183,8 @@ These are exploratory retrieval results with synthetic recurrence. The developme
 
 See the [BRIGHT comparison and paid-run estimate](docs/leaderboard-and-cost.md) for the published full agent results and conditions for a comparable run.
 
-I am the sole author. I developed the ideas, read and double-checked the sources, and checked the experimental results. I used GPT-6.1 Sol via Codex and DeepSeek for source discovery, GPT-6.1 Sol for programming assistance, and GPT-6.3 Astra for report finalization and reproducibility checks. The experimental judges are described separately in the [methodology](docs/methodology.md).
+I am the sole author. I developed the ideas, read and double-checked the sources, and checked the experimental results. I used GPT-6.1 Sol via Codex and DeepSeek for source discovery, GPT-6.1 Sol for programming assistance, and GPT-6.3 Astra for report finalization and reproducibility checks. Codex also assisted with revisions and direct paired comparisons. The experimental judges are described separately in the [methodology](docs/methodology.md).
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff) for this project and cite [Su et al., BRIGHT](https://arxiv.org/abs/2407.12883) when using the underlying benchmark. To rebuild the [paper](submission/main.pdf), run `pdflatex main`, `bibtex main`, and `pdflatex main` twice more from `submission/`.
+See [CITATION.cff](CITATION.cff) for this project and cite [Su et al., BRIGHT](https://arxiv.org/abs/2407.12883) when using the underlying benchmark. To rebuild the [paper](submission/main.pdf), run `pdflatex main`, `bibtex main`, and `pdflatex main` twice more from `submission/`. For the [detailed report](submission/detailed.pdf), replace `main` with `detailed` in all four commands.

@@ -61,3 +61,6 @@ jobs:
       - run: python scripts/bypass_validate.py --check
       - run: python scripts/group9.py --check
       - run: python scripts/para_score.py --check
+      - run: python scripts/adaptive.py --check
+      - run: python scripts/cqa_replay.py --check
+      - run: python scripts/practical_effects.py --check

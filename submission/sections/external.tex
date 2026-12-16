@@ -1,0 +1,42 @@
+\subsection{Which part of the decision matters?}
+I compared methods with the same raw top-ten restriction on the nine additional BRIGHT tasks. A prefix lookup with the same Flash feedback scored 31.981, almost identical to the E5 rule's 31.979. Holding E5 matching fixed and promoting the first historical result instead scored 30.964. E5 minus prefix gave $-0.002$ $[-0.129,0.114]$. Flash minus the first historical result gave $+1.015$ $[0.660,1.367]$ under E5. These secondary intervals are nominal.
+
+I also fitted a ridge regression on the 307 development-domain issues to predict the change in nDCG@10 from promotion. The inputs were cosine similarity and margin, three log ranks (historical, raw and fused), the two GroupRank passes' mean and absolute disagreement, the score gap to the fused leader and a raw top-ten indicator. A positive prediction allowed promotion anywhere in the current top 100. I standardized features on training data and fixed the penalty at 0.1. On the other nine tasks, the score was 31.801, a difference of $-0.179$ from the fixed rule $[-0.392,0.009]$. The model intervened less often, reducing both helpful and harmful changes.
+
+\subsection{External validation on duplicate technical questions}
+\label{sec:cqa}
+The additional Stack Exchange tasks on BRIGHT showed larger benefits than the coding and mathematics tasks. To test this observation on new issues, I fixed the selective rule before scoring a separate workload derived from the \href{https://huggingface.co/datasets/BeIR/cqadupstack}{\underline{BEIR release of CQADupStack} (CC BY-SA 4.0)} \cite{cqa,beir}. I used eight technical forums with real user wording. The retrieval system changed, so this experiment tests the transfer of the promotion rule.
+
+In these forums, distinct BEIR queries do not share labeled targets. I retained all 914 queries with at least two linked posts having lower numeric IDs. Among those lower IDs, the second-lowest supplied the earlier title. I removed all such titles and their documents from the searchable corpus and scored each later query against its remaining lower-ID targets. This construction favors frequently duplicated problems. IDs approximate posting order. They cannot establish when duplicate links became available.
+
+I sampled 100 half-size histories per forum. A later query could match only a lower-ID historical title. Each search used BM25 ($k_1=1.2$, $b=0.75$) on titles and bodies, restricting results to lower-ID documents while keeping corpus statistics fixed. For the historical request, MS MARCO MiniLM-L6-v2 \cite{mini} selected the highest positive logit among twenty candidates or abstained. For the later request, E5-small-v2 reranked the top 100 titles. I fused this ranking with the raw BM25 top twenty as in Section~\ref{sec:confirmation}. With at least two available keys and an E5 margin of 0.06, the historical passage moved to first if it appeared in the raw top ten.
+
+A linked target appeared in 356 of 914 earlier top-twenty lists. MiniLM selected 757 passages, including 142 linked targets. Before sampling or matching, 93 of the 757 choices appeared in the later BM25 top ten. The reviewer saw only the historical title and candidate text. Duplicate links defined the issues and the evaluation labels.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrr}
+\hline
+Forum & Issues & Fusion & Selective & No margin\\
+\hline
+Android & 103 & 26.55 & 27.43 & 28.53\\
+GIS & 47 & 27.11 & 27.49 & 28.28\\
+Mathematica & 101 & 22.87 & 22.87 & 23.23\\
+Programmers & 119 & 18.65 & 19.05 & 19.69\\
+TeX & 329 & 13.66 & 13.72 & 13.85\\
+Unix & 113 & 14.51 & 14.47 & 14.55\\
+Webmasters & 63 & 21.21 & 21.16 & 21.29\\
+WordPress & 39 & 8.97 & 9.35 & 9.35\\
+\hline
+Total / mean & 914 & 19.19 & 19.44 & 19.85\\
+\hline
+\end{tabular}
+\caption{Derived CQADupStack workload at 50\% simulated recurrence. The final row totals issues and averages scores equally over forums. The last column keeps the top-ten restriction and removes the margin between the two best matches.}
+\label{tab:cqa}
+\end{table}
+
+The primary gain was $+0.252$ points with a paired 95\% interval of $[0.074,0.461]$ across 10,000 within-forum question bootstrap draws. Omitting each forum in turn left gains of 0.163 to 0.295. Five forums improved, one tied and two declined. The selective policy changed 2.05\% of rankings. Reweighting the same histories to 0\%, 25\% and 100\% recurrence gave $-0.003$, $+0.125$ and $+0.506$ points over fusion.
+
+With the same 0.06 margin, allowing any passage in the current top 100 scored 19.502 versus 19.443 for selective promotion. The difference for selective versus unrestricted promotion was $-0.059$ $[-0.217,0.088]$. The primary comparison supports reuse as a whole. It does not establish an incremental benefit from the top-ten restriction.
+
+Among recurring probes, the nearest key matched the correct issue in 54.84\% of cases without the margin versus 13.43\% with it. Both the nearest-key control and the fixed selective policy required two earlier keys and raw top-ten support for promotion. Removing the margin gave a further $+0.404$ $[0.169,0.700]$, but promotions from a different issue increased from 0.12\% to 0.64\% of all requests. These secondary comparisons have nominal intervals. An issue mismatch need not imply an irrelevant passage. The histories and offline judgments remain simulated even though the questions were written by users.

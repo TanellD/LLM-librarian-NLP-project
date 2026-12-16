@@ -1,0 +1,1004 @@
+{
+  "features": [
+    "similarity",
+    "margin",
+    "log_history",
+    "log_raw",
+    "log_fused",
+    "group_mean",
+    "disagreement",
+    "gap_to_leader",
+    "top10"
+  ],
+  "model": {
+    "center": [
+      0.9616323,
+      0.09026364,
+      1.14611765,
+      1.12229162,
+      1.58907394,
+      8.81082176,
+      0.8053414,
+      -0.87991779,
+      0.87584926
+    ],
+    "scale": [
+      0.01456047,
+      0.01744865,
+      0.94317818,
+      1.10689637,
+      0.85485243,
+      1.19706316,
+      0.99069036,
+      1.1246643,
+      0.32975344
+    ],
+    "prevalence": 0.38993846,
+    "ridge": [
+      3.0712015,
+      0.93652354,
+      -0.99944848,
+      1.18898274,
+      -2.80543416,
+      0.00500344,
+      0.56095407,
+      -1.08860647,
+      2.93814206,
+      0.18011557
+    ],
+    "logistic": [
+      -0.65516065,
+      0.19557733,
+      -0.06650009,
+      -0.05907088,
+      -0.40905517,
+      -0.34678556,
+      0.18185824,
+      -0.20387325,
+      0.21733394,
+      0.23912877
+    ]
+  },
+  "short": {
+    "scores": {
+      "baseline": 31.54663752,
+      "fixed": 31.97924597,
+      "adaptive": 31.80051138,
+      "first": 30.96446904,
+      "nearest": 31.95749926,
+      "soft": 31.80114954,
+      "prefix": 31.98143619,
+      "mini": 31.3113505
+    },
+    "adaptive_vs_fixed": {
+      "change": -0.1787346,
+      "ci": [
+        -0.39237019,
+        0.00892412
+      ]
+    },
+    "fixed_vs_baseline": {
+      "change": 0.43260845,
+      "ci": [
+        0.13322933,
+        0.73870297
+      ]
+    },
+    "adaptive_vs_baseline": {
+      "change": 0.25387385,
+      "ci": [
+        0.02636869,
+        0.48844426
+      ]
+    },
+    "actions": {
+      "adaptive_acted": 7.13462081,
+      "adaptive_hurt": 1.87032478,
+      "adaptive_helped": 2.00477204,
+      "fixed_acted": 10.4221757,
+      "fixed_hurt": 2.88576927,
+      "fixed_helped": 2.7682703,
+      "top10_gain": 0.43260845,
+      "top10_coverage": 10.4221757,
+      "below10_gain": -0.14715118,
+      "below10_coverage": 2.86438589
+    },
+    "equal_rate": {
+      "acted": 7.10027737,
+      "gain": {
+        "change": -0.03726496,
+        "ci": [
+          -0.18775145,
+          0.10057624
+        ]
+      },
+      "harm": {
+        "change": -0.09633182,
+        "ci": [
+          -0.47504173,
+          0.28071063
+        ]
+      }
+    },
+    "harm_change": {
+      "change": -1.01544449,
+      "ci": [
+        -1.50858901,
+        -0.55373154
+      ]
+    },
+    "fixed_vs": {
+      "first": {
+        "change": 1.01477693,
+        "ci": [
+          0.65996382,
+          1.36739199
+        ]
+      },
+      "nearest": {
+        "change": 0.02174671,
+        "ci": [
+          -0.10804211,
+          0.13930622
+        ]
+      },
+      "soft": {
+        "change": 0.17809643,
+        "ci": [
+          0.0247313,
+          0.35894139
+        ]
+      },
+      "prefix": {
+        "change": -0.00219022,
+        "ci": [
+          -0.12871659,
+          0.11435416
+        ]
+      },
+      "mini": {
+        "change": 0.66789548,
+        "ci": [
+          0.35963309,
+          0.98595578
+        ]
+      }
+    },
+    "reliability": {
+      "brier": 0.18697382,
+      "constant": 0.21388261,
+      "predicted": 0.26802097,
+      "observed": 0.28089109
+    },
+    "by_task": {
+      "earth_science": {
+        "score": 48.4957893,
+        "fixed": 1.02414833,
+        "adaptive": 0.54666841,
+        "fixed_hurt": 4.56034483,
+        "adaptive_hurt": 2.23275862,
+        "top10_gain": 1.02414833,
+        "below10_gain": -0.39377276
+      },
+      "robotics": {
+        "score": 28.48306202,
+        "fixed": 1.02773,
+        "adaptive": 0.4774872,
+        "fixed_hurt": 5.6,
+        "adaptive_hurt": 5.27,
+        "top10_gain": 1.02773,
+        "below10_gain": -0.32700725
+      },
+      "stackoverflow": {
+        "score": 34.17245497,
+        "fixed": 1.20253602,
+        "adaptive": 0.59127497,
+        "fixed_hurt": 7.81896552,
+        "adaptive_hurt": 2.97413793,
+        "top10_gain": 1.20253602,
+        "below10_gain": -0.0351209
+      },
+      "sustainable_living": {
+        "score": 42.82167198,
+        "fixed": 0.67697972,
+        "adaptive": 0.42137103,
+        "fixed_hurt": 5.63888889,
+        "adaptive_hurt": 5.0462963,
+        "top10_gain": 0.67697972,
+        "below10_gain": -0.19145742
+      },
+      "leetcode": {
+        "score": 13.38996706,
+        "fixed": 0.10316287,
+        "adaptive": 0.10555754,
+        "fixed_hurt": 0.3943662,
+        "adaptive_hurt": 0.33802817,
+        "top10_gain": 0.10316287,
+        "below10_gain": -0.00069439
+      },
+      "pony": {
+        "score": 17.48684421,
+        "fixed": -0.00624288,
+        "adaptive": -0.00624288,
+        "fixed_hurt": 0.46428571,
+        "adaptive_hurt": 0.46428571,
+        "top10_gain": -0.00624288,
+        "below10_gain": 0.0
+      },
+      "aops": {
+        "score": 12.18456481,
+        "fixed": -0.04084035,
+        "adaptive": 0.02857889,
+        "fixed_hurt": 0.33636364,
+        "adaptive_hurt": 0.33636364,
+        "top10_gain": -0.04084035,
+        "below10_gain": 0.06397756
+      },
+      "theoremqa_questions": {
+        "score": 40.22092364,
+        "fixed": 0.17183152,
+        "adaptive": 0.15147993,
+        "fixed_hurt": 0.21134021,
+        "adaptive_hurt": 0.0,
+        "top10_gain": 0.17183152,
+        "below10_gain": -0.07818823
+      },
+      "theoremqa_theorems": {
+        "score": 46.66445972,
+        "fixed": -0.26582917,
+        "adaptive": -0.03131041,
+        "fixed_hurt": 0.94736842,
+        "adaptive_hurt": 0.17105263,
+        "top10_gain": -0.26582917,
+        "below10_gain": -0.36209721
+      }
+    },
+    "families": {
+      "stack_exchange": {
+        "adaptive": {
+          "change": 0.5092004,
+          "ci": [
+            0.02169311,
+            1.03282375
+          ]
+        },
+        "fixed": {
+          "change": 0.98284852,
+          "ci": [
+            0.34514597,
+            1.64465727
+          ]
+        }
+      },
+      "coding": {
+        "adaptive": {
+          "change": 0.04965733,
+          "ci": [
+            -0.13100694,
+            0.22807291
+          ]
+        },
+        "fixed": {
+          "change": 0.04845999,
+          "ci": [
+            -0.13232547,
+            0.22695288
+          ]
+        }
+      },
+      "math": {
+        "adaptive": {
+          "change": 0.0495828,
+          "ci": [
+            -0.03424845,
+            0.1653744
+          ]
+        },
+        "fixed": {
+          "change": -0.044946,
+          "ci": [
+            -0.2273253,
+            0.10673351
+          ]
+        }
+      }
+    },
+    "actionable_issues": 332
+  },
+  "recurrence": {
+    "0": {
+      "scores": {
+        "baseline": 31.65888257,
+        "fixed": 31.65722733,
+        "adaptive": 31.65888257,
+        "first": 31.60106515,
+        "nearest": 31.61476806,
+        "soft": 31.65722733,
+        "prefix": 31.65888257,
+        "mini": 31.65888257
+      },
+      "adaptive_vs_fixed": {
+        "change": 0.00165524,
+        "ci": [
+          0.0,
+          0.00496572
+        ]
+      },
+      "fixed_vs_baseline": {
+        "change": -0.00165524,
+        "ci": [
+          -0.00496572,
+          0.0
+        ]
+      },
+      "adaptive_vs_baseline": {
+        "change": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "actions": {
+        "adaptive_acted": 0.02973396,
+        "adaptive_hurt": 0.0,
+        "adaptive_helped": 0.0,
+        "fixed_acted": 0.05035252,
+        "fixed_hurt": 0.02061856,
+        "fixed_helped": 0.0,
+        "top10_gain": -0.00165524,
+        "top10_coverage": 0.05035252,
+        "below10_gain": -0.00032376,
+        "below10_coverage": 0.01701006
+      }
+    },
+    "10": {
+      "scores": {
+        "baseline": 31.63643356,
+        "fixed": 31.72163106,
+        "adaptive": 31.68720833,
+        "first": 31.47374593,
+        "nearest": 31.6833143,
+        "soft": 31.68601177,
+        "prefix": 31.72339329,
+        "mini": 31.58937615
+      },
+      "adaptive_vs_fixed": {
+        "change": -0.03442273,
+        "ci": [
+          -0.07746774,
+          0.003258
+        ]
+      },
+      "fixed_vs_baseline": {
+        "change": 0.0851975,
+        "ci": [
+          0.02544639,
+          0.14609998
+        ]
+      },
+      "adaptive_vs_baseline": {
+        "change": 0.05077477,
+        "ci": [
+          0.00527374,
+          0.09768885
+        ]
+      },
+      "actions": {
+        "adaptive_acted": 1.45071133,
+        "adaptive_hurt": 0.37406496,
+        "adaptive_helped": 0.40095441,
+        "fixed_acted": 2.12471715,
+        "fixed_hurt": 0.5936487,
+        "fixed_helped": 0.55365406,
+        "top10_gain": 0.0851975,
+        "top10_coverage": 2.12471715,
+        "below10_gain": -0.02968924,
+        "below10_coverage": 0.58648523
+      }
+    },
+    "25": {
+      "scores": {
+        "baseline": 31.60276004,
+        "fixed": 31.81823665,
+        "adaptive": 31.72969697,
+        "first": 31.2827671,
+        "nearest": 31.78613366,
+        "soft": 31.72918843,
+        "prefix": 31.82015938,
+        "mini": 31.48511653
+      },
+      "adaptive_vs_fixed": {
+        "change": -0.08853968,
+        "ci": [
+          -0.19527121,
+          0.0050994
+        ]
+      },
+      "fixed_vs_baseline": {
+        "change": 0.21547661,
+        "ci": [
+          0.06616511,
+          0.36843671
+        ]
+      },
+      "adaptive_vs_baseline": {
+        "change": 0.12693693,
+        "ci": [
+          0.01318435,
+          0.24422213
+        ]
+      },
+      "actions": {
+        "adaptive_acted": 3.58217738,
+        "adaptive_hurt": 0.93516239,
+        "adaptive_helped": 1.00238602,
+        "fixed_acted": 5.23626411,
+        "fixed_hurt": 1.45319391,
+        "fixed_helped": 1.38413515,
+        "top10_gain": 0.21547661,
+        "top10_coverage": 5.23626411,
+        "below10_gain": -0.07373747,
+        "below10_coverage": 1.44069797
+      }
+    },
+    "75": {
+      "scores": {
+        "baseline": 31.490515,
+        "fixed": 32.1402553,
+        "adaptive": 31.87132578,
+        "first": 30.64617099,
+        "nearest": 32.12886487,
+        "soft": 31.87311065,
+        "prefix": 32.14271301,
+        "mini": 31.13758446
+      },
+      "adaptive_vs_fixed": {
+        "change": -0.26892952,
+        "ci": [
+          -0.58996709,
+          0.01227693
+        ]
+      },
+      "fixed_vs_baseline": {
+        "change": 0.6497403,
+        "ci": [
+          0.20058142,
+          1.10953494
+        ]
+      },
+      "adaptive_vs_baseline": {
+        "change": 0.38081078,
+        "ci": [
+          0.03955304,
+          0.73266638
+        ]
+      },
+      "actions": {
+        "adaptive_acted": 10.68706423,
+        "adaptive_hurt": 2.80548717,
+        "adaptive_helped": 3.00715807,
+        "fixed_acted": 15.60808728,
+        "fixed_hurt": 4.31834462,
+        "fixed_helped": 4.15240546,
+        "top10_gain": 0.6497403,
+        "top10_coverage": 15.60808728,
+        "below10_gain": -0.22056489,
+        "below10_coverage": 4.2880738
+      }
+    },
+    "100": {
+      "scores": {
+        "baseline": 31.43439248,
+        "fixed": 32.30126462,
+        "adaptive": 31.94214018,
+        "first": 30.32787294,
+        "nearest": 32.30023047,
+        "soft": 31.94507175,
+        "prefix": 32.30398982,
+        "mini": 30.96381843
+      },
+      "adaptive_vs_fixed": {
+        "change": -0.35912444,
+        "ci": [
+          -0.78722072,
+          0.0161155
+        ]
+      },
+      "fixed_vs_baseline": {
+        "change": 0.86687214,
+        "ci": [
+          0.26799364,
+          1.47973024
+        ]
+      },
+      "adaptive_vs_baseline": {
+        "change": 0.50774771,
+        "ci": [
+          0.05273738,
+          0.97688851
+        ]
+      },
+      "actions": {
+        "adaptive_acted": 14.23950765,
+        "adaptive_hurt": 3.74064956,
+        "adaptive_helped": 4.00954409,
+        "fixed_acted": 20.79399887,
+        "fixed_hurt": 5.75091998,
+        "fixed_helped": 5.53654061,
+        "top10_gain": 0.86687214,
+        "top10_coverage": 20.79399887,
+        "below10_gain": -0.2939786,
+        "below10_coverage": 5.71176172
+      }
+    }
+  },
+  "key_only": {
+    "scores": {
+      "baseline": 31.54663752,
+      "fixed": 31.90397245,
+      "adaptive": 31.79949017,
+      "first": 30.82845495,
+      "nearest": 31.93179542,
+      "soft": 31.78599698,
+      "mini": 31.38794669
+    },
+    "adaptive_vs_fixed": {
+      "change": -0.10448228,
+      "ci": [
+        -0.3249714,
+        0.09313773
+      ]
+    },
+    "fixed_vs_baseline": {
+      "change": 0.35733493,
+      "ci": [
+        0.04322193,
+        0.67818354
+      ]
+    },
+    "adaptive_vs_baseline": {
+      "change": 0.25285265,
+      "ci": [
+        0.01302239,
+        0.50147572
+      ]
+    },
+    "actions": {
+      "adaptive_acted": 8.38841089,
+      "adaptive_hurt": 2.22238812,
+      "adaptive_helped": 2.30254088,
+      "fixed_acted": 11.99523254,
+      "fixed_hurt": 3.69615309,
+      "fixed_helped": 3.03743627,
+      "top10_gain": 0.35733493,
+      "top10_coverage": 11.99523254,
+      "below10_gain": -0.15014242,
+      "below10_coverage": 3.77327849
+    },
+    "equal_rate": {
+      "acted": 8.31400612,
+      "gain": {
+        "change": -0.01803706,
+        "ci": [
+          -0.17496279,
+          0.12560614
+        ]
+      },
+      "harm": {
+        "change": -0.26509725,
+        "ci": [
+          -0.69173315,
+          0.17487916
+        ]
+      }
+    },
+    "harm_change": {
+      "change": -1.47376496,
+      "ci": [
+        -2.05971697,
+        -0.9197482
+      ]
+    },
+    "fixed_vs": {
+      "first": {
+        "change": 1.0755175,
+        "ci": [
+          0.72248433,
+          1.44125413
+        ]
+      },
+      "nearest": {
+        "change": -0.02782297,
+        "ci": [
+          -0.12408226,
+          0.06307851
+        ]
+      },
+      "soft": {
+        "change": 0.11797547,
+        "ci": [
+          -0.05607775,
+          0.31609283
+        ]
+      },
+      "mini": {
+        "change": 0.51602576,
+        "ci": [
+          0.19441531,
+          0.83906907
+        ]
+      }
+    },
+    "reliability": {
+      "brier": 0.17965565,
+      "constant": 0.20883732,
+      "predicted": 0.27488037,
+      "observed": 0.25797076
+    },
+    "by_task": {
+      "earth_science": {
+        "score": 48.4957893,
+        "fixed": 0.41164461,
+        "adaptive": 0.27963556,
+        "fixed_hurt": 8.3362069,
+        "adaptive_hurt": 3.89655172,
+        "top10_gain": 0.41164461,
+        "below10_gain": -0.62254635
+      },
+      "robotics": {
+        "score": 28.48306202,
+        "fixed": 1.41868488,
+        "adaptive": 0.88942994,
+        "fixed_hurt": 5.34,
+        "adaptive_hurt": 5.52,
+        "top10_gain": 1.41868488,
+        "below10_gain": -0.26442148
+      },
+      "stackoverflow": {
+        "score": 34.17245497,
+        "fixed": 1.20253602,
+        "adaptive": 0.587422,
+        "fixed_hurt": 7.81896552,
+        "adaptive_hurt": 2.9137931,
+        "top10_gain": 1.20253602,
+        "below10_gain": 0.01510633
+      },
+      "sustainable_living": {
+        "score": 42.82167198,
+        "fixed": 0.5010538,
+        "adaptive": 0.32763653,
+        "fixed_hurt": 5.63888889,
+        "adaptive_hurt": 5.05555556,
+        "top10_gain": 0.5010538,
+        "below10_gain": -0.19044872
+      },
+      "leetcode": {
+        "score": 13.38996706,
+        "fixed": 0.26207,
+        "adaptive": 0.17742609,
+        "fixed_hurt": 0.94366197,
+        "adaptive_hurt": 0.43661972,
+        "top10_gain": 0.26207,
+        "below10_gain": 0.11130464
+      },
+      "pony": {
+        "score": 17.48684421,
+        "fixed": 0.00315573,
+        "adaptive": 0.00315573,
+        "fixed_hurt": 0.66964286,
+        "adaptive_hurt": 0.66964286,
+        "top10_gain": 0.00315573,
+        "below10_gain": 0.08406997
+      },
+      "aops": {
+        "score": 12.18456481,
+        "fixed": -0.08666033,
+        "adaptive": -0.07094277,
+        "fixed_hurt": 0.89090909,
+        "adaptive_hurt": 0.89090909,
+        "top10_gain": -0.08666033,
+        "below10_gain": 0.01027589
+      },
+      "theoremqa_questions": {
+        "score": 40.22092364,
+        "fixed": 0.01506342,
+        "adaptive": 0.21445812,
+        "fixed_hurt": 1.08762887,
+        "adaptive_hurt": 0.0,
+        "top10_gain": 0.01506342,
+        "below10_gain": -0.09833798
+      },
+      "theoremqa_theorems": {
+        "score": 46.66445972,
+        "fixed": -0.51153378,
+        "adaptive": -0.13254737,
+        "fixed_hurt": 2.53947368,
+        "adaptive_hurt": 0.61842105,
+        "top10_gain": -0.51153378,
+        "below10_gain": -0.39628408
+      }
+    },
+    "families": {
+      "stack_exchange": {
+        "adaptive": {
+          "change": 0.52103101,
+          "ci": [
+            0.01229203,
+            1.05916248
+          ]
+        },
+        "fixed": {
+          "change": 0.88347983,
+          "ci": [
+            0.22567849,
+            1.56582078
+          ]
+        }
+      },
+      "coding": {
+        "adaptive": {
+          "change": 0.09029091,
+          "ci": [
+            -0.11695443,
+            0.31608539
+          ]
+        },
+        "fixed": {
+          "change": 0.13261286,
+          "ci": [
+            -0.10137999,
+            0.39350674
+          ]
+        }
+      },
+      "math": {
+        "adaptive": {
+          "change": 0.00365599,
+          "ci": [
+            -0.1387295,
+            0.14438009
+          ]
+        },
+        "fixed": {
+          "change": -0.1943769,
+          "ci": [
+            -0.4476293,
+            0.02316061
+          ]
+        }
+      }
+    },
+    "actionable_issues": 369
+  },
+  "lexical": {
+    "scores": {
+      "baseline": 31.54663752,
+      "fixed": 31.76954527,
+      "adaptive": 31.82608335,
+      "first": 31.37830701,
+      "nearest": 31.73300577,
+      "soft": 31.80868781
+    },
+    "adaptive_vs_fixed": {
+      "change": 0.05653809,
+      "ci": [
+        -0.1043046,
+        0.20145794
+      ]
+    },
+    "fixed_vs_baseline": {
+      "change": 0.22290775,
+      "ci": [
+        -0.01724526,
+        0.47377031
+      ]
+    },
+    "adaptive_vs_baseline": {
+      "change": 0.27944583,
+      "ci": [
+        0.06768695,
+        0.50073808
+      ]
+    },
+    "actions": {
+      "adaptive_acted": 6.46408761,
+      "adaptive_hurt": 1.48400924,
+      "adaptive_helped": 2.20047421,
+      "fixed_acted": 7.50410536,
+      "fixed_hurt": 2.05445306,
+      "fixed_helped": 2.28498842,
+      "top10_gain": 0.22290775,
+      "top10_coverage": 7.50410536,
+      "below10_gain": 0.09721488,
+      "below10_coverage": 3.18643764
+    },
+    "equal_rate": {
+      "acted": 6.37182571,
+      "gain": {
+        "change": 0.08419443,
+        "ci": [
+          -0.0415876,
+          0.21062957
+        ]
+      },
+      "harm": {
+        "change": -0.22846927,
+        "ci": [
+          -0.59443053,
+          0.12076074
+        ]
+      }
+    },
+    "harm_change": {
+      "change": -0.57044382,
+      "ci": [
+        -0.98100509,
+        -0.19033776
+      ]
+    },
+    "fixed_vs": {
+      "first": {
+        "change": 0.39123826,
+        "ci": [
+          0.12923447,
+          0.65951367
+        ]
+      },
+      "nearest": {
+        "change": 0.03653949,
+        "ci": [
+          -0.07100745,
+          0.14754713
+        ]
+      },
+      "soft": {
+        "change": -0.03914254,
+        "ci": [
+          -0.16558243,
+          0.10957754
+        ]
+      }
+    },
+    "reliability": {
+      "brier": 0.20183991,
+      "constant": 0.22542134,
+      "predicted": 0.29748373,
+      "observed": 0.33331052
+    },
+    "by_task": {
+      "earth_science": {
+        "score": 48.4957893,
+        "fixed": 0.42303171,
+        "adaptive": 0.3144903,
+        "fixed_hurt": 4.6637931,
+        "adaptive_hurt": 3.5862069,
+        "top10_gain": 0.42303171,
+        "below10_gain": -0.16484489
+      },
+      "robotics": {
+        "score": 28.48306202,
+        "fixed": 1.01261402,
+        "adaptive": 1.15693058,
+        "fixed_hurt": 2.38,
+        "adaptive_hurt": 1.24,
+        "top10_gain": 1.01261402,
+        "below10_gain": 0.51041016
+      },
+      "stackoverflow": {
+        "score": 34.17245497,
+        "fixed": 0.07313459,
+        "adaptive": -0.19004118,
+        "fixed_hurt": 5.32758621,
+        "adaptive_hurt": 3.68103448,
+        "top10_gain": 0.07313459,
+        "below10_gain": 0.22995039
+      },
+      "sustainable_living": {
+        "score": 42.82167198,
+        "fixed": -0.01341167,
+        "adaptive": 0.64466931,
+        "fixed_hurt": 3.25925926,
+        "adaptive_hurt": 2.37037037,
+        "top10_gain": -0.01341167,
+        "below10_gain": 0.21358206
+      },
+      "leetcode": {
+        "score": 13.38996706,
+        "fixed": 0.30017361,
+        "adaptive": 0.30130898,
+        "fixed_hurt": 0.04225352,
+        "adaptive_hurt": 0.0,
+        "top10_gain": 0.30017361,
+        "below10_gain": 0.10632061
+      },
+      "pony": {
+        "score": 17.48684421,
+        "fixed": 0.0,
+        "adaptive": 0.0,
+        "fixed_hurt": 0.0,
+        "adaptive_hurt": 0.0,
+        "top10_gain": 0.0,
+        "below10_gain": -0.04820223
+      },
+      "aops": {
+        "score": 12.18456481,
+        "fixed": -0.02519226,
+        "adaptive": -0.02519226,
+        "fixed_hurt": 0.14545455,
+        "adaptive_hurt": 0.14545455,
+        "top10_gain": -0.02519226,
+        "below10_gain": 0.0
+      },
+      "theoremqa_questions": {
+        "score": 40.22092364,
+        "fixed": 0.45006675,
+        "adaptive": 0.43431495,
+        "fixed_hurt": 0.59278351,
+        "adaptive_hurt": 0.55670103,
+        "top10_gain": 0.45006675,
+        "below10_gain": 0.03527479
+      },
+      "theoremqa_theorems": {
+        "score": 46.66445972,
+        "fixed": -0.21424703,
+        "adaptive": -0.12146818,
+        "fixed_hurt": 2.07894737,
+        "adaptive_hurt": 1.77631579,
+        "top10_gain": -0.21424703,
+        "below10_gain": -0.00755695
+      }
+    },
+    "families": {
+      "stack_exchange": {
+        "adaptive": {
+          "change": 0.48151225,
+          "ci": [
+            0.06421084,
+            0.92377523
+          ]
+        },
+        "fixed": {
+          "change": 0.37384216,
+          "ci": [
+            -0.12755424,
+            0.89164667
+          ]
+        }
+      },
+      "coding": {
+        "adaptive": {
+          "change": 0.15065449,
+          "ci": [
+            0.01013733,
+            0.36433968
+          ]
+        },
+        "fixed": {
+          "change": 0.1500868,
+          "ci": [
+            0.00986125,
+            0.36378318
+          ]
+        }
+      },
+      "math": {
+        "adaptive": {
+          "change": 0.09588484,
+          "ci": [
+            -0.16204286,
+            0.37564554
+          ]
+        },
+        "fixed": {
+          "change": 0.07020915,
+          "ci": [
+            -0.19522062,
+            0.35798361
+          ]
+        }
+      }
+    },
+    "actionable_issues": 256
+  },
+  "training_actionable_issues": 184
+}

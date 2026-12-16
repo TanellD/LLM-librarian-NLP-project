@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{When Does Retrieval Memory Help?\\Selective Evidence Reuse for Recurring Questions}
+\author{Davydov Danil}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a retrieval system reuse an earlier search when the same issue returns in different words? I extend BRIGHT with shortened requests and synthetic paraphrases for 1,384 issues across twelve tasks. Librarian matches a new request to an earlier one and can promote one reviewed passage. At 50\% simulated recurrence, MiniLM review reduces reasoning-query DIVER-Retriever-4B from 32.58 to 32.09 nDCG@10, while DeepSeek V4.1 Flash review raises it to 32.99. A separate original-query test with DIVER-GroupRank-7B and fusion yields an inconclusive gain on nine tasks. An exploratory rule restricts promotion to the retriever's top ten. With new paraphrases and cached reviews, this rule raises the twelve-task fused score from 34.89 to 35.35. I then test the fixed rule on 914 naturally worded duplicate issues from eight CQADupStack forums. The score rises from 19.19 to 19.44 over BM25 and E5 fusion (paired gain 0.252, 95\% interval $[0.074,0.461]$). Allowing all 100 candidates scores 19.50. Removing the matching margin while keeping the top-ten rule scores 19.85 but promotes other issues more often.
+\par\noindent \href{https://github.com/TanellD/LLM-librarian-NLP-project}{Project code and dataset construction on GitHub}.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/dataset}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/results}
+\clearpage
+\appendix
+\section{Simulated Review Decisions}
+\input{tables/feedback}
+\begingroup
+\small
+\bibliographystyle{apalike}
+\bibliography{lit}
+\endgroup
+\end{document}

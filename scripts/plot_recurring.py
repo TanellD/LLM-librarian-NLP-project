@@ -33,8 +33,9 @@ def main():
     ax.grid(axis="x",color="#dee4e7")
     ax.axvline(0,color="#415368",lw=1.25)
     ax.spines[:].set_visible(False)
-    for y,title in [(6,"Nine new tasks  /  1,077 issues"),(3,"Paraphrases  /  1,384 issues unless marked")]:
-        ax.text(-.99,y,title,weight="bold",color="#18364a",va="center",fontsize=11)
+    for y,title in [(6,"Nine evaluation tasks  /  1,077 issues"),(3,"Paraphrases  /  1,384 issues unless marked")]:
+        ax.text(-.99,y,title,weight="bold",color="#18364a",va="center",fontsize=11,
+                bbox=dict(facecolor="white",edgecolor="none",pad=1.5))
     for i,((name,x,(lo,hi)),y) in enumerate(zip(rows,[5,4,2,1,0])):
         color = "#a64b1a" if i==1 else "#146e75"
         ax.text(-.54,y,name,ha="right",va="center",fontsize=10)

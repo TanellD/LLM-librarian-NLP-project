@@ -1,5 +1,7 @@
 \section{Results}
 \input{sections/confirmation}
+\input{sections/external}
+\input{sections/commercial}
 \input{tables/comparison}
 \subsection{How much can verified history help?}
 With a relevant passage supplied for every historical issue, Librarian outperforms Reasoning-3B by 9.05 points (95\% interval $[6.15,12.21]$, Table~\ref{tab:main}). Confining the supplied passage to the top 100 yields 60.06, a gain of 6.97 points ($[4.30,9.90]$). Thus 2.07 points of the unrestricted gain come from allowing insertion. Exact matching never activates on the alternative wording. The fixed margin identifies 71.3\% of recurring issues correctly and fires on 4.7\% of unfamiliar ones. It lowers the score on 2.7\% of unfamiliar probes.
@@ -78,4 +80,6 @@ The recurring BRIGHT workload separates two questions. Has the system seen this 
 
 The frozen promotion rule did not establish a gain over GroupRank with fusion on the nine additional tasks. Requiring support from the original retriever's top ten gave a larger exploratory gain. Across all twelve tasks, the clearest evidence under changed wording came from keeping the earlier reviewed passage fixed. A fresh BM25 search followed by a new review produced a smaller and less certain gain. Skipping reranking also fell short of the planned efficiency targets.
 
-These experiments reuse benchmark questions and simulate recurrence. They measure retrieval under a specified history, and they cannot establish a standard BRIGHT leaderboard position or an improvement in generated answers. The next test should fix the top-ten rule before collecting new issues, independently written requests and feedback from users. Competing methods should have access to the same history.
+On a separate workload built from real duplicate questions in eight technical forums, selective reuse improved retrieval with a different local pipeline. Removing the matching margin improved mean ranking further but increased promotions from other issues. The fixed rule had no clear advantage over allowing the full candidate pool. The margin can discard useful evidence even when promotion already requires raw top-ten support.
+
+Both workloads simulate recurrence. They cannot establish a standard BRIGHT leaderboard position or an improvement in generated answers. A prospective study should collect time-stamped requests, user feedback and independent assessments of the resulting answers.

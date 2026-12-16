@@ -1,0 +1,30 @@
+\subsection{When is it worth skipping the reranker?}
+Adaptive Librarian and top-ten bypass address separate decisions. The learned model retains all reranking calls. On the nine evaluation tasks it improved on fusion without memory by $0.254$ points $[0.026,0.488]$ in a secondary comparison. Its primary comparison against the fixed selective rule was inconclusive and favored the fixed rule in point estimate.
+
+For the cost comparison, I replayed all 1,384 BRIGHT issues at 50\% recurrence. If the matched Flash choice appeared within the first $k$ raw results, I skipped both GroupRank passes and moved that passage to first in the raw list. Otherwise I used fusion and promoted the matched choice when it appeared anywhere in the pool. This differs from selective promotion, which reranks every request and restricts subsequent promotion to raw top-ten choices.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrr}
+\hline
+Policy & nDCG@10 & Change [95\% interval] & Tokens saved\\
+\hline
+Always fuse & 34.89 & & 0\%\\
+Selective promotion & 35.45 & $+0.566$ $[0.289,0.849]$ & 0\%\\
+Top-three bypass & 34.98 & $+0.089$ $[-0.287,0.470]$ & 13.02\%\\
+Top-ten bypass & 34.62 & $-0.264$ $[-0.689,0.175]$ & 18.69\%\\
+\hline
+\end{tabular}
+\caption{Exploratory twelve-task replay. Savings cover reranker input and output only. Intervals are nominal paired question bootstrap intervals.}
+\end{table}
+
+Top-ten bypass skipped 19.84\% of calls, just below the 20\% target. The estimated token reduction was 18.69\% $[17.62,19.78]$. I recomputed the ratio of avoided tokens to total tokens for each paired bootstrap draw. Relative to always fusing without memory, the interval includes zero and allows a loss of 0.689 points. On the nine evaluation tasks alone, top-ten bypass saved 14.87\% of calls and 14.09\% of tokens $[12.92,15.29]$, with a score change of $-0.195$ $[-0.657,0.265]$. The pooled result includes the development domains.
+
+Against selective promotion with both reranking passes, top-ten bypass lost 0.830 points across twelve tasks (paired change $-0.830$ $[-1.118,-0.541]$). This exploratory contrast uses 10,000 paired within-task question draws. It compares complete policies because the fallback also permits promotion from ranks 11--100. The same replay script, \texttt{practical\_effects.py}, computes this contrast and the direct paraphrase comparisons in Section~\ref{sec:paratransfer}.
+
+\paragraph{Illustrative API costs.}
+The \href{https://openrouter.ai/api/v1/models}{OpenRouter catalog} on 16 December 2026 had no listing for DIVER-GroupRank-7B. I priced its recorded token counts at the Qwen3.5-9B rates of \$0.085 per million input tokens and \$0.125 per million output tokens. I used DeepSeek V4.1 Flash rates of \$0.05 and \$0.48 respectively for offline review and answer generation. These are hypothetical costs at fixed token counts. A substitute model may produce different scores and lengths.
+
+Across twenty group calls, one request averaged 68,835 input and 21,741 output tokens. Bypass avoided 12,581 input and 4,349 output tokens on average. A separate pilot of 137 two-passage answers averaged 2,023 input and 87 output tokens. I assumed one such answer per request and 500 offline reviews per 1,000 requests, each averaging 6,800 input and two output tokens. Recurrence alone does not determine review frequency.
+
+Per 1,000 requests, reranking cost \$8.57 and answers \$0.14 in this scenario. Top-ten bypass avoided \$1.61 of reranking and added \$0.17 of review, reducing the modeled total from \$8.71 to \$7.27 (16.6\%). This excludes indexing, retrieval, matching, storage and infrastructure. The actual GPU experiment ran every reranking call. A fixed-price GPU deployment saves money only if less work translates into lower billed capacity or runtime. Top-ten bypass is a candidate for a cost-sensitive pilot where a modest retrieval loss is acceptable. The pilot should measure latency, answer correctness and actual cost per resolved request.
