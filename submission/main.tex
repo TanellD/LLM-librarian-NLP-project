@@ -257,37 +257,49 @@ A stronger memory-free control combined the reasoning-query ranking with the ori
 
 \clearpage
 \subsection{Promotion after reranking}
-The primary nine-task test used Flash and the full top-100 pool. The gain over fusion was $+0.285$ $[-0.027,0.602]$, short of the prespecified criterion. Excluding all 29 questions affected by invalid responses gave $+0.235$ $[-0.085,0.555]$. These are original-query rankings. The previous page used a different retrieval run and matching margin.
+With original queries and all 100 candidates, E5 matching and Flash gained $+0.285$ $[-0.027,0.602]$ over fusion on nine tasks. The primary test missed its criterion. Excluding 29 questions with invalid responses gave $+0.235$ $[-0.085,0.555]$. The previous page used a different retrieval run and margin.
 
 \begin{table}[ht]
 \centering\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.04}
 \begin{tabular}{lrr}
 \hline
-Method & Nine tasks & All twelve\\
+\textbf{A. Full pool (100 candidates)} & 9 tasks & All 12\\
 \hline
-Original-query DIVER & 29.03 & 32.09\\
-GroupRank & 30.75 & 33.50\\
-GroupRank with fusion & 31.55 & 34.89\\
+Original-query DIVER & 29.030 & 32.094\\
+GroupRank & 30.754 & 33.501\\
+GroupRank with fusion, no memory & 31.547 & 34.888\\
 \hline
-Reuse matched historical top twenty & 27.32 & 29.88\\
-Fuse earlier reciprocal ranks & 31.15 & 34.57\\
-Promote MiniLM choice & 31.12 & 34.32\\
-Promote Flash choice by prefix match & 31.78 & 35.28\\
-Promote Flash choice by E5 match & 31.83 & 35.32\\
-Require raw top-ten support as well & 31.98 & 35.45\\
+Reuse the earlier top 20 & 27.318 & 29.876\\
+Fuse earlier reciprocal ranks & 31.153 & 34.573\\
+E5 + first result, no review & 30.557 & 33.682\\
+E5 + MiniLM & 31.123 & 34.319\\
+Prefix match + Flash & 31.783 & 35.281\\
+E5 + Flash & 31.832 & 35.317\\
+\hline
+\noalign{\smallskip}
+\hline
+\textbf{B. Raw top 10 (9 tasks)} & \nd & $\Delta$ vs. fusion\\
+\hline
+Fusion without memory & 31.547 & ---\\
+E5 + first result, no review & 30.964 & $-0.582$\\
+E5 + MiniLM & 31.311 & $-0.235$\\
+E5 + Flash & 31.979 & $+0.433$\\
+Prefix match + Flash & 31.981 & $+0.435$\\
 \hline
 \end{tabular}
-\caption{Task-mean \nd{} at 50\% recurrence using shortened requests. Each row below the divider modifies the same fused ranking. The final row is exploratory. The twelve-task mean includes development data.}
+\caption{Mean \nd{} at 50\% recurrence with shortened histories. First result stores the top hit of the earlier DIVER search. Panel B restricts promotion to the current raw top ten. Changes use unrounded scores. The 12-task mean includes development data.}
 \label{tab:stages}
 \end{table}
 
 \paragraph{Which component helps?}
-Requiring a raw top-ten choice gained 0.433 points over fusion on nine tasks. With that restriction and the same feedback, the prefix control scored 31.981 and E5 scored 31.979. E5 minus prefix was $-0.002$ $[-0.129,0.114]$. Keeping E5 but taking the first historical result scored 30.964. Flash gained $1.015$ $[0.660,1.367]$ over this unchecked choice. Promoting choices at ranks 11--100 as well cost 0.147 points relative to selective promotion (nominal interval $[-0.251,-0.052]$).
+With the exploratory top-ten rule, Flash beat the first historical result by $1.015$ $[0.660,1.367]$ points. E5 minus prefix matching with Flash was $-0.002$ $[-0.129,0.114]$. Allowing ranks 11--100 as well cost 0.147 points $[-0.251,-0.052]$ (nominal). Across all twelve tasks E5 and Flash scored 35.454 with the restriction.
 
 \paragraph{Would a learned rule help?}
-I fit ridge regression on the 307 development issues to predict the change in \nd{} from promotion. Features include match similarity and margin, log ranks in the three lists, GroupRank mean and disagreement, the gap to the fused leader and a top-ten indicator. I standardized training features and fixed the penalty at 0.1. A positive prediction permits promotion anywhere in the pool.
+I fit ridge regression on 307 development issues to predict the gain from promotion. I standardized similarity, margin, three log ranks, GroupRank mean and disagreement, gap to the fused leader and a top-ten indicator. The penalty was 0.1. A positive prediction allowed any in-pool choice.
 
-On nine tasks the learned policy scored 31.801. It gained $0.254$ $[0.026,0.488]$ over fusion in a secondary comparison. Against the fixed selective rule the difference was $-0.179$ $[-0.392,0.009]$. It acted on 7.13\% of requests versus 10.42\%, reducing both useful and harmful interventions.
+On nine tasks this scored 31.801, gaining $0.254$ $[0.026,0.488]$ over fusion in a secondary test. The difference from selective promotion was $-0.179$ $[-0.392,0.009]$. It acted on 7.13\% of requests versus 10.42\%, reducing both helpful and harmful moves.
 
 \clearpage
 \subsection{Does the result survive different wording?}
@@ -314,38 +326,43 @@ The top-ten interval widened from $[0.133,0.739]$ to $[0.009,0.856]$ after adjus
 
 \clearpage
 \section{External validation}
-The BRIGHT results informed the top-ten rule. I fixed that rule and the 0.06 margin before evaluating CQADupStack. I changed the underlying retriever, reranker and reviewer. The primary comparison asks whether the complete policy helps on these new issues, relative to the same BM25--E5 pipeline without memory.
+I fixed the top-ten rule and 0.06 margin after BRIGHT and before testing CQADupStack. With a different retriever, reranker and reviewer, the primary test compared the full policy with the same BM25--E5 pipeline without memory.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
 \hline
-Forum & Issues & Fusion & Selective & No margin\\
+Forum & Issues & Fusion & First result & MiniLM & No margin\\
 \hline
-Android & 103 & 26.550 & 27.426 & 28.534\\
-GIS & 47 & 27.108 & 27.492 & 28.282\\
-Mathematica & 101 & 22.874 & 22.874 & 23.230\\
-Programmers & 119 & 18.648 & 19.054 & 19.694\\
-TeX & 329 & 13.662 & 13.721 & 13.853\\
-Unix & 113 & 14.505 & 14.470 & 14.549\\
-Webmasters & 63 & 21.212 & 21.159 & 21.285\\
-WordPress & 39 & 8.972 & 9.347 & 9.347\\
+Android & 103 & 26.550 & 27.401 & 27.426 & 28.534\\
+GIS & 47 & 27.108 & 27.211 & 27.492 & 28.282\\
+Mathematica & 101 & 22.874 & 22.744 & 22.874 & 23.230\\
+Programmers & 119 & 18.648 & 18.990 & 19.054 & 19.694\\
+TeX & 329 & 13.662 & 13.778 & 13.721 & 13.853\\
+Unix & 113 & 14.505 & 14.325 & 14.470 & 14.549\\
+Webmasters & 63 & 21.212 & 20.770 & 21.159 & 21.285\\
+WordPress & 39 & 8.972 & 9.347 & 9.347 & 9.347\\
 \hline
-Total / mean & 914 & 19.191 & 19.443 & 19.847\\
+Total / mean & 914 & 19.191 & 19.321 & 19.443 & 19.847\\
+$\Delta$ vs. fusion & --- & --- & $+0.129$ & $+0.252$ & $+0.656$\\
 \hline
 \end{tabular}
-\caption{Derived CQADupStack workload at 50\% recurrence. The last row totals issues and averages nDCG@10 equally across forums. The no-margin control retains the two-key and raw top-ten requirements.}
+\caption{CQADupStack at 50\% recurrence. Forum means of \nd{} have equal weight. First result stores the top hit of the earlier BM25 search. MiniLM selects from the same 20 candidates. Both use a 0.06 margin. The last column removes only that margin from MiniLM. All memory policies require two keys and raw top-ten support.}
 \end{table}
 
-BM25 alone scored 15.539. The fixed policy changed 2.05\% of fused rankings and gained $0.252$ points $[0.074,0.461]$ over fusion. Five forums improved, one tied and two declined. Omitting each forum in turn left gains of 0.163 to 0.295. The positive lower endpoint meets the primary criterion for this derived workload.
+BM25 alone scored 15.539. The fixed MiniLM policy changed 2.05\% of rankings and gained $0.252$ points $[0.074,0.461]$ over fusion. Five forums improved, one tied and two declined. Omitting each forum in turn left gains of 0.163 to 0.295. The positive lower endpoint meets the primary criterion on this workload.
+
+\paragraph{Does review help?}
+MiniLM beat the first historical result by $0.122$ $[0.020,0.250]$. The first result alone gained $0.129$ $[-0.085,0.364]$ over fusion.
 
 \paragraph{Does the top-ten requirement help?}
-Allowing all 100 candidates under the same margin scored 19.502. Selective minus unrestricted promotion was $-0.059$ $[-0.217,0.088]$. Taking the first historical result instead of the MiniLM choice under the top-ten rule scored 19.321. MiniLM gained $0.122$ $[0.020,0.250]$ over that control.
+Allowing all 100 candidates at the same margin scored 19.502. Selective minus unrestricted promotion was $-0.059$ $[-0.217,0.088]$.
 
 \paragraph{Is the margin necessary?}
-Choosing the nearest key regardless of the gap raised correct matches among recurring probes from 13.43\% to 54.84\%. Both rules still require two available keys. The additional gain was $+0.404$ $[0.169,0.700]$ over selective promotion, or $+0.656$ over fusion alone. Promotions from other issues rose from 0.12\% to 0.64\% of all weighted probes. These secondary intervals are nominal.
+Removing the margin raised correct matches among recurring probes from 13.43\% to 54.84\%. The gain over the fixed rule was $+0.404$ $[0.169,0.700]$. Promotions from other issues rose from 0.12\% to 0.64\% of all weighted probes. These secondary intervals are nominal.
 
-Without the margin, 72.14\% of all probes matched a different issue. Yet only 0.64\% of probes had their order changed by such a match. The distinction matters because a key match alone cannot move a document.
+Without the margin, 72.14\% of probes matched a different issue, yet only 0.64\% changed order through such a match. A match alone cannot move a document.
 
 \clearpage
 \section{Recurrence and the cost of reranking}
