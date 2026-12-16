@@ -248,6 +248,7 @@ def report(groups):
                               for k in ("reviewed_cache", "matched_list", "matched_reviewed_list",
                                         "mean", "no_margin")},
                    post_hoc_vs_erm={k: contrast(k, "erm", 95) for k in ("mean", "no_margin")},
+                   post_hoc_no_margin={k: contrast("no_margin", k, 95) for k in ("proximity", "mean")},
                    forums={})
     for i, d in enumerate(DOMAINS):
         thresholds = {name: ("off" if idx == 0 else float(CUTS[idx]))

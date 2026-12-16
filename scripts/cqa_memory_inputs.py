@@ -23,7 +23,7 @@ def write(path, obj):
 
 
 @e.torch.inference_mode()
-def generate(texts, tok, model):
+def generate(texts, tok, model, *, usage=None):
     inputs = [p + t for t in texts for p in PROMPTS]
     order = sorted(range(len(inputs)), key=lambda i: len(inputs[i]))
     out = [None] * len(inputs)
@@ -32,6 +32,12 @@ def generate(texts, tok, model):
         x = tok([inputs[i] for i in group], return_tensors="pt", padding=True,
                 truncation=True, max_length=192)
         ids = model.generate(**x, do_sample=False, num_beams=1, max_new_tokens=32)
+        if usage is not None:
+            for i, mask, row in zip(group, x.attention_mask, ids, strict=True):
+                # Skip the decoder start token. Include EOS but not subsequent padding.
+                tokens = row[1:].tolist()
+                size = tokens.index(tok.eos_token_id) + 1 if tok.eos_token_id in tokens else len(tokens)
+                usage[i] = [int(mask.sum()), size]
         for i, text in zip(group, tok.batch_decode(ids, skip_special_tokens=True), strict=True):
             out[i] = " ".join(text.split())
     return [list(dict.fromkeys(s for s in out[i:i+2] if s)) for i in range(0, len(out), 2)]

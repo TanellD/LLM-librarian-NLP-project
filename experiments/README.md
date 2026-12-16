@@ -1,8 +1,8 @@
 # Experiment index
 
-The [primary paper](../submission/main.pdf) ends with possible extensions on page 16. The [study designs below](#possible-extensions) describe what to test next. Two [completed exploratory comparisons](../results/paired-controls/README.md) use archived rankings and provide starting points for independent replication.
+The [primary paper](../submission/main.pdf) ends with possible extensions on page 17. The [study designs below](#possible-extensions) describe what to test next. Two [completed exploratory comparisons](../results/paired-controls/README.md) use archived rankings and provide starting points for independent replication.
 
-Page 13 compares Librarian with [Proximity lookup and an ERM key update](../results/cqa-memory/README.md) on the same 914 forum questions. That comparison used existing test data and is exploratory.
+Page 13 compares Librarian with [Proximity lookup and an ERM key update](../results/cqa-memory/README.md) on the same 914 forum questions. Page 15 tests [MiniLM token use](../results/cqa-tokens/README.md) on the same requests, charging for historical reviews separately. Both extensions use previously examined data and are exploratory.
 
 ## Earlier experiments
 

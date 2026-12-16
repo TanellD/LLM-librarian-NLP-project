@@ -17,6 +17,10 @@ The interval against Proximity includes zero. It does not establish equivalence.
 
 I added two checks after seeing the initial scores. Librarian without the margin minus ERM was −0.080 [−0.396, +0.215]. The mean query update minus ERM was +0.263 [+0.059, +0.498]. These are exploratory 95% intervals without multiplicity correction. The highest mean in this table came from the simple update that uses no generated text.
 
+In further post hoc checks, Librarian without the margin minus Proximity was +0.406 [+0.008, +1.208], and minus the mean query update it was −0.343 [−0.699, −0.036]. These are unadjusted 95% intervals. No acceptable loss was prespecified. In particular, the interval against ERM allows a loss of almost 0.4 points. The data do not establish equivalence or non-inferiority.
+
+The [separate MiniLM experiment](../cqa-tokens/README.md) tests token use by adding a common reranking stage. Do not pair the scores in this table with savings from that different pipeline.
+
 ## All methods
 
 | Policy | Mean | Difference from fusion and 95% interval |
