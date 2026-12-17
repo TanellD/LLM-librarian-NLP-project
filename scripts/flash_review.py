@@ -3,10 +3,10 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
-import os
 import re
 import requests
 import pyarrow.parquet as pq
+from review_api import paid_api
 from score_bright12 import ROOT, TASKS, TARGET, CACHE, read, abbreviate
 
 MODEL = "deepseek-v4.1-flash"
@@ -68,19 +68,8 @@ def parse(text,n):
     return [int(x) for x in digits]
 
 
-def getkey():
-    key = os.environ.get("CHEAP_ROUTER")
-    if not key:
-        for line in (ROOT/".env").read_text(encoding="utf-8-sig").splitlines():
-            name,sep,value = line.strip().partition("=")
-            if sep and name=="CHEAP_ROUTER":
-                key = value.strip().strip("\"'")
-    if not key:
-        raise RuntimeError("Router credential unavailable")
-    return key
-
-
 def send(job,retry=False):
+    api = paid_api()
     i,p = job
     suffix = ".retry" if retry else ""
     marker = WORK/f"{i:03d}{suffix}.sent"
@@ -88,8 +77,8 @@ def send(job,retry=False):
         json.dump(dict(sha=p["sha"],reserve=p["reserve"]),f)
     out = dict(sha=p["sha"],keys=p["keys"])
     try:
-        r = requests.post("https://router.cheap/v1/chat/completions",json=p["body"],
-                          headers={"Authorization":"Bearer "+getkey()},timeout=(10,150),allow_redirects=False)
+        r = requests.post(api.chat_url,json=p["body"],
+                          headers={"Authorization":"Bearer "+api.key},timeout=(10,150),allow_redirects=False)
         out["http"] = r.status_code
         r.raise_for_status()
         obj = r.json()
@@ -119,11 +108,10 @@ def run(packets,scope):
     reserved += sum(read(p)["reserve"] for p in WORK.glob("*.retry.sent"))
     if reserved>cap:
         raise RuntimeError("Budget reservation exceeds cap")
-    prices = requests.get("https://router.cheap/api/pricing",timeout=20,allow_redirects=False).json()
+    prices = requests.get(paid_api().pricing_url,timeout=20,allow_redirects=False).json()
     entry = next(r for r in prices["data"] if r["model_name"]==MODEL)
     if prices["group_ratio"]["default"]!=1 or digest(json.dumps(entry,sort_keys=True).encode())!=PRICE_HASH:
         raise RuntimeError("Recheck pricing")
-    getkey()
     for start in [0]+list(range(3,len(selected),8)):
         stop = 3 if start==0 else min(start+8,len(selected))
         jobs = [(i,selected[i]) for i in range(start,stop) if i not in existing]

@@ -4,7 +4,8 @@ import argparse
 import hashlib
 import json
 import requests
-from flash_diver_pilot import verify_price, MODEL, INPUT, OUTPUT, digest, getkey
+from review_api import paid_api
+from flash_diver_pilot import verify_price, MODEL, INPUT, OUTPUT, digest
 from experience import RUN, OUT, read, save
 from pipeline import context
 
@@ -42,11 +43,11 @@ def send(job):
     marker = WORK/(key+".sent")
     target = WORK/(key+".json")
     if not marker.exists():
-        token = getkey()
+        api = paid_api()
         with marker.open("x") as f:
             f.write(digest(payload))
-        r = requests.post("https://router.cheap/v1/chat/completions",data=payload,
-            headers={"Content-Type":"application/json","Authorization":"Bearer "+token},
+        r = requests.post(api.chat_url,data=payload,
+            headers={"Content-Type":"application/json","Authorization":"Bearer "+api.key},
             timeout=(15,180),allow_redirects=False)
         if r.status_code!=200:
             raise RuntimeError(("HTTP",r.status_code))

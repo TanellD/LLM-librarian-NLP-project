@@ -2,7 +2,7 @@
 
 **Retain Flash for this workload.** The paired Pro pilot found no reliable improvement in the share of accepted passages listed as relevant or in retrieval. A full Pro experiment was not run.
 
-The [protocol](protocol.md) fixes ten requests in each of twelve BRIGHT tasks. I verified the [original Flash request](../flash-diver-pilot/README.md) hashes and changed only the model field. All 120 responses returned the requested model ID `deepseek-v4-pro-0813`. The [Router.cheap source catalogue](https://router.cheap/api/pricing) maps it to `deepseek-v4-pro` on DeepSeek Last Resort. The specific 0813 backend revision cannot be confirmed.
+The [protocol](protocol.md) fixes ten requests in each of twelve BRIGHT tasks. I verified the [original Flash request](../flash-diver-pilot/README.md) hashes and changed only the model field. All 120 responses returned the requested model ID `deepseek-v4-pro-0813`. The [preflight check](../../scripts/pro_pilot.py) verified that the service mapped this identifier to `deepseek-v4-pro`. The specific 0813 backend revision cannot be confirmed.
 
 | Review policy | Pro calls | Listed / accepted | Listed share | Pilot nDCG@10 | Paired difference vs Flash [95% interval] |
 |---|---:|---:|---:|---:|---:|

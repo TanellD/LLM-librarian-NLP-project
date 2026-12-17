@@ -1,10 +1,10 @@
 # BRIGHT comparison and paid-run estimate
 
-13 December 2026. No paid run has been started. The proposed next step is a capped feasibility pilot, subject to approval.
+This estimate covers a proposed full-agent replication as of 13 December 2026. The project did not run that pipeline. The separate reviewer experiments used smaller, recorded workloads.
 
 ## What can be compared
 
-The [official short-document leaderboard](https://brightbenchmark.github.io/) averages nDCG@10 across 12 datasets. The current top three are GRAIL (69.4), Mira-Reasoning-Retrieval (66.9) and INF-X-Retriever (63.4). NVIDIA NeMo Retriever's Agentic Retrieval is fifth at 50.9. [NVIDIA's report](https://github.com/NVIDIA/NeMo-Retriever/blob/main/retrieval-bench/submissions/bright_agentic.md) lists 38.3 for the original-query Reasoning-3B encoder alone. Its agent uses Claude Opus 4.5 to search iteratively and select documents, falling back to rank fusion. BRIGHT evaluates ranked retrieval. Generated-answer quality needs its own test.
+The [official short-document leaderboard](https://brightbenchmark.github.io/) averages nDCG@10 across 12 datasets. On that date the top three were GRAIL (69.4), Mira-Reasoning-Retrieval (66.9) and INF-X-Retriever (63.4). NVIDIA NeMo Retriever's Agentic Retrieval was fifth at 50.9. [NVIDIA's report](https://github.com/NVIDIA/NeMo-Retriever/blob/main/retrieval-bench/submissions/bright_agentic.md) lists 38.3 for the original-query Reasoning-3B encoder alone. Its agent uses Claude Opus 4.5 to search iteratively and select documents, falling back to rank fusion. BRIGHT evaluates ranked retrieval. Generated-answer quality needs its own test.
 
 | Standard retrieval without history | Biology | Economics | Psychology | Three-domain mean |
 |---|---:|---:|---:|---:|
@@ -21,9 +21,9 @@ Only the first row was run locally on all 307. The NVIDIA means are calculated f
 3. **Recurring workload.** Compare each strong base retriever with and without Librarian, plus a calibrated semantic cache and the full agent with identical external history, passage access and budgets. Test only one prespecified policy on fresh requests collected independently of historical interactions. Report the effect on recurring issues, harm on new ones, and latency and annotation cost. Bootstrap by issue or user and repeat stochastic inference.
 4. **Scope.** A win on a new recurring workload supports a claim on that workload. A general claim also needs replication across independent real-world collections. Opening these 230 questions ends their use as a fresh test for later tuning.
 
-## Cost for approval
+## Estimated cost of the proposed agent run
 
-The [Hugging Face split inventory](https://datasets-server.huggingface.co/size?dataset=xlangai/BRIGHT) totals 1,384 questions. [Anthropic's Opus 4.5 pricing](https://platform.claude.com/docs/en/models/opus-4-5/overview) is $5 per million input tokens and $25 per million output tokens. The model is scheduled for retirement on 22 January 2027. Router.cheap's public catalog returned no matching Opus 4.5 endpoint in this check. Confirm access and actual tariffs on the selected route before launch.
+The [Hugging Face split inventory](https://datasets-server.huggingface.co/size?dataset=xlangai/BRIGHT) totals 1,384 questions. [Anthropic's Opus 4.5 pricing](https://platform.claude.com/docs/en/models/opus-4-5/overview) is $5 per million input tokens and $25 per million output tokens. The model is scheduled for retirement on 22 January 2027. The service checked for this estimate did not list Opus 4.5. Access and tariffs may change.
 
 Runpod's live secure Pod catalog returned NVIDIA A40, 48 GB, MEDIUM availability, $0.59 per GPU hour. One card is a sizing assumption for the 3.2B retriever (roughly 6.4 GB at two bytes per weight before activations, index and runtime). Claude inference is billed separately. Stock and prices can change.
 

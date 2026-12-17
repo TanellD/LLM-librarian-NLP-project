@@ -23,6 +23,6 @@ Flash's projected change is **+0.305 [−0.488, 1.125]** against 32.578, giving 
 
 ## Costs and replay
 
-All 120 responses passed model, finish and integer checks. The run used six concurrent requests, no retries, temperature zero, thinking disabled and a maximum of 64 output tokens. API usage totaled 813,738 input and 240 output tokens. At the checked [Router.cheap catalogue](https://router.cheap/api/pricing) rates including the 2× multiplier, this implies $0.24–$0.49 depending on tier. This is a usage estimate. The preflight reserved $1.881 against a $2 pilot ceiling. No other questions were sent.
+All 120 responses passed model, finish and integer checks. The run used six concurrent requests, no retries, temperature zero, thinking disabled and a maximum of 64 output tokens. API usage totaled 813,738 input and 240 output tokens. The estimated cost was $0.24–$0.49. I used $0.30 per million input tokens and $1.20 per million output tokens for the lower estimate, then doubled both rates for the [upper bound](../../scripts/flash_review.py). The preflight reserved $1.881 against a $2 pilot ceiling. No other questions were sent.
 
 Run `python scripts/score_flash_diver.py --check` to reproduce [the estimates](summary.json) using [frozen choices and request hashes](votes.json). The offline builder `python scripts/flash_diver_pilot.py` requires cached public BRIGHT Parquet files. The paid option is separate and requires spending authorization. No credential or passage text is included here.

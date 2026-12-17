@@ -3,8 +3,9 @@ import json
 import sys
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import requests
+from review_api import paid_api
 import pyarrow.parquet as pq
-from flash_diver_pilot import (ROOT, DEST, CACHE, TASKS, digest, getkey, INPUT,
+from flash_diver_pilot import (ROOT, DEST, CACHE, TASKS, digest, INPUT,
     OUTPUT, verify_price, PROMPT, MODEL, parse, read, save, sha)
 
 OUT = ROOT/"results/paraphrase-check"
@@ -52,16 +53,16 @@ def packets(stage):
 
 def submit(packet,marker):
     key,payload,reserve = packet
-    token = getkey()
+    api = paid_api()
     with marker.open("x") as f:
         json.dump(dict(key=key,sha=digest(payload),reserve=reserve),f)
-    response = requests.post("https://router.cheap/v1/chat/completions",data=payload,
-        headers={"Content-Type":"application/json","Authorization":"Bearer "+token},
+    response = requests.post(api.chat_url,data=payload,
+        headers={"Content-Type":"application/json","Authorization":"Bearer "+api.key},
         timeout=(10,180),allow_redirects=False)
     if not response.ok:
         try:
             err = response.json().get("error",{})
-            message = str(err.get("message","")).replace(token,"[redacted]")[:170]
+            message = str(err.get("message","")).replace(api.key,"[redacted]")[:170]
         except (ValueError,AttributeError):
             message = ""
         raise RuntimeError((key,response.status_code,ascii(message)))

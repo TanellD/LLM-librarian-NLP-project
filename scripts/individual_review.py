@@ -3,7 +3,8 @@ import argparse
 import json
 from concurrent.futures import ThreadPoolExecutor
 import requests
-from flash_review import ROOT, MODEL, PRICE_HASH, PROMPT, digest, parse, getkey
+from review_api import paid_api
+from flash_review import ROOT, MODEL, PRICE_HASH, PROMPT, digest, parse
 from score_bright12 import TASKS, TARGET, read, save, auto_select
 from score_flash12 import WORK, OUTPUT
 
@@ -75,12 +76,12 @@ def review(model,keys,paid,cap):
         return {}
     if total>cap*10**9:
         raise RuntimeError("Reservation exceeds budget")
-    prices = requests.get("https://router.cheap/api/pricing",timeout=20,allow_redirects=False).json()
+    prices = requests.get(paid_api().pricing_url,timeout=20,allow_redirects=False).json()
     entry = next(m for m in prices["data"] if m["model_name"]==model)
     price,i,o = PRICES[model]
     if prices["group_ratio"]["default"]!=1 or digest(json.dumps(entry,sort_keys=True).encode())!=price:
         raise RuntimeError("Recheck pricing")
-    token = getkey()
+    api = paid_api()
     DEST.mkdir(exist_ok=True)
     def send(job):
         k,data,cost,b = job
@@ -90,8 +91,8 @@ def review(model,keys,paid,cap):
         if not marker.exists():
             with marker.open("x") as f:
                 json.dump(meta,f)
-            response = requests.post("https://router.cheap/v1/chat/completions",data=data,
-                headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"},
+            response = requests.post(api.chat_url,data=data,
+                headers={"Authorization":"Bearer "+api.key,"Content-Type":"application/json"},
                 timeout=(10,150),allow_redirects=False)
             response.raise_for_status()
             obj = response.json()

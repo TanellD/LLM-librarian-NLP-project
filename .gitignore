@@ -20,6 +20,7 @@ venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 
 # Downloaded corpora, indexes, model caches and generated runs
@@ -28,6 +29,16 @@ __pycache__/
 /runs/
 /models/
 /.cache/
+
+# Local drafts, paper reviews and PDF build products
+/output/
+/tmp/pdfs/
+/docs/*[Рр]ецензи*.pdf
+/docs/*review*prompt*.md
+/docs/defense-outline.md
+/docs/librarian-ru.md
+/submission/figures/*-ru.pdf
+/results/**/review-danil*.json
 
 # Operating system files
 .DS_Store

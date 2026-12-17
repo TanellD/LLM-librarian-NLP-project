@@ -1,20 +1,16 @@
-# LLM Librarian
+# When Does Retrieval Memory Help?
 
-[Primary report · 20 pages](submission/main.pdf) | [LaTeX](submission/main.tex) | [Six-page summary](submission/short.pdf) | [Detailed report](submission/detailed.pdf) | [Full source](submission/detailed.tex) | [Recurring BRIGHT dataset](datasets/recurring-bright/README.md)
+**LLM Librarian** · Davydov Danil · NLP course, Autumn 2026
 
-When a question returns in different words, can a retriever reuse evidence from the first encounter?
+[Paper · 20 pages](submission/main.pdf) | [Summary · 6 pages](submission/short.pdf) | [Detailed report · 46 pages](submission/detailed.pdf) | [Bibliography](submission/lit.bib) | [Reproduce the results](#run-the-paper-replay)
 
-I paired each of 1,384 [BRIGHT](https://brightbenchmark.github.io/) questions across twelve tasks with a shortened request and a synthetic paraphrase. Of these issues, 77 also have earlier development rewordings. Librarian matches an incoming question to an earlier request and can move one previously accepted passage to first place.
+When a question returns in different words, can a search engine reuse an earlier result? Librarian stores each earlier question with at most one accepted passage. If a later question matches, Librarian can move that passage to first place. A separate rule decides whether to skip reranking.
+
+The [archived v1 paper](https://github.com/TanellD/LLM-librarian-NLP-project/releases/tag/v1) has 16 pages. The current paper adds comparisons with other memory methods and a separate test on 584 questions.
 
 ## Results at 50% simulated recurrence
 
-The [top-ten bypass replay](results/group9/cost.md) avoided **18.69% of reranker tokens** across twelve tasks, including development, and **14.09%** on the nine evaluation tasks alone. On all twelve, the nDCG@10 change was −0.264 [−0.689, +0.175] against memory-free fusion and −0.830 [−1.118, −0.541] against always-rerank selective promotion. The latter comparison also changes fallback promotion. All reranking calls ran in the original experiment. The 16.6% cost reduction is a proxy pricing scenario.
-
-The [external CQADupStack test](results/cqa/README.md) uses 914 naturally worded issues across eight technical forums, with simulated histories. On a separate BM25 and E5 pipeline, selective reuse raised nDCG@10 from 19.19 to 19.44 (paired gain +0.252, 95% interval +0.074 to +0.461). A secondary control without the matching margin reached 19.85 but promoted evidence from other issues more frequently. Keeping the margin and allowing all 100 candidates scored 19.502. Selective minus unrestricted promotion was −0.059 [−0.217, +0.088]. The evidence supports reuse on this workload while leaving the value of the top-ten restriction uncertain.
-
-Page 13 compares [adaptations of Proximity and Evolving Retrieval Memory](results/cqa-memory/README.md) on those same histories. Fixed Librarian scored 19.443, Proximity lookup 19.441 and the ERM update 19.926. The paired differences, subtracting each alternative from fixed Librarian, were +0.002 [−0.360, +0.822] and −0.483 [−0.891, −0.106] respectively. These 97.5% intervals account for two comparisons. The first is inconclusive and the second favors ERM. Adding the mean historical query vector to the document key scored 20.189. This exploratory comparison measures ranking on previously examined data.
-
-Page 15 adds a [common MiniLM reranker](results/cqa-tokens/README.md) to the forum comparison. Bypass would save 2.50% of MiniLM reranking tokens with the fixed margin and 5.64% without it. Against always reranking with the same promotion, the corresponding paired nDCG@10 changes were +0.053 [−0.009, +0.161] and +0.053 [−0.025, +0.173]. These are exploratory 95% intervals. The exploratory study had no prespecified non-inferiority margin. Charging the full cost of new MiniLM reviews outweighs the avoided tokens over one sweep. The [archive](results/cqa-tokens/summary.json) separates preparation and reranking by model per 1,000 requests.
+### CQADupStack · 584 held-out questions
 
 Page 16 reports a [prespecified test on 584 new questions](results/cqa-holdout/README.md) from English, Gaming, Physics and Stats at 50% simulated recurrence. The first 914 questions served only for development of this test. I froze Librarian without a similarity gap threshold, with bypass, and a tolerance of 0.10 nDCG@10 points [before scoring](results/cqa-holdout/protocol.md).
 
@@ -23,7 +19,21 @@ Page 16 reports a [prespecified test on 584 new questions](results/cqa-holdout/R
 
 Page 17 separates promotion from bypass in [additional paired comparisons and cost scenarios](results/cqa-holdout/sensitivity.md). Always reranking before promotion gained +0.388 [0.110, 0.696] points over no memory. With bypass the gain was +0.219 [−0.143, 0.579]. These are descriptive 95% intervals. At 50% recurrence, cumulative MiniLM input would fall below the memory-free total on the 15th comparable sweep of an unchanged snapshot. Figure 4 shows how this threshold varies with recurrence.
 
+### CQADupStack · 914 development questions
+
+The [external CQADupStack test](results/cqa/README.md) uses 914 naturally worded issues across eight technical forums, with simulated histories. On a separate BM25 and E5 pipeline, selective reuse raised nDCG@10 from 19.19 to 19.44 (paired gain +0.252, 95% interval +0.074 to +0.461). A secondary control without the matching margin reached 19.85 but promoted evidence from other issues more frequently. Keeping the margin and allowing all 100 candidates scored 19.502. Selective minus unrestricted promotion was −0.059 [−0.217, +0.088]. The evidence supports reuse on this workload while leaving the value of the top-ten restriction uncertain.
+
+Page 13 compares [adaptations of Proximity and Evolving Retrieval Memory](results/cqa-memory/README.md) on those same histories. Fixed Librarian scored 19.443, Proximity lookup 19.441 and the ERM update 19.926. The paired differences, subtracting each alternative from fixed Librarian, were +0.002 [−0.360, +0.822] and −0.483 [−0.891, −0.106] respectively. These 97.5% intervals account for two comparisons. The first is inconclusive and the second favors ERM. Adding the mean historical query vector to the document key scored 20.189. This exploratory comparison measures ranking on previously examined data.
+
+Page 15 adds a [common MiniLM reranker](results/cqa-tokens/README.md) to the forum comparison. Bypass would save 2.50% of MiniLM reranking tokens with the fixed margin and 5.64% without it. Against always reranking with the same promotion, the corresponding paired nDCG@10 changes were +0.053 [−0.009, +0.161] and +0.053 [−0.025, +0.173]. These are exploratory 95% intervals. The exploratory study had no prespecified non-inferiority margin. Charging the full cost of new MiniLM reviews outweighs the avoided tokens over one sweep. The [archive](results/cqa-tokens/summary.json) separates preparation and reranking by model per 1,000 requests.
+
 Page 18 of the primary report examines four examples from the [case archive](results/cqa/README.md#error-analysis). Of 914 CQADupStack questions, 16 improved and 10 declined in at least one simulated history. Nine of the ten losses occurred even when the earlier question matched the correct issue.
+
+### BRIGHT · 1,384 questions
+
+I paired each of the 1,384 [BRIGHT](https://brightbenchmark.github.io/) questions across twelve tasks with a shortened request and a synthetic paraphrase. Of these issues, 77 also have earlier development rewordings. The [dataset card](datasets/recurring-bright/README.md) documents that initial set.
+
+The [top-ten bypass replay](results/group9/cost.md) avoided **18.69% of reranker tokens** across twelve tasks, including development, and **14.09%** on the nine evaluation tasks alone. On all twelve, the nDCG@10 change was −0.264 [−0.689, +0.175] against memory-free fusion and −0.830 [−1.118, −0.541] against always-rerank selective promotion. The latter comparison also changes fallback promotion. All reranking calls ran in the original experiment. The 16.6% cost reduction is a proxy pricing scenario.
 
 The [adaptive promotion study](results/adaptive/README.md) trained on three domains and evaluated on nine others. The fixed top-ten rule scored 31.98 and the learned rule scored 31.80. A prefix lookup given the same feedback and restriction also scored 31.98 on shortened questions.
 
@@ -41,7 +51,7 @@ The following experiments start with DIVER-Retriever-4B-1020, rerank with DIVER-
 
 ![Paired changes in nDCG@10 for nine-task reranking and paraphrase tests](results/figures/recurring.svg)
 
-The [nine-task primary test](results/group9/README.md) was inconclusive at the nominal 95% level. The starred exploratory rule promotes a passage after fusion only if the raw retriever ranked it in the top ten. Its interval adjusts for 17 alternatives chosen after inspection. Across all twelve tasks, including development data, that rule scored **35.45 versus 34.89** on shortened histories.
+The [nine-task primary test](results/group9/README.md) was inconclusive at the nominal 95% level. The exploratory top-ten rule promotes a passage after fusion only if the raw retriever ranked it in the top ten. Its interval adjusts for 17 alternatives chosen after inspection. Across all twelve tasks, including development data, that rule scored **35.45 versus 34.89** on shortened histories.
 
 The [three paraphrase tests](results/paraphrase-check/README.md) use the top-ten restriction and Bonferroni intervals with 95% family coverage. Only the cached-review gain excluded zero after adjustment. The [direct exploratory contrast](results/group9/practical-effects.json) between cached and fresh reviews was +0.250 [−0.021, +0.529], using a nominal 95% interval. These studies reuse the same issues and cannot establish a standard BRIGHT record or superiority over the complete DIVER-v3 pipeline.
 
@@ -91,7 +101,7 @@ The [candidate-depth and full-repeat controls](results/history20-v1/README.md) s
 
 The [BRIGHT dataset card](https://huggingface.co/datasets/xlangai/BRIGHT) lists CC BY 4.0. The [development manifest](datasets/recurring-bright/README.md) covers 77 questions. These and 230 initially reserved questions make up the 307 issues used for later policy development. Nine other tasks add 1,077 questions, bringing the total to 1,384. Their retrieval scores and reviews were available when the primary reranking comparison was fixed. The [paraphrase replay](results/paraphrase-check/README.md) covers the twelve-task workload.
 
-The [BEIR CQADupStack card](https://huggingface.co/datasets/BeIR/cqadupstack) lists CC BY-SA 4.0. The [external protocol](results/cqa/protocol.md) describes filtering by linked post IDs and the eight forums. Duplicate labels define issues and scoring targets. The automatic reviewer uses only earlier text and candidate passages.
+The [BEIR CQADupStack card](https://huggingface.co/datasets/BeIR/cqadupstack) lists CC BY-SA 4.0. The [external protocol](results/cqa/protocol.md) describes filtering by linked post IDs and the eight forums. Duplicate labels define issues and scoring targets. The automatic reviewer uses only earlier text and candidate passages. The [held-out protocol](results/cqa-holdout/protocol.md) covers the other four forums.
 
 ## Run the paper replay
 
@@ -121,6 +131,10 @@ python -m unittest discover -s tests
 
 The replay runs offline on CPU after installation. It regenerates the history samples, recomputes the fixed-margin matches, selects evidence, reranks candidates and checks the scores and intervals. Model inference, retrieval and external AI judgments are frozen. No GPU, API keys or full corpus download are needed.
 
+### Optional paid reviews
+
+To collect new judgments, set both `LIBRARIAN_API_ORIGIN` (an HTTPS origin such as `https://api.example.org`) and `LIBRARIAN_API_KEY` in the same environment or in the local, ignored `.env` file. The [API configuration](scripts/review_api.py) specifies `/api/pricing` and `/v1/chat/completions`. Paid runs require the expected pricing schema and matching model and rate checks. The offline replay above skips these requests.
+
 ## Earlier development results at 50% recurrence
 
 Equal-domain nDCG@10 in points on the three-domain development set. The baseline encodes the original question with [NVIDIA Llama NV-Embed-Reasoning-3B](https://huggingface.co/nvidia/llama-nv-embed-reasoning-3b) and ranks documents by dot product. It scores **53.08**. The charts abbreviate this baseline as **Reasoning-3B**.
@@ -142,7 +156,7 @@ Equal-domain nDCG@10 in points on the three-domain development set. The baseline
 
 ## Retrieval and review
 
-The historical search combines BM25 and [E5-small-v2](https://huggingface.co/intfloat/e5-small-v2) with [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114). The [method description](docs/methodology.md) identifies the exact model endpoints, review rule and cache controls.
+The historical search combines BM25 and [E5-small-v2](https://huggingface.co/intfloat/e5-small-v2) with [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114). The [method description](docs/methodology.md) lists the model identifiers, review rule and cache controls.
 
 ```mermaid
 flowchart LR
@@ -208,8 +222,16 @@ See the [BRIGHT comparison and paid-run estimate](docs/leaderboard-and-cost.md) 
 
 I am the sole author. I developed the ideas, read and double-checked the sources, and checked the experimental results. I used GPT-6.1 Sol via Codex and DeepSeek for source discovery, GPT-6.1 Sol for programming assistance, and GPT-6.3 Astra for report finalization and reproducibility checks. Codex also assisted with revisions and direct paired comparisons. The experimental judges are described separately in the [methodology](docs/methodology.md).
 
-## Citation
+## Citation and paper sources
 
-See [CITATION.cff](CITATION.cff) for this project and cite [Su et al., BRIGHT](https://arxiv.org/abs/2407.12883) when using the underlying benchmark. To rebuild the [paper](submission/main.pdf), run `pdflatex main`, `bibtex main`, and `pdflatex main` twice more from `submission/`. For the [summary](submission/short.tex) or [detailed report](submission/detailed.tex), replace `main` with `short` or `detailed` in all four commands.
+See [CITATION.cff](CITATION.cff) for this project and cite [Su et al., BRIGHT](https://arxiv.org/abs/2407.12883) when using the underlying benchmark.
 
-The figure PDFs are included. To regenerate them from the repository root, install `matplotlib==3.9.4` and run `python scripts/plot_paper.py` and `python scripts/plot_recurring.py`.
+From `submission/`, build the [paper](submission/main.tex) with `pdflatex main`, `bibtex main` and two more runs of `pdflatex main`. For the [summary](submission/short.tex) or [detailed report](submission/detailed.tex), replace `main` with `short` or `detailed` in all four commands.
+
+The repository includes the figure PDFs. To regenerate them, run the following scripts from the repository root.
+
+| Figures | Script | Matplotlib version used |
+|---|---|---|
+| Policy and recurrence weights | `python scripts/plot_paper.py` | 3.9.4 |
+| Reranking and recurrence | `python scripts/plot_recurring.py` | 3.9.4 |
+| Figure 4, token costs across repeated sweeps | `python scripts/plot_cqa_sensitivity.py` | 3.10.1 |

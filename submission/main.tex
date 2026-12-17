@@ -186,7 +186,7 @@ Here $\Vert$ concatenates lists. The remaining documents preserve their relative
 
 \clearpage
 \subsection{Which passage should be stored?}
-DIVER-Retriever-4B-1020 \cite{diver4} returns 20 candidates per shortened BRIGHT request. MS MARCO MiniLM-L6-v2 \cite{mini} scores each pair. I store the highest-scoring passage only if its logit is positive. I send the same list to DeepSeek V4.1 Flash via Router.cheap \cite{router}. My \repo{scripts/flash_diver_pilot.py\#L13}{prompt} asks for the strongest direct answer or essential reasoning step, or zero if none qualifies. Neither reviewer sees the later question or relevance labels.
+DIVER-Retriever-4B-1020 \cite{diver4} returns 20 candidates per shortened BRIGHT request. MS MARCO MiniLM-L6-v2 \cite{mini} scores each pair. I store the highest-scoring passage only if its logit is positive. I give DeepSeek V4.1 Flash \cite{deepseek} the same 20 passages. My \repo{scripts/flash_diver_pilot.py\#L13}{prompt} asks for the strongest direct answer or essential reasoning step, or zero if none qualifies. Neither reviewer sees the later question or relevance labels.
 
 I fixed the prompt after a 120-question pilot and kept those decisions alongside 1,264 further reviews. Fresh searches for BRIGHT paraphrases use BM25 followed by Flash. For CQADupStack I use BM25 and MiniLM, changing both historical retrieval and review.
 

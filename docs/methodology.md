@@ -10,7 +10,7 @@ The [NVIDIA Llama NV-Embed-Reasoning-3B](https://huggingface.co/nvidia/llama-nv-
 
 - Resolved history supplies one positive per issue. Select the smallest SHA-256 digest of the pipe-separated strings feedback, issue key and original passage identifier before remapping IDs. All resolved cache controls permit insertion outside the original top 100. The fixed-margin policy is also tested with insertion disabled.
 - Limited review accepts the first listed positive among up to three earlier candidates. In the error simulation a listed passage is accepted with probability one minus false rejection. Other passages are accepted with probability false acceptance. Multiply each probability by the chance all previous candidates were rejected. The residual mass means abstention.
-- Automated review accepts the first candidate with at least two Direct votes from the session assistant, GPT-6.1 Sol (`gpt-6.1-sol`) and DeepSeek V4.1 Flash (`deepseek-v4.1-flash`). These are [Router.cheap](https://router.cheap/api/pricing) endpoint IDs. The assistant checkpoint is unspecified. Context alone does not qualify. No human vote enters aggregation.
+- Automated review accepts the first candidate with at least two Direct votes from the session assistant, GPT-6.1 Sol (`gpt-6.1-sol`) and DeepSeek V4.1 Flash (`deepseek-v4.1-flash`). The API returned these model IDs. They do not independently verify the underlying checkpoints. The assistant checkpoint is unspecified. Context alone does not qualify. No human vote enters aggregation.
 
 ## Matching and scoring
 

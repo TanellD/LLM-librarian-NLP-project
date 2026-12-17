@@ -1,4 +1,4 @@
-"""Router.cheap only. Offline preflight unless --paid-pilot is explicit."""
+"""Offline preflight unless --paid-pilot is explicit."""
 import argparse
 import json
 import time
