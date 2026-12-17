@@ -17,7 +17,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-When a question returns, should a search engine promote the passage chosen last time? I tested Librarian on 1,384 BRIGHT issues at 50\% simulated recurrence. Replacing MiniLM with Flash for historical review gained 0.90 \nd{} points $[0.58,1.23]$. The gain after reranking on nine tasks was inconclusive ($+0.285$ $[-0.027,0.602]$). On the first 914 CQADupStack questions, selective promotion improved fusion by 0.252 points $[0.074,0.461]$. I used these forums to select a policy without a match margin that can skip reranking when the remembered passage is in the BM25 top ten. On 584 held-out questions, I could not establish non-inferiority to all three alternatives within 0.10 points. Against identical promotion with every request reranked, bypass saved $6.90\%$ of current MiniLM input tokens in replay and cost 0.169 points. Fresh reviews outweighed the saving over one pass.
+When should a search engine reuse a passage? I tested Librarian, a policy that promotes a past choice. At 50\% simulated recurrence across 12 BRIGHT tasks, promoting Flash selections improved fixed reasoning-query rankings by 0.41 \nd{} points over no memory. Replacing MiniLM with Flash for historical review gained 0.90 points. On nine tasks with original queries, the gain after reranking was inconclusive ($+0.285$ $[-0.027,0.602]$). I used 914 CQADupStack questions for development and tested on 584 more. Against no memory, promotion gained $0.388$ points $[0.110,0.696]$ with MiniLM always reranking and $0.219$ $[-0.143,0.579]$ with selective bypass. Bypass saved $6.90\%$ of current MiniLM input tokens relative to identical promotion with full reranking. Fresh reviews cost more than one pass saved. I could not establish non-inferiority to all three alternatives within 0.10 points.
 
 \par\noindent\href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{Project code, data construction and offline replay on GitHub}}
 \end{abstract}
@@ -32,14 +32,15 @@ I ask when a match justifies reusing a passage. I vary the share of returning is
 \clearpage
 \section{Related work}
 \subsection{Finding evidence beyond lexical overlap}
-A technical question often describes symptoms without naming the underlying concept. BM25 \cite{bm25} rewards matching terms and is particularly useful when a specific name or error message appears in both texts. Dense encoders such as E5 \cite{e5} can match different expressions of the same idea. Both approaches can retrieve a topically similar passage that fails to address a decisive constraint.
+BM25 \cite{bm25} rewards matching words, especially names or error messages. E5 \cite{e5} can recognize a paraphrase. Either method can miss a decisive constraint. BRIGHT \cite{bright} tests retrieval where connecting a question to a document requires reasoning. HyDE \cite{hyde} embeds a generated document to guide retrieval. DIVER \cite{diver} combines expansion, retrieval and reranking. I test reuse both on fixed reasoning-query rankings and after reranking original queries.
 
-BRIGHT \cite{bright} tests this gap across questions that require reasoning to connect the request to a document. One response is to reformulate the query before retrieval. Hypothetical Document Embeddings (HyDE) uses a generated document to guide dense search \cite{hyde}. DIVER \cite{diver} combines expansion, retrieval and reranking. These approaches motivate two different tests here. I first ask how feedback changes a fixed reasoning-query ranking. I then ask how much room remains for promotion when a reranker has already examined the original-query candidates.
+\subsection{Repeated searches and feedback}
+A year of query logs from 114 Yahoo users shows that people can return to the same result with different wording \cite{teevan07}. A click also depends on where a result appears \cite{joachims05}. My histories simulate earlier requests and store a model's choice. They provide no direct evidence of satisfaction. The recurrence weight controls the workload and does not estimate traffic from these logs.
 
 \subsection{What should persist between requests?}
 GPTCache \cite{gptcache} can return a previous answer to a similar prompt. Proximity \cite{proximity} instead caches the retrieved document list. A close match avoids another database lookup. Its authors study latency and answer accuracy on MMLU and MedRAG. A list that saves time may still miss a new constraint.
 
-Evolving Retrieval Memory (ERM) \cite{hu26erm} changes the index. After a successful search or answer, expansion units that make a document more similar to the earlier query can update its key. This can change which documents enter future rankings. The paper reports retrieval quality at rank one on BRIGHT and BEIR.
+Evolving Retrieval Memory (ERM) \cite{hu26erm} changes the index. After a successful search or answer, expansion units that make a document more similar to the earlier query can update its key. This can change which documents enter future rankings. Table~1 of that paper reports nDCG@1 on BRIGHT and BEIR. Its evaluation section names \nd{} as the primary metric.
 
 Librarian performs a fresh search and can promote one previously selected passage already among the candidates. It cannot recover a missing document. To compare these choices, I evaluate the cache lookup and key update on the same forum histories as Librarian, using \nd{} throughout (Section~\ref{sec:memory-comparison}).
 
@@ -49,7 +50,7 @@ An exact text cache misses shortened requests. A more informative control knows 
 
 \clearpage
 \subsection{Published results and comparable baselines}
-Table~\ref{tab:literature} shows how much the query and the stages of a retrieval system matter even before memory enters the picture. In the same DIVER study, changing only the reported query condition for BM25 moves the mean from 14.5 to 27.0. A claim about memory therefore needs a baseline with the same current input.
+In Table~\ref{tab:literature}, changing the query alone moves BM25 from 14.5 to 27.0. To isolate memory I keep the current input fixed within each comparison.
 
 \begin{table}[ht]
 \centering\small
@@ -69,19 +70,23 @@ DIVER-Retriever v1 & DIVER-QExpand & 33.9 & A\\
 DIVER v2 & Full pipeline & 45.8 & B\\
 DIVER v3 & Full pipeline & 46.8 & B\\
 NeMo Retriever & Agentic search & 50.9 & C\\
+RakanEmbed4B & Short documents & 52.4 & D\\
+INF-X-Retriever & Short documents & 63.4 & D\\
+Mira-Reasoning-Retrieval & Short documents & 66.9 & D\\
+GRAIL & Short documents & 69.4 & D\\
 \hline
 \end{tabular}
-\caption{Published twelve-task BRIGHT scores in points. A and B refer to Tables 3 and 2 of \cite{diver}, respectively. C is NVIDIA's short-document submission \cite{agent}. These rows provide context. I did not rerun these complete systems.}
+\caption{BRIGHT means over 12 tasks. A and B refer to Tables 3 and 2 of \cite{diver}. C is NVIDIA's submission \cite{agent}. D lists the four leaders on 17 December 2026 \cite{board}. These scores provide context for a different workload.}
 \label{tab:literature}
 \end{table}
 
-\paragraph{Three comparisons in this study.}
+\paragraph{Matched comparisons.}
 For the reviewer test, I keep each current reasoning-query list fixed and change the decision on the same twenty earlier candidates. For the reranker test, I compare promotion with an unchanged fused ranking on nine tasks. For the external test, I compare the policy with BM25 and E5 fusion on the same lower-ID documents. Only differences within each comparison estimate that policy's contribution.
 
 \paragraph{Why the numbers differ.}
 My reasoning-query baseline of 32.58 uses distributed top-100 lists \cite{diverpools} before QRRanker. The question IDs and texts matched BRIGHT, but the supplied relevance sets differed on 24 questions. I used the original BRIGHT labels for both arms. The 32.58 score is specific to this replay. I cannot attribute its difference from the published 32.1 to any single factor.
 
-The full DIVER v3 system also uses a different retriever and reranking configuration. My component tests cannot determine whether adding memory improves its published result. The same limitation applies to the agentic system, for which I have no per-request traces.
+I did not rerun these full systems. The DIVER v3 retriever and reranker settings differ from mine. Without comparable per-request traces I cannot estimate whether memory would improve the leaderboard scores.
 
 \clearpage
 \section{Constructing recurring requests}
@@ -117,7 +122,7 @@ TheoremQA theorems & 76 & 38 & Evaluation\\
 The first takes half the whitespace-delimited words, rounded up and capped at 24 words. The second is a rewrite by DeepSeek V4.1 Flash, which receives only the question. Median length falls from 89.5 word tokens to 43. None of the rewrites is a literal prefix. In 407 pairs a numeric string disappears, including every LeetCode pair. Losing an example and losing a constraint have different implications, so I test sensitivity to excluding these pairs.
 
 \paragraph{What was known.}
-The earliest study used 77 synthetic rewordings prepared from the originals in the first three domains. For instance, an earlier biology request asks about colors behind closed eyelids, while the full question also asks whether this counts as vision. I initially reserved the remaining 230 issues. Later policy development used all 307. For the other 1,077 questions I knew retrieval outputs and reviews before fixing the primary reranking comparison. Only the GroupRank outputs were new.
+The earliest study used 77 synthetic rewordings prepared from the originals in the first three domains. For instance, an earlier biology request asks about colors behind closed eyelids, while the full question also asks whether this counts as vision. I initially reserved the remaining 230 issues. Later policy development used all 307. For the other 1,077 questions I knew retrieval outputs and reviews before fixing the primary reranking comparison. Only GroupRank outputs were new, so this evaluation was only partly independent.
 
 \clearpage
 \subsection{User-written duplicates in CQADupStack}
@@ -327,7 +332,7 @@ The top-ten interval widened from $[0.133,0.739]$ to $[0.009,0.856]$ after adjus
 
 \clearpage
 \section{External validation}
-I fixed the top-ten rule and 0.06 margin after BRIGHT and before testing CQADupStack. With a different retriever, reranker and reviewer, the primary test compared the full policy with the same BM25--E5 pipeline without memory.
+I transferred the BRIGHT top-ten rule and 0.06 margin to BM25--E5. I published the \repo{results/cqa/protocol.md}{914-question protocol} and scores together. These data later informed the separate test in Section~\ref{sec:holdout}.
 
 \begin{table}[ht]
 \centering\small
@@ -385,9 +390,9 @@ I adapted ERM \cite{hu26erm} to use MiniLM's earlier choice as feedback. FLAN-T5
 Method & \nd{} & Change vs.\ fusion [95\% CI]\\
 \hline
 Fusion without memory & $19.191$ & ---\\
-Proximity lookup & $19.441$ & $+0.250\;[-0.451,\,+0.525]$\\
+Proximity adaptation & $19.441$ & $+0.250\;[-0.451,\,+0.525]$\\
 Proximity with MiniLM review & $18.996$ & $-0.195\;[-0.513,\,+0.467]$\\
-ERM, one update batch & $19.926$ & $+0.735\;[+0.366,\,+1.125]$\\
+ERM adaptation & $19.926$ & $+0.735\;[+0.366,\,+1.125]$\\
 Key + mean query vector & $20.189$ & $+0.998\;[+0.550,\,+1.497]$\\
 Librarian, fixed margin & $19.443$ & $+0.252\;[+0.074,\,+0.461]$\\
 Librarian, no margin & $19.847$ & $+0.656\;[+0.332,\,+1.031]$\\
@@ -423,12 +428,14 @@ When a matched Flash choice ranks within the first $k$ raw results, I skip both 
 \hline
 Bypass policy & Calls saved & Tokens saved & Change vs.\ fusion\\
 \hline
+Top three, nine tasks & 10.51\% & 9.74\% & $+0.108$ $[-0.300,0.510]$\\
+\hline
 Top ten, nine tasks & 14.87\% & 14.09\% & $-0.195$ $[-0.657,0.265]$\\
 Top three, all twelve & 13.96\% & 13.02\% & $+0.089$ $[-0.287,0.470]$\\
 Top ten, all twelve & 19.84\% & 18.69\% & $-0.264$ $[-0.689,0.175]$\\
 \hline
 \end{tabular}
-\caption{Exploratory replay at 50\% recurrence. Token savings cover GroupRank input and output. Score intervals are nominal.}
+\caption{At 50\% recurrence, the first row was planned and the rest exploratory. Token savings cover GroupRank input and output. Score intervals are nominal.}
 \end{table}
 
 Across twelve tasks, top-ten bypass versus always reranking with selective promotion gave $-0.830$ $[-1.118,-0.541]$. Fallback promotion also differed. A \repo{results/group9/cost.md}{pricing scenario} using Qwen3.5-9B rates for reranking and Flash for 500 reviews and 1,000 short answers per 1,000 requests gives \$8.71 before and \$7.27 after bypass. Retrieval and infrastructure are excluded. All GPU calls ran, so actual savings remain unknown.
@@ -448,9 +455,9 @@ Proximity bypasses MiniLM on a hit. Index updates always rerank. Librarian skips
 Policy & \nd{} & Review & Rerank & Saved (\%)\\
 \hline
 No memory & $19.580$ & 0 & 1\,511 & $0.00$\\
-Proximity & $19.818$ & 0 & 1\,461 & $3.31$\\
+Proximity adaptation & $19.818$ & 0 & 1\,461 & $3.31$\\
 Reviewed cache & $19.331$ & 1\,516 & 1\,461 & $3.27$\\
-ERM update & $19.935$ & 1\,516 & 1\,512 & $-0.11$\\
+ERM adaptation & $19.935$ & 1\,516 & 1\,512 & $-0.11$\\
 Mean query update & $19.983$ & 1\,516 & 1\,513 & $-0.13$\\
 Fixed, always & $19.753$ & 1\,516 & 1\,511 & $0.00$\\
 Fixed, bypass & $19.806$ & 1\,516 & 1\,473 & $2.50$\\
@@ -490,7 +497,7 @@ The lower bound on the percentage of MiniLM input tokens saved must exceed zero 
 Policy & \nd{} & Difference [95\% CI] & Tokens\\
 \hline
 Librarian, bypass & $23.811$ & --- & 1\,217\\
-Proximity & $23.110$ & $+0.702\;[+0.237,\,+1.219]$ & 1\,256\\
+Proximity adaptation & $23.110$ & $+0.702\;[+0.237,\,+1.219]$ & 1\,256\\
 ERM adaptation & $23.984$ & $-0.173\;[-0.614,\,+0.253]$ & 1\,310\\
 Mean query update & $23.910$ & $-0.099\;[-0.551,\,+0.354]$ & 1\,311\\
 Librarian, always & $23.980$ & $-0.169\;[-0.349,\,-0.022]$ & 1\,307\\
@@ -501,11 +508,29 @@ No memory & $23.592$ & $+0.219\;[-0.143,\,+0.579]$ & 1\,307\\
 \label{tab:holdout}
 \end{table}
 
-I drew 10,000 paired bootstrap samples of questions within forums, keeping histories fixed and weighting forums equally. I recomputed the token ratio in each draw. I used the lower endpoints of the 95\% intervals for both tests, allocating a one-sided error rate of 2.5\% to each. The joint claim requires both H1 and H2.
+I drew 10,000 paired bootstrap samples of questions within forums, keeping histories fixed and forums equally weighted. I recomputed the token ratio in each draw. Bonferroni assigns 2.5\% one-sided error to each of H1 and H2. H1 is an intersection--union test requiring all three bounds to pass. The joint claim requires both hypotheses.
 
 \paragraph{Results.}
 H1 was inconclusive. The lower bounds against ERM ($-0.614$) and the mean update ($-0.551$) fell below $-0.10$. H2 passed. Bypass saved $6.90\%$ $[5.31,\,8.66]$ of current reranking tokens. Against that same control, quality fell by 0.169 points (descriptive interval in Table~\ref{tab:holdout}). With fresh reviews charged to one pass, total MiniLM input rose by $94.49\%$ over no memory.
 
+\clearpage
+\subsection{What can 584 questions resolve?}
+\label{sec:sensitivity}
+\paragraph{Promotion and bypass.}
+Three additional paired contrasts separate the effects. With every request reranked, promoting the stored passage gained $0.388$ points $[0.110,0.696]$ over no memory. Bypassing MiniLM on eligible requests changed quality by $-0.169$ points $[-0.349,-0.022]$ relative to the same promotion after reranking. The net change was $+0.219$ $[-0.143,0.579]$. Each 95\% interval comes from its own paired differences. These comparisons are descriptive.
+
+\paragraph{Power under a common gain.}
+The ERM interval in Table~\ref{tab:holdout} has half-width 0.434, over four times the tolerance. I estimated sensitivity after the test. I subtracted each observed contrast from its 10,000 bootstrap replicates, keeping the three errors paired. I shifted all three to the same assumed true gain and held their lower confidence offsets fixed. At equal quality, only 1.03\% of simulated draws cleared all three bounds. About $+0.66$ points against each alternative gave 80\% power in this model. This approximation assumes the same sampling variability and four forums. It leaves the H1 decision unchanged.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/break-even.pdf}
+\caption{MiniLM input relative to no memory. A shows cumulative savings in millions of tokens per 1,000 requests per sweep. Negative values represent extra input. B varies the recurrence weight with the same histories. Even unfamiliar requests can trigger bypass on an unrelated match.}
+\label{fig:amortize}
+\end{figure}
+
+\paragraph{How long must the memory last?}
+One sweep covers the forum questions once. At 50\% recurrence, per 1,000 requests, reviews used 1,325,248 tokens once and bypass avoided 90,161 per sweep. Their ratio is 14.70. Net savings begin on sweep 15 if the snapshot remains useful and the workload stays unchanged. The \repo{results/cqa-holdout/sensitivity.md}{scenarios} exclude refreshes, other models, latency and prices.
 \clearpage
 \section{Error analysis}
 \label{sec:errors}
@@ -553,7 +578,7 @@ The \href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{repos
 I used GPT-6.1 Sol via Codex and DeepSeek to find sources, GPT-6.1 Sol for programming, GPT-6.3 Astra for writing and reproducibility checks, and Codex for analysis, diagrams and editing.
 
 \section{Conclusion}
-On shortened BRIGHT requests, the reviewer changed the sign of the effect. The planned bypass would have saved 10.51\% of calls, below the 20\% target. On the first eight forums, fixed Librarian trailed ERM. On four new forums, bypass without a gap saved 6.90\% of current MiniLM tokens but lost 0.169 points relative to always reranking with the same promotion. Non-inferiority to all three alternatives remains unproven. Preparing fresh reviews outweighed the saving over one pass.
+On BRIGHT, the historical reviewer changed the sign of the effect. The planned GroupRank bypass saved 10.51\% of calls in replay, below the 20\% target. On 584 new forum questions, promotion gained 0.388 points over no memory with full reranking. Bypass saved 6.90\% of current MiniLM input and reduced the gain to an uncertain $+0.219$ $[-0.143,0.579]$. H1 remained inconclusive. H2 held for reranking alone. New reviews would require about 15 comparable sweeps to pay for themselves in MiniLM tokens.
 
 \paragraph{Possible extensions.}
 At 50\% recurrence, how does recognition change as memory grows? I would vary the number of past issues and, separately, store one or several phrasings per issue. Pairs differing in one constraint, such as a software version, could reveal when a looser margin promotes the wrong passage.
@@ -564,7 +589,7 @@ The \repo{experiments/README.md}{proposed studies} include testing both matching
 
 \clearpage
 \begingroup
-\small
+\footnotesize
 \bibliographystyle{apalike}
 \bibliography{lit}
 \endgroup

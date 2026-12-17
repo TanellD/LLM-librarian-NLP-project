@@ -1,10 +1,10 @@
 # Experiment index
 
-The [primary paper](../submission/main.pdf) ends with possible extensions on page 18. The [study designs below](#possible-extensions) describe what to test next. Two [completed exploratory comparisons](../results/paired-controls/README.md) use archived rankings and provide starting points for independent replication.
+The [primary paper](../submission/main.pdf) ends with possible extensions on page 19. The [study designs below](#possible-extensions) describe what to test next. Two [completed exploratory comparisons](../results/paired-controls/README.md) use archived rankings and provide starting points for independent replication.
 
 Page 13 compares Librarian with [Proximity lookup and an ERM key update](../results/cqa-memory/README.md) on the same 914 forum questions. Page 15 tests [MiniLM token use](../results/cqa-tokens/README.md) on the same requests, charging for historical reviews separately. Both extensions use previously examined data and are exploratory.
 
-Page 16 reports the [prespecified test on 584 questions from four additional forums](../results/cqa-holdout/README.md). The first 914 questions informed the choice of the policy and the non-inferiority tolerance. The new estimates and intervals use only the four additional forums. The two endpoints cover nDCG@10 against three alternative policies and current MiniLM tokens against the same promotion rule with reranking on every request.
+Page 16 reports the [prespecified test on 584 questions from four additional forums](../results/cqa-holdout/README.md). The first 914 questions informed the choice of the policy and the non-inferiority tolerance. The new estimates and intervals use only the four additional forums. The two endpoints cover nDCG@10 against three alternative policies and current MiniLM tokens against the same promotion rule with reranking on every request. Page 17 adds a [conditional power calculation and a break-even analysis](../results/cqa-holdout/sensitivity.md) using the same frozen model scores.
 
 ## Earlier experiments
 

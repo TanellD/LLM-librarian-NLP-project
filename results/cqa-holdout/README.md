@@ -10,6 +10,8 @@ The [original 914 questions](../cqa-tokens/README.md) supplied all policy choice
 
 **The joint claim was not established.** The study supports a saving at the reranking stage. In a separate comparison with memory-free retrieval, charging new reviews to a single sweep increased combined MiniLM input by 94.49%.
 
+The [post hoc analysis on page 17](sensitivity.md) separates promotion from bypass, estimates sensitivity under a common gain and shows when repeated sweeps recover the one-time cost of reviewing memory.
+
 ## Primary contrasts and controls
 
 | Policy | nDCG@10 | Candidate minus row [95% CI] | Requests bypassed | Reranking tokens avoided against row, % [95% CI] |

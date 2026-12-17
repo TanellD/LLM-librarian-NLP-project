@@ -1,10 +1,38 @@
 """Paired full-history and pilot-excluded evaluation using frozen Flash choices."""
 import argparse
+import math
+from numbers import Integral
 from diver_review import OUT as LOCAL, evaluate, policies
 from paired12 import ROOT, DEST, TARGET, TASKS, read, save, np, match, paired, fuse
 from score_flash_diver import OUT as PILOT, indices, source_effects
 
 OUT = ROOT/"results/flash-diver-full"
+
+
+def check_archive(expected, actual, path="result"):
+    """Allow rounding noise only for real-valued metrics in the JSON archive."""
+    if isinstance(expected, dict):
+        if not isinstance(actual, dict) or expected.keys() != actual.keys():
+            raise AssertionError(f"{path}: different fields")
+        for key, value in expected.items():
+            check_archive(value, actual[key], f"{path}.{key}")
+        return
+    if isinstance(expected, list):
+        if not isinstance(actual, (list, tuple)) or len(expected) != len(actual):
+            raise AssertionError(f"{path}: different sequence")
+        for i, value in enumerate(expected):
+            check_archive(value, actual[i], f"{path}[{i}]")
+        return
+    if type(expected) is float:
+        ok = (isinstance(actual, (float, np.floating))
+              and math.isfinite(actual)
+              and math.isclose(actual, expected, abs_tol=1e-12, rel_tol=0))
+    elif type(expected) is int:
+        ok = isinstance(actual, Integral) and not isinstance(actual, bool) and actual == expected
+    else:
+        ok = type(expected) is type(actual) and actual == expected
+    if not ok:
+        raise AssertionError(f"{path}: expected {expected!r}, got {actual!r}")
 
 
 def choices_by_key(record):
@@ -113,6 +141,6 @@ if __name__=="__main__":
     result = run()
     print(result["full"]["base"],result["remaining"]["base"],result["usage"])
     if args.check:
-        assert read(OUT/"summary.json")==result
+        check_archive(read(OUT/"summary.json"), result)
     else:
         save(OUT/"summary.json",result)

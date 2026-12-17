@@ -15,6 +15,9 @@ they handle choices at raw ranks 11–100. On the nine evaluation tasks,
 top-ten bypass avoided 14.87% of calls and 14.09% of tokens [12.92, 15.29],
 with a change of −0.195 [−0.657, +0.265] versus fusion. The planned top-three
 bypass avoided 10.51% of calls on those tasks, below the 20% target.
+It avoided 9.74% [8.64%, 10.89%] of GroupRank tokens and changed nDCG@10
+by +0.108 [−0.300, +0.510] points against fusion. See the first row of
+[Table 8](../../submission/main.pdf#page=14).
 
 The exploratory_contrasts section of [the replay output](practical-effects.json)
 also compares the same 1,384 issues under different historical inputs. Each

@@ -95,7 +95,7 @@ def preparation(hist, records, picks):
                 output=per_probe([sum(y for _, y in r["flan"]) for r in records]))
 
 
-def forum(d, folder, *, root=None, cutoff=None):
+def forum(d, folder, *, root=None, cutoff=None, recurrence=.5):
     data, archive, hist, picks, sha = inputs(d, root=root)
     tokens = mem.read(folder / f"{d}.json")
     ref = mem.read(mem.OUT / "summary.json")["forums"][d] if root is None else None
@@ -106,6 +106,8 @@ def forum(d, folder, *, root=None, cutoff=None):
     n = len(picks)
     assert len(tokens["queries"]) == len(tokens["pairs"]) == n
     if ref is not None:
+        if recurrence != .5:
+            raise ValueError("The development replay uses 50% recurrence")
         assert n == ref["n"]
     known, matched, nearest_two, _ = mem.match_prior(data, hist)
     winners, sim = mem.nearest_available(data, hist)
@@ -161,16 +163,16 @@ def forum(d, folder, *, root=None, cutoff=None):
         for k, v in originals.items():
             np.testing.assert_allclose(mem.contributions(v, known, .5).mean(), ref["means"][k],
                                        rtol=0, atol=6e-7)
-    combined = np.column_stack([mem.contributions(v[:, :, j], known, .5)
+    combined = np.column_stack([mem.contributions(v[:, :, j], known, recurrence)
                                 for v in (quality, count, skipped) for j in range(len(ARMS))])
     for method in CACHES:
         expected = (ref["means"][method+"_hit_pct"] if ref is not None else
-                    mem.contributions(100. * hits[method], known, .5).mean())
+                    mem.contributions(100. * hits[method], known, recurrence).mean())
         np.testing.assert_allclose(combined[:, 2*len(ARMS)+ARMS.index(method)].mean(),
                                    expected, atol=6e-7, rtol=0)
     prep = preparation(hist, tokens["history"], picks)
     prep["current"] = mem.contributions(np.broadcast_to(tokens["queries"], known.shape),
-                                        known, .5).mean()
+                                        known, recurrence).mean()
     audit = dict(probes=n, pairs=sum(map(len, tokens["pairs"])),
                  accepted=sum(x is not None for x in picks),
                  mini=sum(r["mini"] for r in tokens["history"]),
