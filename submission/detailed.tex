@@ -4,7 +4,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
+\usepackage{color}
+\definecolor{sourceblue}{RGB}{18,75,103}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
 \setlength{\emergencystretch}{2em}
 \title{When Does Retrieval Memory Help?\\Selective Evidence Reuse for Recurring Questions}
 \author{Davydov Danil}
@@ -27,6 +29,14 @@ Can a retrieval system reuse an earlier search when the same issue returns in di
 \section{Simulated Review Decisions}
 \input{tables/feedback}
 \begingroup
+\hypersetup{urlcolor=sourceblue}
+% Author and year already begin each entry in the apalike bibliography.
+\makeatletter
+\renewcommand{\@biblabel}[1]{}
+\makeatother
+\setlength{\labelsep}{0pt}
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{2pt}}
 \small
 \bibliographystyle{apalike}
 \bibliography{lit}

@@ -4,7 +4,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
+\usepackage{color}
+\definecolor{sourceblue}{RGB}{18,75,103}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
 \setlength{\emergencystretch}{2em}
 \title{When Does Retrieval Memory Help?\\[3pt]{\large Selective Evidence Reuse for Recurring Questions}}
 \author{Davydov Danil}
@@ -48,16 +50,16 @@ I use user-written duplicates \cite{cqa} from the BEIR release \cite{beir}. Acro
 \clearpage
 \section{Librarian}
 \paragraph{Offline review.}
-DIVER retrieves twenty passages per shortened request. I ask DeepSeek V4.1 Flash to choose a direct answer or essential reasoning step, allowing abstention. The MS MARCO MiniLM-L6-v2 cross-encoder \cite{mini} accepts the highest positive logit, if any. Neither sees the later query or its labels. Fresh paraphrase searches and CQADupStack use BM25 \cite{bm25} for the earlier search.
+DIVER-Retriever-4B-1020 \cite{diver4} retrieves 20 passages per shortened request. I ask DeepSeek V4.1 Flash \cite{deepseek} to select a direct answer or essential step, or abstain. With MiniLM \cite{mini}, I store the best passage only if its logit is positive. Neither sees the later query or its labels. Fresh paraphrase searches and CQADupStack use BM25 \cite{bm25} for historical retrieval.
 
 \paragraph{Matching and promotion.}
-Within a task, E5-small-v2 \cite{e5} embeds both requests. I require two available history keys and a gap of at least $\tau$ between the two highest cosine similarities. The best match must have a reviewed passage in the current top 100. Otherwise the ranking stays unchanged. Promotion moves that passage to first, preserving all other relative positions.
+E5-small-v2 \cite{e5,e5model} embeds both requests. I require two available keys in the task and a gap of at least $\tau$ between the two highest cosine similarities. If the best match has a reviewed passage in the current top 100, I move it to first, preserving all other relative positions. Otherwise the ranking stays unchanged.
 
 The primary reranking test permits the full pool. After inspecting BRIGHT results, I also required the passage to rank in the raw top ten. I fixed this selective rule before scoring CQADupStack. Both policies retain all reranking calls. An adaptive control fits ridge regression on the 307 development issues using match and rank features. It promotes any in-pool choice with positive predicted nDCG change.
 
 \section{Experimental setup}
 \paragraph{Rankings.}
-The reviewer comparison uses published reasoning-query DIVER rankings \cite{diverpools} and $\tau=0.03$. Subsequent tests use $\tau=0.06$. For BRIGHT, DIVER-GroupRank-7B \cite{diver7} scores the original-query DIVER-Retriever-4B-1020 top 100 in two shuffled passes of ten groups of ten. For CQADupStack, BM25 searches lower-ID titles and bodies, then E5 reranks 100 titles. Both tests fuse reranker rank $g$ and raw rank $r$ with the following weighted reciprocal rank fusion score \cite{rrf}.
+The reviewer test uses published reasoning-query DIVER rankings \cite{diverpools} and $\tau=0.03$. Later tests use $\tau=0.06$. On BRIGHT I rerank DIVER's original-query top 100 with GroupRank-7B \cite{diver7}. The authors used groups of 20 \cite{grouprank}. I use two shuffled passes with ten per group. On CQADupStack, BM25 searches lower-ID titles and bodies, then E5 reranks 100 titles. I adapt reciprocal rank fusion \cite{rrf} by adding a bonus for raw ranks $r\leq20$ to the term for reranker rank $g$.
 \[
  S(g,r)=\frac{1}{60+g}+\frac{0.1\,\mathbf{1}[r\leq20]}{60+r}.
 \]
@@ -142,7 +144,15 @@ The \href{https://github.com/TanellD/LLM-librarian-NLP-project}{\underline{repos
 I used GPT-6.1 Sol via Codex and DeepSeek for source discovery, GPT-6.1 Sol for programming, GPT-6.3 Astra for writing and reproducibility checks, and Codex for further editing and statistical checks.
 
 \begingroup
-\small
+\hypersetup{urlcolor=sourceblue}
+% Author and year already begin each entry in the apalike bibliography.
+\makeatletter
+\renewcommand{\@biblabel}[1]{}
+\makeatother
+\setlength{\labelsep}{0pt}
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{2pt}}
+\footnotesize
 \bibliographystyle{apalike}
 \bibliography{lit}
 \endgroup

@@ -4,7 +4,7 @@ A history entry consists of an earlier question $h_i$ and an optional passage id
 
 \paragraph{Resolved history.} I choose one positive identifier per issue by deterministic hashing over its BRIGHT relevance set. This optimistic condition models access to a previously confirmed source without charging for its discovery.
 
-\paragraph{Limited review.} DeepSeek V4.1 Flash \cite{router} receives only $h_i$ and proposes an explanation with search terms. I search the full domain with the generated text using BM25 and E5-small-v2. Each retriever contributes its top 100 after exclusions. The RRF score for document $d$ is
+\paragraph{Limited review.} DeepSeek V4.1 Flash \cite{deepseek} receives only $h_i$ and proposes an explanation with search terms. I search the full domain with the generated text using BM25 and E5-small-v2. Each retriever contributes its top 100 after exclusions. The RRF score for document $d$ is
 \[
  F(d)=\sum_{j:\,d\in L_j}\frac{1}{60+\operatorname{rank}_{L_j}(d)},
 \]

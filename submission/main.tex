@@ -4,7 +4,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
+\usepackage{color}
+\definecolor{sourceblue}{RGB}{18,75,103}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
 \setlength{\emergencystretch}{2em}
 \setlength{\intextsep}{10pt}
 \setlength{\abovecaptionskip}{6pt}
@@ -32,7 +34,7 @@ I ask when a match justifies reusing a passage. I vary the share of returning is
 \clearpage
 \section{Related work}
 \subsection{Finding evidence beyond lexical overlap}
-BM25 \cite{bm25} rewards matching words, especially names or error messages. E5 \cite{e5} can recognize a paraphrase. Either method can miss a decisive constraint. BRIGHT \cite{bright} tests retrieval where connecting a question to a document requires reasoning. HyDE \cite{hyde} embeds a generated document to guide retrieval. DIVER \cite{diver} combines expansion, retrieval and reranking. I test reuse both on fixed reasoning-query rankings and after reranking original queries.
+BM25 \cite{bm25} gives more weight to matches on rare terms, such as a name or an error code. E5 \cite{e5} can recognize a paraphrase. Either method can miss a decisive constraint. BRIGHT \cite{bright} tests retrieval where connecting a question to a document requires reasoning. HyDE \cite{hyde} embeds a generated document to guide retrieval. DIVER \cite{diver} combines expansion, retrieval and reranking. I test reuse both on fixed reasoning-query rankings and after reranking original queries.
 
 \subsection{Repeated searches and feedback}
 A year of query logs from 114 Yahoo users shows that people can return to the same result with different wording \cite{teevan07}. A click also depends on where a result appears \cite{joachims05}. My histories simulate earlier requests and store a model's choice. They provide no direct evidence of satisfaction. The recurrence weight controls the workload and does not estimate traffic from these logs.
@@ -119,14 +121,14 @@ TheoremQA theorems & 76 & 38 & Evaluation\\
 \end{table}
 
 \paragraph{Two historical versions.}
-The first takes half the whitespace-delimited words, rounded up and capped at 24 words. The second is a rewrite by DeepSeek V4.1 Flash, which receives only the question. Median length falls from 89.5 word tokens to 43. None of the rewrites is a literal prefix. In 407 pairs a numeric string disappears, including every LeetCode pair. Losing an example and losing a constraint have different implications, so I test sensitivity to excluding these pairs.
+The first takes half the whitespace-delimited words, rounded up and capped at 24 words. For the second, I asked DeepSeek V4.1 Flash \cite{deepseek} to rewrite the question without seeing any documents. Median length falls from 89.5 word tokens to 43. None of the rewrites is a literal prefix. In 407 pairs a numeric string disappears, including every LeetCode pair. Losing an example and losing a constraint have different implications, so I test sensitivity to excluding these pairs.
 
 \paragraph{What was known.}
 The earliest study used 77 synthetic rewordings prepared from the originals in the first three domains. For instance, an earlier biology request asks about colors behind closed eyelids, while the full question also asks whether this counts as vision. I initially reserved the remaining 230 issues. Later policy development used all 307. For the other 1,077 questions I knew retrieval outputs and reviews before fixing the primary reranking comparison. Only GroupRank outputs were new, so this evaluation was only partly independent.
 
 \clearpage
 \subsection{User-written duplicates in CQADupStack}
-Each BRIGHT rewrite was prepared with access to the full question. For a test on user-written duplicates, I use CQADupStack \cite{cqa} from the \href{https://huggingface.co/datasets/BeIR/cqadupstack}{\underline{BEIR release}} \cite{beir}. Its dataset card lists CC BY-SA 4.0. I simulated searches and reviews on eight forums. These later served as development data for a test on the four remaining forums (Section~\ref{sec:holdout}).
+Each BRIGHT rewrite was prepared with access to the full question. For a test on user-written duplicates, I use CQADupStack \cite{cqa} from the \href{https://huggingface.co/datasets/BeIR/cqadupstack}{\underline{BEIR release}} \cite{beir}. The cards for the corpus and \href{https://huggingface.co/datasets/BeIR/cqadupstack-qrels}{\underline{test labels}} list CC BY-SA 4.0. I simulated searches and reviews on eight forums. These later served as development data for a test on the four remaining forums (Section~\ref{sec:holdout}).
 
 \paragraph{Constructing an issue.}
 I keep every query in these forums with at least two linked posts of lower numeric ID. I reserve the second-lowest linked ID as the earlier request, using its title. This leaves at least one target older than the earlier request. I remove all reserved posts from the searchable corpus and score each later query against its remaining lower-ID linked posts. Distinct retained queries within a forum have disjoint target sets.
@@ -171,7 +173,7 @@ An entry $(h_i,p_i)$ stores the earlier request and either a passage identifier 
 \label{fig:policy}
 \end{figure}
 
-Let $q$ be the new question. I encode $q$ and all available keys within its task using E5-small-v2 \cite{e5}, with the query prefix on both sides. Let $s_1$ and $s_2$ denote the two highest cosine similarities and let $p^*$ be the choice associated with the highest. The match passes when at least two keys are available and $s_1-s_2\geq\tau$. The gap measures ambiguity among available keys. Even an unrelated key can win by a wide margin.
+Let $q$ be the new question. I encode $q$ and all available keys within its task using E5-small-v2 \cite{e5model}, with the \texttt{query:} prefix on both sides. Let $s_1$ and $s_2$ denote the two highest cosine similarities and let $p^*$ be the choice associated with the highest. The match passes when at least two keys are available and $s_1-s_2\geq\tau$. The gap measures ambiguity among available keys. Even an unrelated key can win by a wide margin.
 
 Write $R$ for the current ranking and $r(p)$ for a document's raw retrieval rank, infinite if absent. For a passing match with a stored choice I use the following rule.
 \begin{equation}
@@ -184,25 +186,25 @@ Here $\Vert$ concatenates lists. The remaining documents preserve their relative
 
 \clearpage
 \subsection{Which passage should be stored?}
-For shortened BRIGHT requests I retrieve twenty historical candidates with DIVER-Retriever-4B-1020. I compare two reviewers on the same candidates. The MS MARCO MiniLM-L6-v2 cross-encoder \cite{mini} scores each pair separately and accepts the largest positive logit. DeepSeek V4.1 Flash \cite{router} receives the list and is asked to select the strongest direct answer or essential reasoning step, returning zero if none qualifies. Neither sees the full later question or relevance labels.
+DIVER-Retriever-4B-1020 \cite{diver4} returns 20 candidates per shortened BRIGHT request. MS MARCO MiniLM-L6-v2 \cite{mini} scores each pair. I store the highest-scoring passage only if its logit is positive. I send the same list to DeepSeek V4.1 Flash via Router.cheap \cite{router}. My \repo{scripts/flash_diver_pilot.py\#L13}{prompt} asks for the strongest direct answer or essential reasoning step, or zero if none qualifies. Neither reviewer sees the later question or relevance labels.
 
-I fixed the Flash prompt after a 120-question pilot and reused those decisions alongside 1,264 further reviews. Fresh searches for the new BRIGHT paraphrases use BM25 followed by Flash. For CQADupStack I use BM25 and MiniLM throughout. This changes the reviewer as well as the retrieval system when moving to the external workload.
+I fixed the prompt after a 120-question pilot and kept those decisions alongside 1,264 further reviews. Fresh searches for BRIGHT paraphrases use BM25 followed by Flash. For CQADupStack I use BM25 and MiniLM, changing both historical retrieval and review.
 
 \subsection{Current rankings and fusion}
 The first reviewer test uses the published reasoning-query DIVER top 100 and $\tau=0.03$. The following tests use $\tau=0.06$ and newly constructed rankings.
 
 \paragraph{BRIGHT.}
-I retrieve 100 candidates with DIVER-Retriever-4B-1020 using the unmodified query. DIVER-GroupRank-7B \cite{diver7} scores them in two shuffled passes with ten groups of ten per pass. I sum the scores. An invalid group contributes zero on that pass. On the nine evaluation tasks this affected 31 of 21,540 groups and 29 questions.
+I retrieve 100 candidates with DIVER-Retriever-4B-1020 using the original query. The main GroupRank experiment used groups of 20 \cite{grouprank}. With DIVER-GroupRank-7B \cite{diver7}, I shuffle the candidates twice, score ten groups of ten per pass and sum the scores. An invalid group contributes zero on that pass. This affected 31 of 21,540 groups and 29 questions on the nine evaluation tasks.
 
 \paragraph{CQADupStack.}
 BM25 searches titles and bodies with $k_1=1.2$ and $b=0.75$. E5 reranks the top 100 by cosine similarity between the query and document titles. MiniLM sees the title and body of each historical candidate with its earlier query, truncated together at 192 tokens.
 
 \paragraph{Combining ranks.}
-Both reranking experiments use weighted reciprocal rank fusion \cite{rrf}. A document with reranker rank $g$ and raw rank $r$ receives
+I adapted reciprocal rank fusion \cite{rrf} for both experiments. I kept the constant 60 and gave the raw rank $r$ a weight of 0.1 only in the first 20 positions. With reranker rank $g$, the score is
 \begin{equation}
  S(g,r)=\frac{1}{60+g}+\frac{0.1\,\mathbf{1}[r\leq20]}{60+r}.
 \end{equation}
-I sort by decreasing score before promotion. The bonus for a high raw rank can be outweighed by a low reranker score. The top-ten test uses the raw rank even if the document subsequently falls below the fused top ten.
+I sort by decreasing score before promotion. The top-ten rule checks the raw rank even if the document falls below the fused top ten.
 
 \clearpage
 \section{Experiments}
@@ -380,7 +382,7 @@ I tested two adaptations of published methods on the same 914 questions and 100 
 Following Proximity \cite{proximity}, I returned the nearest earlier list if E5 cosine reached a threshold, otherwise the current list. A hit can return documents outside the current pool. I chose the cutoff on the other seven forums (0.70 to 1.00 in steps of 0.01, or off). A second cache first promotes MiniLM's choice within the stored list. Both caches read fixed histories without eviction.
 
 \paragraph{Updating the index.}
-I adapted ERM \cite{hu26erm} to use MiniLM's earlier choice as feedback. FLAN-T5-base generated a paraphrase and a possible answer from the earlier title alone. I weighted positive cosine gains by softmax, summed them per document and added up to two top units to its E5 key. I normalized the keys and reranked the same 100 BM25 candidates before fusion. This single batch omits iterative expansion and independent verification. A control adds the mean past query vector to the document key.
+I adapted ERM \cite{hu26erm} to use MiniLM's earlier choice as feedback. From the earlier title alone, FLAN-T5-base \cite{flan} generated a paraphrase and a possible answer. I applied softmax only to positive cosine gains, summed the weighted gains per document and added up to two top units to its E5 key. I normalized the keys and reranked the same 100 BM25 candidates before fusion. This single batch omits iterative expansion and independent verification. A control adds the mean past query vector to the document key.
 
 \begin{table}[ht]
 \centering\small
@@ -589,6 +591,14 @@ The \repo{experiments/README.md}{proposed studies} include testing both matching
 
 \clearpage
 \begingroup
+\hypersetup{urlcolor=sourceblue}
+% Author and year already begin each entry in the apalike bibliography.
+\makeatletter
+\renewcommand{\@biblabel}[1]{}
+\makeatother
+\setlength{\labelsep}{0pt}
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{0.5pt}}
 \footnotesize
 \bibliographystyle{apalike}
 \bibliography{lit}
